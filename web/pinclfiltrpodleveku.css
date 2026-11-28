@@ -1,0 +1,491 @@
+/* PINČL – VÝBĚR HER PODLE VĚKU – SWIPER VERZE */
+
+#pincl-age-picker {
+  --pincl-petrol: #149DA8;
+  --pincl-petrol-dark: #0F7E86;
+  --pincl-yellow: #FFBB00;
+  --pincl-red: #D14B4B;
+  --pincl-text: #222222;
+  --pincl-text-soft: #555555;
+  --pincl-muted: #6E7385;
+
+  width: 100%;
+  max-width: 100vw;
+  background: #ffffff;
+  padding: 6px 0 64px;
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+  color: var(--pincl-text);
+}
+
+#pincl-age-picker * {
+  box-sizing: border-box;
+}
+
+#pincl-age-picker .pincl-age-wrap {
+  position: relative;
+  width: min(1398px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  margin: 0 auto;
+}
+
+/* Nadpis jako Novinky */
+
+#pincl-age-picker .pincl-age-heading {
+  text-align: center;
+  margin: 0 auto 30px;
+  max-width: 720px;
+}
+
+#pincl-age-picker .pincl-age-heading h2 {
+  margin: 18px 0 20px;
+  padding: 0;
+  color: #0f0f0f;
+  font-family: 'Poppins', sans-serif;
+  font-size: 36px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  text-align: center;
+  text-transform: none;
+}
+
+#pincl-age-picker .pincl-age-heading p {
+  margin: -8px auto 28px;
+  max-width: 620px;
+  color: var(--pincl-text-soft);
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  font-weight: 400;
+  text-align: center;
+}
+
+/* Swiper obal */
+
+#pincl-age-picker .pincl-age-slider-area {
+  position: relative;
+  width: 100%;
+}
+
+#pincl-age-picker .pincl-age-swiper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 6px 2px 34px;
+}
+
+#pincl-age-picker .swiper-wrapper {
+  align-items: stretch;
+}
+
+#pincl-age-picker .swiper-slide {
+  height: auto;
+  display: flex;
+}
+
+/* Karta */
+
+#pincl-age-picker .pincl-age-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 520px;
+  background: #ffffff;
+  border: 1px solid rgba(20, 157, 168, 0.13);
+  border-radius: 22px;
+  overflow: hidden;
+  text-decoration: none !important;
+  color: inherit;
+  box-shadow: 0 8px 22px rgba(30, 30, 30, 0.055);
+  transform: translateY(0);
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+}
+
+#pincl-age-picker .pincl-age-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(20, 157, 168, 0.26);
+  box-shadow: 0 12px 30px rgba(30, 30, 30, 0.075);
+  text-decoration: none !important;
+}
+
+/* Obrázek */
+
+#pincl-age-picker .pincl-age-image {
+  position: relative;
+  width: 100%;
+  height: 265px;
+  background: #ffffff;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(20, 157, 168, 0.10);
+}
+
+#pincl-age-picker .pincl-age-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  border: 0;
+  opacity: 1;
+  transition: transform 0.28s ease;
+}
+
+#pincl-age-picker .pincl-age-image img[src^="SEM_VLOZ"] {
+  opacity: 0;
+}
+
+#pincl-age-picker .pincl-age-card:hover .pincl-age-image img {
+  transform: scale(1.035);
+}
+
+/* Obsah karty */
+
+#pincl-age-picker .pincl-age-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 36px 24px 24px;
+  text-align: center;
+  background: #ffffff;
+}
+
+/* Bublina věku */
+
+#pincl-age-picker .pincl-age-bubble {
+  position: absolute;
+  top: -31px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 62px;
+  height: 62px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: var(--pincl-petrol-dark);
+  border: 3px solid rgba(20, 157, 168, 0.28);
+  box-shadow: 0 8px 20px rgba(30, 30, 30, 0.07);
+  font-family: 'Poppins', sans-serif;
+  font-size: 21px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+#pincl-age-picker .pincl-age-card--three .pincl-age-bubble {
+  color: #B88300;
+  border-color: rgba(255, 187, 0, 0.48);
+}
+
+#pincl-age-picker .pincl-age-card--five .pincl-age-bubble {
+  color: #4E9661;
+  border-color: rgba(105, 181, 120, 0.36);
+}
+
+#pincl-age-picker .pincl-age-card--seven .pincl-age-bubble,
+#pincl-age-picker .pincl-age-card--ten .pincl-age-bubble,
+#pincl-age-picker .pincl-age-card--twelve .pincl-age-bubble {
+  color: var(--pincl-petrol-dark);
+  border-color: rgba(20, 157, 168, 0.36);
+}
+
+#pincl-age-picker .pincl-age-card--eighteen .pincl-age-bubble {
+  color: var(--pincl-red);
+  border-color: rgba(209, 75, 75, 0.32);
+}
+
+/* Texty */
+
+#pincl-age-picker .pincl-age-content h3 {
+  margin: 14px 0 12px;
+  color: var(--pincl-text);
+  font-family: 'Poppins', sans-serif;
+  font-size: 20px;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  text-align: center;
+}
+
+#pincl-age-picker .pincl-age-content p {
+  margin: 0 0 22px;
+  color: var(--pincl-text-soft);
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  line-height: 1.58;
+  font-weight: 400;
+  text-align: center;
+}
+
+/* Tlačítko */
+
+#pincl-age-picker .pincl-age-content span {
+  margin-top: auto;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  min-width: 172px;
+  max-width: 100%;
+  padding: 0 18px;
+  border-radius: 14px;
+  border: 2px solid rgba(20, 157, 168, 0.48);
+  background: #ffffff;
+  color: var(--pincl-petrol-dark);
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+  text-decoration: none;
+  box-shadow: none;
+  transition:
+    background-color 0.22s ease,
+    color 0.22s ease,
+    border-color 0.22s ease,
+    transform 0.22s ease;
+}
+
+#pincl-age-picker .pincl-age-content span::after {
+  content: "→";
+  display: inline-flex;
+  margin-left: 8px;
+  color: inherit;
+  transition: transform 0.22s ease;
+}
+
+#pincl-age-picker .pincl-age-card:hover .pincl-age-content span {
+  background: var(--pincl-petrol);
+  border-color: var(--pincl-petrol);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+#pincl-age-picker .pincl-age-card:hover .pincl-age-content span::after {
+  transform: translateX(2px);
+}
+
+/* Pagination jako u Shoptet Swiperu */
+
+#pincl-age-picker .pincl-age-pagination {
+  position: static;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 12px;
+  margin-top: 4px;
+}
+
+#pincl-age-picker .pincl-age-pagination .swiper-pagination-bullet {
+  width: 18px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--pincl-yellow);
+  opacity: 0.35;
+  margin: 0 4px;
+}
+
+#pincl-age-picker .pincl-age-pagination .swiper-pagination-bullet-active {
+  opacity: 1;
+}
+
+/* Šipky ve stylu Shoptetu */
+
+#pincl-age-picker .pincl-age-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 5;
+  width: 48px;
+  height: 48px;
+  margin-top: -18px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(20, 157, 168, 0.12);
+  box-shadow: 0 8px 22px rgba(30, 30, 30, 0.065);
+  color: var(--pincl-petrol);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+}
+
+#pincl-age-picker .pincl-age-arrow:hover {
+  transform: translateY(-1px);
+  border-color: rgba(20, 157, 168, 0.26);
+  box-shadow: 0 12px 26px rgba(30, 30, 30, 0.09);
+}
+
+#pincl-age-picker .pincl-age-arrow-prev {
+  left: -24px;
+}
+
+#pincl-age-picker .pincl-age-arrow-next {
+  right: -24px;
+}
+
+#pincl-age-picker .pincl-age-arrow::before {
+  font-size: 28px;
+  line-height: 1;
+  font-weight: 400;
+  color: var(--pincl-petrol);
+}
+
+#pincl-age-picker .pincl-age-arrow-prev::before {
+  content: "‹";
+}
+
+#pincl-age-picker .pincl-age-arrow-next::before {
+  content: "›";
+}
+
+#pincl-age-picker .pincl-age-arrow.swiper-button-disabled,
+#pincl-age-picker .pincl-age-arrow.is-disabled {
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+/* Fallback, kdyby Swiper nebyl dostupný */
+
+#pincl-age-picker.pincl-age-no-swiper .pincl-age-swiper {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+#pincl-age-picker.pincl-age-no-swiper .swiper-wrapper {
+  display: flex;
+  gap: 20px;
+}
+
+#pincl-age-picker.pincl-age-no-swiper .swiper-slide {
+  flex: 0 0 calc((100% - 60px) / 4);
+}
+
+#pincl-age-picker.pincl-age-no-swiper .pincl-age-arrow,
+#pincl-age-picker.pincl-age-no-swiper .pincl-age-pagination {
+  display: none;
+}
+
+/* Tablet */
+
+@media (max-width: 1199px) {
+  #pincl-age-picker .pincl-age-wrap {
+    width: min(1050px, calc(100vw - 32px));
+  }
+
+  #pincl-age-picker .pincl-age-arrow-prev {
+    left: -18px;
+  }
+
+  #pincl-age-picker .pincl-age-arrow-next {
+    right: -18px;
+  }
+}
+
+@media (max-width: 991px) {
+  #pincl-age-picker {
+    padding: 16px 0 60px;
+  }
+
+  #pincl-age-picker .pincl-age-image {
+    height: 240px;
+  }
+}
+
+/* Mobil */
+
+@media (max-width: 767px) {
+  #pincl-age-picker {
+    padding: 24px 0 56px;
+  }
+
+  #pincl-age-picker .pincl-age-wrap {
+    width: min(100%, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
+  }
+
+  #pincl-age-picker .pincl-age-heading {
+    margin-bottom: 24px;
+  }
+
+  #pincl-age-picker .pincl-age-heading h2 {
+    margin: 18px 0 16px;
+    font-size: 36px;
+    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+  }
+
+  #pincl-age-picker .pincl-age-heading p {
+    margin: -6px auto 24px;
+    max-width: 340px;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  #pincl-age-picker .pincl-age-swiper {
+    padding: 4px 0 30px;
+  }
+
+  #pincl-age-picker .pincl-age-card {
+    min-height: 424px;
+    border-radius: 22px;
+  }
+
+  #pincl-age-picker .pincl-age-image {
+    height: 210px;
+  }
+
+  #pincl-age-picker .pincl-age-content {
+    padding: 32px 20px 20px;
+  }
+
+  #pincl-age-picker .pincl-age-bubble {
+    width: 60px;
+    height: 60px;
+    top: -30px;
+    font-size: 20px;
+  }
+
+  #pincl-age-picker .pincl-age-content h3 {
+    font-size: 20px;
+  }
+
+  #pincl-age-picker .pincl-age-content p {
+    font-size: 14px;
+  }
+
+  #pincl-age-picker .pincl-age-content span {
+    min-width: 164px;
+    min-height: 40px;
+    font-size: 11.5px;
+  }
+
+  #pincl-age-picker .pincl-age-arrow {
+    display: none;
+  }
+}
+
+@media (max-width: 390px) {
+  #pincl-age-picker .pincl-age-heading h2 {
+    font-size: 33px;
+  }
+
+  #pincl-age-picker .pincl-age-content h3 {
+    font-size: 19px;
+  }
+}

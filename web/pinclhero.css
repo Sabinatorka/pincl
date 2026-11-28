@@ -1,0 +1,410 @@
+
+/* ---------- Základ a barvy ---------- */
+.pincl-hero {
+  --ph-petrol: #149DA8;
+  --ph-petrol-dark: #0F7E86;
+  --ph-petrol-soft: #E6F4F5;
+  --ph-yellow: #FFBB00;
+  --ph-yellow-dark: #E5A900;
+  --ph-ink: #222222;
+  --ph-muted: #5A5A52;
+  --ph-line: #E2E8E8;
+
+  display: block;
+  background: #ffffff;
+  color: var(--ph-ink);
+  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+.pincl-hero *,
+.pincl-hero *::before,
+.pincl-hero *::after { box-sizing: border-box; }
+.pincl-hero p { margin: 0; }
+.pincl-hero ul, .pincl-hero li { list-style: none; margin: 0; padding: 0; }
+.pincl-hero a { color: inherit; text-decoration: none; }
+
+.pincl-hero__inner {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-block: 16px 32px;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+  display: grid;
+  gap: 28px;
+  grid-template-areas:
+    "text"
+    "wall";
+}
+
+/* ---------- Levá strana ---------- */
+.pincl-hero__text {
+  grid-area: text;
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+  align-content: center;
+}
+
+/* Pilulka ve stejném stylu, jaký máš u produktů */
+.pincl-hero__pill {
+  display: inline-block;
+  padding: 11px 20px 10px;
+  border: 2px solid var(--ph-petrol);
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--ph-petrol-dark);
+}
+
+.pincl-hero__title {
+  margin: 0;
+  /* Šablona zarovnává nadpisy na střed, tohle to přebije. */
+  text-align: left !important;
+  font-size: clamp(38px, 6.4vw, 68px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.pincl-hero__title em { font-style: normal; color: var(--ph-petrol-dark); }
+
+.pincl-hero__lead {
+  max-width: none;
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: var(--ph-muted);
+}
+
+/* ---------- Dlaždice se situacemi ---------- */
+.pincl-hero__picks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+/* Každá dlaždice vyplní celou buňku mřížky, takže jsou v řádku
+   stejně vysoké i při různě dlouhých textech. */
+.pincl-hero__picks li { display: flex; }
+.pincl-hero__picks a {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 16px 17px 18px;
+  border: 1.5px solid var(--ph-line);
+  border-radius: 16px;
+  background: #ffffff;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+/* Najetí myší: celá dlaždice ztmavne do petroleje a písmo zbělá.
+   Popisek je čistě bílý, ne průsvitný — na tmavém petroleji by
+   zprůsvitnělá bílá spadla pod čitelný kontrast. */
+.pincl-hero__picks a:hover,
+.pincl-hero__picks a:focus-visible {
+  border-color: var(--ph-petrol-dark);
+  background: var(--ph-petrol-dark);
+}
+.pincl-hero__picks a:hover b,
+.pincl-hero__picks a:focus-visible b,
+.pincl-hero__picks a:hover i,
+.pincl-hero__picks a:focus-visible i { color: #ffffff; }
+.pincl-hero__picks a:focus-visible { outline: 3px solid var(--ph-ink); outline-offset: 2px; }
+.pincl-hero__picks b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  transition: color 0.16s ease;
+}
+.pincl-hero__picks i {
+  display: block;
+  font-style: normal;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ph-muted);
+  transition: color 0.16s ease;
+}
+/* Šipka sedí na výšku prvního řádku nadpisu, ne uprostřed dlaždice. */
+.pincl-hero__picks svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--ph-petrol-dark);
+  opacity: 0.4;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+.pincl-hero__picks a:hover svg,
+.pincl-hero__picks a:focus-visible svg { color: #ffffff; opacity: 1; transform: translateX(4px); }
+
+/* ---------- Tlačítko a ručně psaná poznámka ---------- */
+.pincl-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 30px; }
+.pincl-hero__btn {
+  /* Vykřičník proto, že šablona dává odkazům vlastní display a tím
+     se šipka lámala na druhý řádek. nowrap ji drží u textu. */
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  white-space: nowrap;
+  gap: 14px;
+  min-height: 66px;
+  padding: 19px 38px 20px;
+  line-height: 1.2;
+  background: var(--ph-yellow);
+  color: var(--ph-ink);
+  border: 2px solid var(--ph-yellow);
+  border-radius: 16px;
+  font-size: 17px;
+  font-weight: 600;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+.pincl-hero__btn:hover { background: var(--ph-yellow-dark); border-color: var(--ph-yellow-dark); color: var(--ph-ink); }
+.pincl-hero__btn:focus-visible { outline: 3px solid var(--ph-ink); outline-offset: 3px; }
+.pincl-hero__btn svg {
+  flex: none;
+  display: block;
+  align-self: center;
+  /* Opticky šipku srovnává se středem písmen, ne s výškou řádku. */
+  position: relative;
+  top: 1px;
+  transition: transform 0.18s ease;
+}
+.pincl-hero__btn:hover svg { transform: translateX(3px); }
+
+.pincl-hero__note {
+  font-family: 'Caveat', cursive;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.15;
+  color: var(--ph-petrol-dark);
+  transform: rotate(-1.5deg);
+}
+/* Šablona dává odkazům vlastní písmo a tučnost, čímž „napiš" vypadlo
+   z ručně psaného písma. Tohle ho vrátí zpátky. */
+.pincl-hero__note a {
+  font: inherit !important;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Stěna obalů ---------- */
+.pincl-hero__wall {
+  grid-area: wall;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  height: 300px;
+  overflow: hidden;
+  /* Nahoře a dole se pás vytrácí, aby neměl tvrdý ořez */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%);
+}
+
+.pincl-hero__col { overflow: hidden; }
+.pincl-hero__track {
+  display: grid;
+  gap: 14px;
+  will-change: transform;
+  animation: pincl-hero-up 46s linear infinite;
+}
+.pincl-hero__col--b .pincl-hero__track { animation-name: pincl-hero-down; animation-duration: 54s; }
+.pincl-hero__col--c .pincl-hero__track { animation-duration: 62s; }
+.pincl-hero__wall:hover .pincl-hero__track { animation-play-state: paused; }
+
+@keyframes pincl-hero-up {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-50%); }
+}
+@keyframes pincl-hero-down {
+  from { transform: translateY(-50%); }
+  to   { transform: translateY(0); }
+}
+
+.pincl-hero__cover {
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  overflow: hidden;
+  /* Barva, která je vidět, než se obrázek načte, a u zatím
+     nedoplněných obalů. */
+  background-color: var(--ph-petrol-soft);
+  background-repeat: no-repeat;
+  background-position: center;
+  /* 124 % místo 100 % ořízne bílý okraj, který mají produktové fotky
+     kolem obalu (u Albi je přesně 10 % z každé strany). Kdybys měla
+     fotky bez okraje, dej sem 100%. */
+  background-size: 124%;
+  box-shadow: 0 6px 16px -10px rgba(18, 58, 61, 0.45);
+}
+
+/* ====================================================================
+   OBALY HER  ←←← TOHLE JE JEDINÉ MÍSTO, KDE SE MĚNÍ HRY
+
+   Dvanáct obalů ve třech sloupcích. V HTML nic měnit nemusíš.
+   Adresy jsou plné (https://www.pincl.cz/...), aby obrázky fungovaly
+   i ve vývojové verzi, kdy se tenhle soubor načítá z GitHubu.
+
+   Adresu vezmeš na svém e-shopu: na obrázku produktu pravé tlačítko
+   myši → „Kopírovat adresu obrázku". Začíná cdn.myshoptet.com.
+
+   Když chceš hru vyměnit, přepíšeš jednu adresu a nahraješ soubor.
+   Obal, který nemá adresu, zůstane barevnou plochou, takže hero
+   funguje i nedodělané.
+
+   Sloupec A = obaly 1–4, sloupec B = 5–8, sloupec C = 9–12.
+   Na mobilu se sloupec C schovává, dávej do 1–8 to hezčí.
+   Hlídej, ať nejsou vedle sebe dvě podobně barevné hry.
+   ==================================================================== */
+
+/* --- Sloupec A --- */
+.pincl-hero__cover--1  { background-image: url("https://www.pincl.cz/user/documents/upload/hero/catan.jpg"); }        /* Catan */
+.pincl-hero__cover--2  { background-image: url("https://www.pincl.cz/user/documents/upload/hero/karak.jpg"); }        /* Karak */
+.pincl-hero__cover--3  { background-color: #9C4A3C; }                  /* volné */
+.pincl-hero__cover--4  { background-color: #2E5E8A; }                  /* volné */
+
+/* --- Sloupec B --- */
+.pincl-hero__cover--5  { background-image: url("https://www.pincl.cz/user/documents/upload/hero/ubongojunior.jpg"); } /* Ubongo! Junior */
+.pincl-hero__cover--6  { background-image: url("https://www.pincl.cz/user/documents/upload/hero/pivoachleb.jpg"); }   /* Pivo a chléb */
+.pincl-hero__cover--7  { background-color: #B5643A; }                  /* volné */
+.pincl-hero__cover--8  { background-color: #2C4A52; }                  /* volné */
+
+/* --- Sloupec C --- */
+.pincl-hero__cover--9  { background-image: url("https://www.pincl.cz/user/documents/upload/hero/janzizka.jpg"); }     /* Medieval: Jan Žižka */
+.pincl-hero__cover--10 { background-image: url("https://www.pincl.cz/user/documents/upload/hero/tipnisi.jpg"); }      /* Tipni si! */
+.pincl-hero__cover--11 { background-color: #7A4A6E; }                  /* volné */
+.pincl-hero__cover--12 { background-color: #1F6F78; }                  /* volné */
+
+/* ---------- Tablet a počítač ---------- */
+@media (min-width: 760px) {
+  .pincl-hero__wall { height: 380px; gap: 16px; }
+  .pincl-hero__track { gap: 16px; }
+  .pincl-hero__picks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .pincl-hero__inner {
+    grid-template-areas: "text wall";
+    grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+    align-items: center;
+    column-gap: clamp(28px, 3vw, 48px);
+    padding-block: 24px 44px;
+  }
+  .pincl-hero__wall { height: 460px; }
+  .pincl-hero__text { gap: 22px; }
+}
+
+@media (min-width: 1280px) {
+  .pincl-hero__wall { height: 500px; }
+  .pincl-hero__inner { padding-block: 28px 48px; }
+}
+
+/* ---------- Úzké displeje ---------- */
+@media (max-width: 519px) {
+  .pincl-hero__picks { grid-template-columns: minmax(0, 1fr); max-width: none; }
+  .pincl-hero__wall { height: 240px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pincl-hero__col--c { display: none; }
+}
+
+/* ---------- Kdo nechce pohyb, nedostane ho ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .pincl-hero__track { animation: none !important; }
+  .pincl-hero *, .pincl-hero *::before, .pincl-hero *::after { transition: none !important; }
+}
+
+
+/* ====================================================================
+   UMÍSTĚNÍ NA ÚVODNÍ STRÁNCE
+
+   Shoptet dá obsah úvodní stránky tam, kam chce šablona. Tenhle blok
+   z <main> udělá sloupec a každému kusu určí pořadí, takže hero sedne
+   mezi bannery a výhody, ať ho šablona vloží kamkoli.
+
+   Platí jen na úvodní stránce (body.type-index), jinde se neprojeví.
+   ==================================================================== */
+/* Hero patří jen na úvodní stránku. HTML kódy ho ale vkládají do
+   každé stránky e-shopu, kde by zůstal viset nad hlavičkou.
+   Tohle ho všude jinde schová. Obrázky obalů se u schovaného prvku
+   ani nestahují, takže to kategorie nijak nezpomalí. */
+body:not(.type-index) .pincl-hero { display: none; }
+
+/* Hero vložené jako banner skončí v šabloně v úzkém sloupci, který je
+   určený pro malé bannery vedle velkého kolotoče. Kolotoč nepoužíváš,
+   takže ho schovám a banneru dám celou šířku obsahu.
+   Vykřičníky tu jsou schválně: přebíjím pravidla šablony Apollo. */
+/* Šablona po načtení stránky přesune lištu výhod sem, dovnitř
+   banners-row, takže hero a výhody jsou sourozenci. Proto je z
+   banners-row sloupec a pořadí určím tady:
+   kolotoč (0) → hero (1) → výhody (2) → cokoli dalšího (3). */
+html body.type-index div.row.banners-row {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+html body.type-index div.row.banners-row > * { order: 3 !important; }
+html body.type-index div.row.banners-row > .col-sm-8,
+html body.type-index div.row.banners-row > .wide-carousel { order: 0 !important; }
+html body.type-index div.row.banners-row > .next-to-carousel-banners { order: 1 !important; }
+html body.type-index div.row.banners-row > .benefitBanner { order: 2 !important; }
+body.type-index .row.banners-row > .next-to-carousel-banners,
+body.type-index .next-to-carousel-banners > .banner-wrapper,
+body.type-index .banner-wrapper > span[data-ec-promo-id] {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  flex: none !important;
+  float: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+/* Bannery mívají text na střed, hero ho chce vlevo. */
+body.type-index .pincl-hero { text-align: left; }
+
+/* Prázdno nad hero. Odsazení shora si přidává jak obsahová oblast,
+   tak každý obal, do kterého je banner zabalený. Na úvodní stránce
+   je hero první věc na stránce, takže si vystačí s vlastní mezerou.
+   Selektor :has(.pincl-hero) trefí právě jen obaly našeho hero. */
+html body.type-index #content-wrapper,
+html body.type-index .content-wrapper-in,
+html body.type-index main#content,
+html body.type-index #content *:has(.pincl-hero) {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Vykřičníky jsou tu nutné: šablona Apollo si pořadí bloků na úvodní
+   stránce řídí sama a bez nich ji nepřebijeme. */
+html body.type-index main#content.content {
+  display: flex !important;
+  flex-direction: column !important;
+}
+html body.type-index main#content.content > * { order: 4 !important; }
+html body.type-index main#content.content > div.row.banners-row { order: 1 !important; }
+html body.type-index main#content.content > section.pincl-hero,
+html body.type-index main#content.content > *:has(.pincl-hero) { order: 2 !important; }
+html body.type-index main#content.content > div.benefitBanner { order: 3 !important; }
+
+/* Kontejner e-shopu už odsazení od krajů má, hero si ho proto
+   na úvodní stránce nepřidává podruhé. */
+body.type-index .pincl-hero__inner {
+  max-width: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Tablet (cca 768–991 px): šablona tu bannery v patičce staví po dvou
+   vedle sebe (max. 49 % šířky), takže hero zabíralo jen půlku stránky.
+   Hero má mít vždy celou šířku obsahu. */
+html body.type-index .footer-banner:has(.pincl-hero) {
+  flex: 0 0 100% !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  float: none !important;
+}

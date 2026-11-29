@@ -11117,3 +11117,10 @@ html body {
     }
     .pincl-buddy { width: 55px; height: 60px; }
 }
+
+/* Novinky na telefonu (do 480 px): šablona kartám bere horní mezeru,
+   takže se při najetí/klepnutí zvednutá karta (o 3 px) ořízla nahoře.
+   Mezera 7 px jako na ostatních šířkách. */
+body.mobile.in-index .products-block[class*="homepage-products"]:not(.products-additional) > .product {
+    padding-top: 7px !important;
+}

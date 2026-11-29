@@ -10693,9 +10693,9 @@ html body {
        přišpendlí do pravého dolního rohu scény, ne do textu. */
     --club-scene-h: clamp(260px, 78vw, 360px);
     --club-frame: #149DA8;
-    /* Klubovna se plynule rozplývá do bílé karty: na mobilu dolů
-       k textu, na počítači doleva k textu. */
-    --club-fade: linear-gradient(0deg, #ffffff 0%, #ffffff 3%, rgba(255, 255, 255, 0.75) 14%, rgba(255, 255, 255, 0.3) 28%, rgba(255, 255, 255, 0) 44%);
+    /* Klubovna se plynule rozplývá do bílé karty (maska = průhlednost):
+       na mobilu dolů k textu, na počítači doleva k textu. */
+    --club-fade: linear-gradient(0deg, transparent 0%, rgba(0, 0, 0, 0.3) 14%, rgba(0, 0, 0, 0.75) 28%, #000 44%);
     --club-note-h: 150px;
 }
 .pincl-club *,
@@ -10725,8 +10725,6 @@ html body {
     align-content: center;
     gap: 18px;
     padding: 26px 22px 30px;
-    box-shadow: 0 -4px 0 #ffffff;
-    border-radius: 0 0 26px 26px;
 }
 .pincl-club__pill {
     display: inline-block;
@@ -10807,6 +10805,8 @@ html body {
     display: block;
     min-height: var(--club-scene-h);
     overflow: hidden;
+    -webkit-mask-image: var(--club-fade);
+    mask-image: var(--club-fade);
     border-radius: 26px 26px 0 0;
     background: #140d0a;
     text-decoration: none !important;
@@ -10837,7 +10837,6 @@ html body {
     position: absolute;
     inset: 0;
     background:
-        var(--club-fade),
         radial-gradient(circle at 88% 78%, rgba(255, 170, 70, 0.55), transparent 32%),
         radial-gradient(circle at 10% 90%, rgba(255, 150, 60, 0.35), transparent 30%),
         radial-gradient(ellipse 40% 45% at 50% 52%, rgba(255, 60, 150, 0.22), transparent 70%),
@@ -11007,10 +11006,7 @@ html body {
         /* Pravé rohy jako karta, vlevo plynulý přechod do bílé */
         border-radius: 0 26px 26px 0;
     }
-    .pincl-club { --club-fade: linear-gradient(90deg, #ffffff 0%, #ffffff 4%, rgba(255, 255, 255, 0.75) 18%, rgba(255, 255, 255, 0.3) 34%, rgba(255, 255, 255, 0) 52%); }
-    /* Bez šedého proužku mezi textem a scénou (zakryje ho bílý lem textu) */
-    .pincl-club__scene { background: #ffffff; margin-left: -2px; }
-    .pincl-club__text { box-shadow: 4px 0 0 #ffffff; border-radius: 26px 0 0 26px; }
+    .pincl-club { --club-fade: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.25) 16%, rgba(0, 0, 0, 0.7) 32%, #000 52%); }
     .pincl-club__sign { left: 56%; top: 42%; }
     .pincl-club__note {
         top: auto;

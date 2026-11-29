@@ -10607,3 +10607,43 @@ body #pincl-age-picker .pincl-age-arrow-next {
     margin-left: 0 !important;
     margin-right: 0 !important;
 }
+
+/* ====================================================================
+   PINČL – NOVINKY A DALŠÍ PRODUKTY NA ÚVODCE: VŽDY POSUV DO STRANY
+
+   Telefony a tablety dostávají od Shoptetu mobilní verzi stránky
+   (třída .mobile na body). Šablona v ní nechává produkty na úvodce
+   posouvat do strany jen do 480 px. Nad tím je zalomila po dvou,
+   takže 4 novinky na větším telefonu a tabletu vypadaly jako 2×2.
+   Tady posuv platí na všech šířkách. Počítačová verze má vlastní
+   slider se šipkami a tohle se jí netýká.
+   ==================================================================== */
+@media (min-width: 481px) {
+    body.mobile.in-index:not(.is-products-slider-mobile) .products-block[class*="homepage-products"]:not(.products-additional) {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+        margin: 0 -20px;
+        scroll-snap-type: x proximity;
+        -webkit-overflow-scrolling: touch;
+    }
+    body.mobile.in-index:not(.is-products-slider-mobile) .products-block[class*="homepage-products"]:not(.products-additional) > .product {
+        flex: 0 0 auto !important;
+        display: inline-block !important;
+        vertical-align: top;
+        width: clamp(230px, 36vw, 300px) !important;
+        max-width: clamp(230px, 36vw, 300px) !important;
+        padding: 7px 8px 15px;
+        margin-bottom: 20px;
+        white-space: normal;
+        scroll-snap-align: start;
+    }
+    body.mobile.in-index:not(.is-products-slider-mobile) .products-block[class*="homepage-products"]:not(.products-additional) > .product:first-child {
+        margin-left: 10px;
+    }
+    body.mobile.in-index:not(.is-products-slider-mobile) .products-block[class*="homepage-products"]:not(.products-additional) > .product:last-child {
+        margin-right: 10px;
+    }
+}

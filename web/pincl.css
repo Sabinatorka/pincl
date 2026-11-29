@@ -10688,6 +10688,11 @@ html body {
     font-family: 'Poppins', Arial, sans-serif;
     color: var(--club-ink);
     text-align: left;
+
+    /* Výška scény a lístku na mobilu a tabletu – lístek se podle nich
+       přišpendlí do pravého dolního rohu scény, ne do textu. */
+    --club-scene-h: clamp(260px, 78vw, 360px);
+    --club-note-h: 150px;
 }
 .pincl-club *,
 .pincl-club *::before,
@@ -10802,7 +10807,7 @@ html body {
     position: relative;
     order: -1;
     display: block;
-    min-height: clamp(220px, 58vw, 340px);
+    min-height: var(--club-scene-h);
     overflow: hidden;
     background: #140d0a;
     text-decoration: none !important;
@@ -10841,8 +10846,8 @@ html body {
 }
 .pincl-club__sign {
     position: absolute;
-    left: 50%;
-    top: 46%;
+    left: 40%;
+    top: 34%;
     transform: translate(-50%, -50%);
     display: grid;
     justify-items: center;
@@ -10855,7 +10860,7 @@ html body {
 }
 .pincl-club__neon {
     font-family: 'Poppins', Arial, sans-serif;
-    font-size: clamp(26px, 7vw, 46px);
+    font-size: clamp(22px, 7vw, 46px);
     font-weight: 500;
     letter-spacing: 0.04em;
     line-height: 1;
@@ -10895,7 +10900,7 @@ html body {
     position: absolute;
     z-index: 2;
     right: 12px;
-    top: clamp(118px, 34vw, 196px);
+    top: calc(var(--club-scene-h) - var(--club-note-h));
     width: 132px;
     padding: 20px 12px 12px 14px;
     background: linear-gradient(180deg, #FFF3B0 0%, #FFE98A 100%);
@@ -10961,6 +10966,7 @@ html body {
 
 /* ---------- Velmi úzké telefony ---------- */
 @media (max-width: 374px) {
+    .pincl-club { --club-note-h: 138px; }
     .pincl-club__text { padding: 22px 18px 26px; }
     .pincl-club .pincl-club__btn { font-size: 15px; padding: 14px 14px; gap: 10px; }
     .pincl-club__note { width: 112px; padding: 18px 10px 10px 12px; }
@@ -10974,6 +10980,8 @@ html body {
     .pincl-club__text { padding: 34px 36px 38px; gap: 20px; }
     .pincl-club .pincl-club__btn { width: auto; padding: 17px 32px; font-size: 16.5px; }
     .pincl-club__lead { font-size: 16.5px; }
+    .pincl-club { --club-note-h: 182px; }
+    .pincl-club__sign { left: 50%; top: 44%; }
     .pincl-club__note { right: 22px; width: 150px; }
     .pincl-club__note li { font-size: 21px; }
 }

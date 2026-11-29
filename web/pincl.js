@@ -404,7 +404,18 @@
                         '</span>' +
                     '</a>' +
                     '<div class="pincl-club__note" aria-hidden="true">' +
-                        '<span class="pincl-club__pin"></span>' +
+                        '<span class="pincl-club__pin">' +
+                            '<svg viewBox="0 0 30 38" aria-hidden="true">' +
+                                '<path d="M15 21.5 L13.6 36.5" stroke="#9AA0A8" stroke-width="1.8" stroke-linecap="round"/>' +
+                                '<path d="M15 21.5 L14.7 25" stroke="#5E646C" stroke-width="1.8" stroke-linecap="round"/>' +
+                                '<ellipse cx="15" cy="19.5" rx="8.5" ry="3.4" fill="#B8323A"/>' +
+                                '<path d="M10.2 7.5 L11.6 18.6 Q15 20.4 18.4 18.6 L19.8 7.5 Z" fill="#D63C45"/>' +
+                                '<path d="M12.4 8.5 L13.3 17.8" stroke="rgba(255,255,255,.45)" stroke-width="1.4" stroke-linecap="round"/>' +
+                                '<ellipse cx="15" cy="6.8" rx="9.5" ry="4.8" fill="#E8505A"/>' +
+                                '<ellipse cx="15" cy="6.2" rx="8" ry="3.6" fill="#F06A73"/>' +
+                                '<ellipse cx="11.8" cy="5" rx="3" ry="1.3" fill="rgba(255,255,255,.75)"/>' +
+                            '</svg>' +
+                        '</span>' +
                         '<ul>' +
                             '<li>Vyzkoušej</li>' +
                             '<li>Zahraj</li>' +

@@ -157,7 +157,8 @@
   background: var(--ph-yellow);
   color: var(--ph-ink);
   border: 2px solid var(--ph-yellow);
-  border-radius: 16px;
+  /* Tvar pilulky jako tlačítko Do košíku */
+  border-radius: 999px;
   font-size: 17px;
   font-weight: 600;
   transition: background-color 0.18s ease, border-color 0.18s ease;

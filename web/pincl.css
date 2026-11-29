@@ -10692,6 +10692,10 @@ html body {
     /* Výška scény a lístku na mobilu a tabletu – lístek se podle nich
        přišpendlí do pravého dolního rohu scény, ne do textu. */
     --club-scene-h: clamp(260px, 78vw, 360px);
+    --club-frame: #149DA8;
+    /* Klubovna se plynule rozplývá do bílé karty: na mobilu dolů
+       k textu, na počítači doleva k textu. */
+    --club-fade: linear-gradient(0deg, #ffffff 0%, rgba(255, 255, 255, 0.85) 9%, rgba(255, 255, 255, 0) 40%);
     --club-note-h: 150px;
 }
 .pincl-club *,
@@ -10705,7 +10709,8 @@ html body {
     grid-template-columns: minmax(0, 1fr);
     /* Bílá karta se silným tmavým rámečkem */
     background: #ffffff;
-    border: 2.5px solid var(--club-ink);
+    /* Barevný rámeček (dřív černý). Barvu stačí změnit tady. */
+    border: 2.5px solid var(--club-frame);
     border-radius: 28px;
     /* Bez overflow: hidden – lístek má přečuhovat přes okraj karty.
        Rohy si proto zakulacuje scéna sama. */
@@ -10830,6 +10835,7 @@ html body {
     position: absolute;
     inset: 0;
     background:
+        var(--club-fade),
         radial-gradient(circle at 88% 78%, rgba(255, 170, 70, 0.55), transparent 32%),
         radial-gradient(circle at 10% 90%, rgba(255, 150, 60, 0.35), transparent 30%),
         radial-gradient(ellipse 40% 45% at 50% 52%, rgba(255, 60, 150, 0.22), transparent 70%),
@@ -10996,11 +11002,11 @@ html body {
     .pincl-club__scene {
         order: 0;
         min-height: 0;
-        /* Pravé rohy jako karta, vlevo zakřivený okraj fotky jako v návrhu */
+        /* Pravé rohy jako karta, vlevo plynulý přechod do bílé */
         border-radius: 0 26px 26px 0;
-        border-bottom-left-radius: 90px 100%;
     }
-    .pincl-club__sign { left: 46%; top: 42%; }
+    .pincl-club { --club-fade: linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, 0.9) 8%, rgba(255, 255, 255, 0) 42%); }
+    .pincl-club__sign { left: 56%; top: 42%; }
     .pincl-club__note {
         top: auto;
         bottom: -30px;

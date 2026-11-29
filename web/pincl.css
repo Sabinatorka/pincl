@@ -10703,12 +10703,10 @@ html body {
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    /* Jemná petrolejová – barva značky, ladí s pilulkou a „tebe.“
-       a žluté tlačítko i teplá scéna na ní vyniknou. */
-    background: linear-gradient(120deg, #E3F3F4 0%, #F1F9F9 60%, #F7FBFB 100%);
-    border: 1.5px solid #D3ECEE;
+    /* Bílá karta se silným tmavým rámečkem */
+    background: #ffffff;
+    border: 2.5px solid var(--club-ink);
     border-radius: 28px;
-    box-shadow: 0 18px 44px rgba(15, 126, 134, 0.10), 0 2px 6px rgba(15, 126, 134, 0.05);
     /* Bez overflow: hidden – lístek má přečuhovat přes okraj karty.
        Rohy si proto zakulacuje scéna sama. */
 }
@@ -10766,16 +10764,17 @@ html body {
     justify-content: center;
     gap: 14px;
     width: 100%;
-    min-height: 60px;
+    min-height: 66px;
     margin-top: 4px;
-    padding: 16px 20px;
+    padding: 19px 20px 20px;
+    /* Stejné jako tlačítko „Projít všechny hry“ v hero */
     background: var(--club-yellow);
     border: 2px solid var(--club-yellow);
     border-radius: 16px;
-    box-shadow: 0 10px 22px rgba(255, 187, 0, 0.28);
+    box-shadow: none;
     font-family: 'Poppins', Arial, sans-serif !important;
-    font-size: 16px;
-    font-weight: 700;
+    font-size: 17px;
+    font-weight: 600;
     line-height: 1.2;
     white-space: nowrap;
     color: var(--club-ink) !important;
@@ -10800,7 +10799,7 @@ html body {
     display: block;
     min-height: var(--club-scene-h);
     overflow: hidden;
-    border-radius: 27px 27px 0 0;
+    border-radius: 26px 26px 0 0;
     background: #140d0a;
     text-decoration: none !important;
 }
@@ -10896,7 +10895,7 @@ html body {
     width: 132px;
     padding: 20px 12px 12px 14px;
     background: linear-gradient(180deg, #FFF3B0 0%, #FFE98A 100%);
-    border-radius: 3px 3px 14px 3px;
+    border-radius: 14px;
     box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
     transform: rotate(4deg);
     font-family: 'Caveat', cursive;
@@ -10970,7 +10969,7 @@ html body {
 /* ---------- Tablet: širší text, tlačítko jen na šířku obsahu ---------- */
 @media (min-width: 576px) {
     .pincl-club__text { padding: 34px 36px 38px; gap: 20px; }
-    .pincl-club .pincl-club__btn { width: auto; padding: 17px 32px; font-size: 16.5px; }
+    .pincl-club .pincl-club__btn { width: auto; padding: 19px 38px 20px; }
     .pincl-club__lead { font-size: 16.5px; }
     .pincl-club { --club-note-h: 182px; }
     .pincl-club__sign { left: 50%; top: 44%; }
@@ -10992,7 +10991,7 @@ html body {
         order: 0;
         min-height: 0;
         /* Pravé rohy jako karta, vlevo zakřivený okraj fotky jako v návrhu */
-        border-radius: 0 27px 27px 0;
+        border-radius: 0 26px 26px 0;
         border-bottom-left-radius: 90px 100%;
     }
     .pincl-club__sign { left: 46%; top: 42%; }

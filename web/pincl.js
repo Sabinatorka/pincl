@@ -392,7 +392,7 @@
                     '<div class="pincl-club__text">' +
                         '<span class="pincl-club__pill">Pinčlovna</span>' +
                         '<h2 id="pincl-club-title" class="pincl-club__title">Ne každá hra musí bydlet u&nbsp;<em>tebe.</em></h2>' +
-                        '<p class="pincl-club__lead">Vyzkoušej ji. Zahraj. Vrať. A&nbsp;třeba se příště potkáte znovu. V&nbsp;naší půjčovně najdeš hry, které si můžeš nejdřív otestovat.</p>' +
+                        '<p class="pincl-club__lead">Vyzkoušej ji. Zahraj. Vrať. A&nbsp;třeba se příště potkáte znovu. V&nbsp;naší půjčovně najdeš desítky her, které si můžeš nejdříve otestovat.</p>' +
                         '<a class="pincl-club__btn" href="/pinclovna/">Objevit PINČLOVNU ' + arrow + '</a>' +
                     '</div>' +
                     '<a class="pincl-club__scene" href="/pinclovna/" tabindex="-1" aria-hidden="true">' +

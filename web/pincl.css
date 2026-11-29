@@ -10811,16 +10811,22 @@ html body {
 .pincl-club__shelves {
     position: absolute;
     inset: 0;
+    background: #22150F;
+}
+.pincl-club__books {
+    display: block;
+    width: 100%;
+    height: 100%;
+    filter: saturate(0.85) brightness(0.62);
+}
+/* Šero: dole tmavěji, uprostřed modravý odlesk neonu */
+.pincl-club__shelves::after {
+    content: "";
+    position: absolute;
+    inset: 0;
     background:
-        radial-gradient(ellipse 60% 55% at 50% 40%, rgba(40, 120, 255, 0.16), transparent 70%),
-        linear-gradient(180deg, rgba(10, 6, 5, 0.25) 0%, rgba(10, 6, 5, 0.55) 70%, rgba(10, 6, 5, 0.85) 100%),
-        repeating-linear-gradient(180deg, transparent 0 58px, #3a2216 58px 64px, #1a0f0a 64px 66px),
-        repeating-linear-gradient(90deg,
-            #7a2e2a 0 13px, #2f5d7c 13px 27px, #c99a3b 27px 34px, #4d6b3a 34px 52px,
-            #5a3a6e 52px 63px, #1f1a17 63px 67px, #b5643a 67px 86px, #24506a 86px 97px,
-            #8c7a3a 97px 104px, #6b2440 104px 121px, #2c4a52 121px 133px, #1f1a17 133px 137px);
-    background-color: #241712;
-    filter: saturate(0.9) brightness(0.8);
+        radial-gradient(ellipse 55% 50% at 50% 42%, rgba(40, 120, 255, 0.18), transparent 70%),
+        linear-gradient(180deg, rgba(10, 6, 5, 0.1) 0%, rgba(10, 6, 5, 0.35) 65%, rgba(10, 6, 5, 0.75) 100%);
 }
 /* Teplé světlo lampy a pink/cyan odlesk neonu */
 .pincl-club__lamp {
@@ -10843,8 +10849,8 @@ html body {
     gap: clamp(8px, 2vw, 16px);
     padding: clamp(14px, 3vw, 22px) clamp(18px, 4vw, 30px);
     border-radius: 10px;
-    background: rgba(8, 10, 30, 0.55);
-    box-shadow: 0 0 0 1px rgba(120, 200, 255, 0.12), 0 0 40px rgba(40, 120, 255, 0.25);
+    background: rgba(8, 10, 24, 0.78);
+    box-shadow: 0 0 0 1px rgba(120, 200, 255, 0.1), 0 10px 40px rgba(0, 0, 0, 0.45), 0 0 46px rgba(40, 120, 255, 0.22);
     white-space: nowrap;
 }
 .pincl-club__neon {
@@ -10989,7 +10995,7 @@ html body {
         padding: 24px 14px 14px 18px;
     }
     .pincl-club__note li { font-size: 23px; }
-    .pincl-club__note p { font-size: 19px; }
+    .pincl-club__note p { font-size: 18px; }
 }
 @media (min-width: 1280px) {
     .pincl-club__text { padding-left: 56px; }

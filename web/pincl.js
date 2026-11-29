@@ -339,6 +339,53 @@
         const meeple =
             '<svg class="pincl-club__meeple" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8c8.8 0 15.5 6.7 15.5 15.2 0 5.6-2.6 9.6-5.8 12.6 10.4 1.8 28.6 5.6 32.6 11.8 3 4.8-1.6 9-7.6 9-5 0-11.6-1-16.6-2 3 9 10 21.8 13.8 29.6 2.2 4.8-.2 9.8-5.8 9.8H63.4c-3.8 0-6-2-7.8-5.8L50 78.4l-5.6 9.8c-1.8 3.8-4 5.8-7.8 5.8H23.9c-5.6 0-8-5-5.8-9.8 3.8-7.8 10.8-20.6 13.8-29.6-5 1-11.6 2-16.6 2-6 0-10.6-4.2-7.6-9 4-6.2 22.2-10 32.6-11.8-3.2-3-5.8-7-5.8-12.6C34.5 14.7 41.2 8 50 8z"/></svg>';
 
+        /* Police s krabicemi her jako SVG. Náhoda je „pevná“ (seed),
+           takže police vypadají při každém načtení stejně. */
+        let seed = 7;
+        const rnd = function () {
+            seed = (seed * 9301 + 49297) % 233280;
+            return seed / 233280;
+        };
+        const colors = ["#8E3B33", "#2F5D7C", "#C99A3B", "#4D6B3A", "#5A3A6E", "#B5643A",
+            "#24506A", "#8C7A3A", "#6B2440", "#2C4A52", "#A8452F", "#3E6E8C", "#D9B45A", "#40305A"];
+        let books = "";
+        const rowH = 76;
+        for (let row = 0; row < 6; row++) {
+            const base = 20 + (row + 1) * rowH;
+            let x = -4;
+            while (x < 640) {
+                const r = rnd();
+                if (r < 0.07) { x += 10 + rnd() * 18; continue; }
+                if (r < 0.2) {
+                    /* ležící krabice naskládané na sobě */
+                    const w = 46 + rnd() * 30;
+                    let y = base;
+                    const count = 2 + Math.floor(rnd() * 3);
+                    for (let k = 0; k < count; k++) {
+                        const h = 9 + rnd() * 8;
+                        y -= h;
+                        books += '<rect x="' + (x + rnd() * 4).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + (w - rnd() * 6).toFixed(1) + '" height="' + (h - 1).toFixed(1) + '" fill="' + colors[Math.floor(rnd() * colors.length)] + '"/>';
+                    }
+                    x += w + 3;
+                    continue;
+                }
+                const w = 9 + rnd() * 17;
+                const h = 40 + rnd() * 26;
+                const c = colors[Math.floor(rnd() * colors.length)];
+                books += '<rect x="' + x.toFixed(1) + '" y="' + (base - h).toFixed(1) + '" width="' + (w - 1.2).toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + c + '"/>';
+                if (rnd() < 0.5) {
+                    books += '<rect x="' + x.toFixed(1) + '" y="' + (base - h + 6 + rnd() * 10).toFixed(1) + '" width="' + (w - 1.2).toFixed(1) + '" height="3" fill="rgba(255,235,200,.35)"/>';
+                }
+                x += w;
+            }
+            books += '<rect x="0" y="' + base + '" width="640" height="7" fill="#4A2C1C"/>' +
+                '<rect x="0" y="' + (base + 7) + '" width="640" height="3" fill="#1A0F0A"/>';
+        }
+        const shelves =
+            '<svg class="pincl-club__books" viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+                '<rect width="640" height="480" fill="#22150F"/>' + books +
+            '</svg>';
+
         const html =
             '<section id="pincl-club" class="pincl-club" aria-labelledby="pincl-club-title">' +
                 '<div class="pincl-club__card">' +
@@ -349,7 +396,7 @@
                         '<a class="pincl-club__btn" href="/pinclovna/">Objevit PINČLOVNU ' + arrow + '</a>' +
                     '</div>' +
                     '<a class="pincl-club__scene" href="/pinclovna/" tabindex="-1" aria-hidden="true">' +
-                        '<span class="pincl-club__shelves"></span>' +
+                        '<span class="pincl-club__shelves">' + shelves + '</span>' +
                         '<span class="pincl-club__lamp"></span>' +
                         '<span class="pincl-club__sign">' +
                             '<span class="pincl-club__neon">PINČLOVNA</span>' +

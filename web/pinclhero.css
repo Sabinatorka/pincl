@@ -306,9 +306,21 @@
 
 /* ---------- Úzké displeje ---------- */
 @media (max-width: 519px) {
-  .pincl-hero__picks { grid-template-columns: minmax(0, 1fr); max-width: none; }
+  /* Dlaždice i na mobilu po dvou (2×2) jako na větších obrazovkách.
+     Aby se vešly, mají menší okraje, písmo a šipku. */
+  .pincl-hero__picks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: none; }
+  .pincl-hero__picks a { gap: 6px; padding: 13px 11px 14px 13px; border-radius: 14px; }
+  .pincl-hero__picks b { font-size: 14.5px; line-height: 1.25; margin-bottom: 3px; }
+  .pincl-hero__picks i { font-size: 12.5px; line-height: 1.4; }
+  .pincl-hero__picks svg { width: 14px; height: 14px; margin-top: 1px; }
   .pincl-hero__wall { height: 240px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pincl-hero__col--c { display: none; }
+}
+/* Nejužší telefony: bez šipky, ať se nadpisy nelámou na tři řádky. */
+@media (max-width: 374px) {
+  .pincl-hero__picks a { padding: 12px 10px 13px 12px; }
+  .pincl-hero__picks b { font-size: 14px; }
+  .pincl-hero__picks svg { display: none; }
 }
 
 /* ---------- Kdo nechce pohyb, nedostane ho ---------- */

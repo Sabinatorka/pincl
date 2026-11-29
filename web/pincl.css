@@ -11049,11 +11049,11 @@ html body {
 .pincl-buddy__arm-l {
     transform-box: view-box;
 }
-.pincl-buddy__body { transform-origin: 40px 83px; }
-.pincl-buddy__shadow { transform-origin: 40px 86px; }
-.pincl-buddy__eyes { transform-origin: 40px 42px; }
-.pincl-buddy__arm-r { transform-origin: 57px 50px; }
-.pincl-buddy__arm-l { transform-origin: 23px 50px; }
+.pincl-buddy__body { transform-origin: 40px 85px; }
+.pincl-buddy__shadow { transform-origin: 40px 87px; }
+.pincl-buddy__eyes { transform-origin: 40px 22px; }
+.pincl-buddy__arm-r { transform-origin: 47px 40px; }
+.pincl-buddy__arm-l { transform-origin: 33px 40px; }
 
 @media (prefers-reduced-motion: no-preference) {
     /* Samovolné mrknutí, každý panďulák v jinou chvíli */

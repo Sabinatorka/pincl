@@ -455,24 +455,28 @@
         };
         return (
             '<svg class="pincl-buddy" viewBox="0 0 84 92" aria-hidden="true">' +
-                '<ellipse class="pincl-buddy__shadow" cx="40" cy="86" rx="17" ry="3.6" fill="rgba(0,0,0,.13)"/>' +
+                '<ellipse class="pincl-buddy__shadow" cx="40" cy="87" rx="19" ry="3.6" fill="rgba(0,0,0,.13)"/>' +
                 '<g class="pincl-buddy__body">' +
-                    '<rect x="29" y="70" width="8" height="13" rx="4" fill="' + dark + '"/>' +
-                    '<rect x="43" y="70" width="8" height="13" rx="4" fill="' + dark + '"/>' +
-                    '<path class="pincl-buddy__arm-l" d="M23 50 Q14 55 11 63" fill="none" stroke="' + dark + '" stroke-width="5" stroke-linecap="round"/>' +
-                    '<rect x="20" y="20" width="40" height="56" rx="20" fill="' + color + '"/>' +
-                    '<ellipse cx="31" cy="34" rx="5" ry="8" fill="rgba(255,255,255,.28)"/>' +
-                    '<path d="M36 19 Q38 11 44 9" fill="none" stroke="' + dark + '" stroke-width="3" stroke-linecap="round"/>' +
+                    /* levá ruka – pahýl jako u figurky */
+                    '<path class="pincl-buddy__arm-l" d="M33 40 L16 47" fill="none" stroke="' + color + '" stroke-width="11" stroke-linecap="round"/>' +
+                    /* trup a nohy figurky */
+                    '<path d="M32 30 C29 40 30 48 28 56 L20 77 Q17.5 85 25 85 L32 85 Q35.5 85 37 81.5 L40 73 L43 81.5 Q44.5 85 48 85 L55 85 Q62.5 85 60 77 L52 56 C50 48 51 40 48 30 Z" fill="' + color + '"/>' +
+                    '<path d="M40 73 L37 81.5 Q35.5 85 32 85 L25 85" fill="none" stroke="' + dark + '" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>' +
+                    '<path d="M40 73 L43 81.5 Q44.5 85 48 85 L55 85" fill="none" stroke="' + dark + '" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>' +
+                    /* hlava */
+                    '<circle cx="40" cy="22" r="13" fill="' + color + '"/>' +
+                    '<ellipse cx="34.5" cy="15.5" rx="4" ry="2.6" fill="rgba(255,255,255,.35)" transform="rotate(-25 34.5 15.5)"/>' +
                     '<g class="pincl-buddy__eyes">' +
-                        '<ellipse cx="34" cy="42" rx="3.4" ry="4.4" fill="#1E1E1E"/>' +
-                        '<ellipse cx="47" cy="42" rx="3.4" ry="4.4" fill="#1E1E1E"/>' +
-                        '<circle cx="35.2" cy="40.4" r="1.2" fill="#fff"/><circle cx="48.2" cy="40.4" r="1.2" fill="#fff"/>' +
+                        '<ellipse cx="35.5" cy="22" rx="2.8" ry="3.6" fill="#1E1E1E"/>' +
+                        '<ellipse cx="44.5" cy="22" rx="2.8" ry="3.6" fill="#1E1E1E"/>' +
+                        '<circle cx="36.5" cy="20.7" r="1" fill="#fff"/><circle cx="45.5" cy="20.7" r="1" fill="#fff"/>' +
                     '</g>' +
-                    '<circle cx="29" cy="50" r="2.6" fill="rgba(255,120,140,.45)"/><circle cx="52" cy="50" r="2.6" fill="rgba(255,120,140,.45)"/>' +
-                    '<path d="M36.5 51 Q40.5 55 44.5 51" fill="none" stroke="#1E1E1E" stroke-width="2" stroke-linecap="round"/>' +
+                    '<circle cx="31" cy="27.5" r="2.3" fill="rgba(255,120,140,.5)"/><circle cx="49" cy="27.5" r="2.3" fill="rgba(255,120,140,.5)"/>' +
+                    '<path d="M37 28 Q40 31 43 28" fill="none" stroke="#1E1E1E" stroke-width="1.8" stroke-linecap="round"/>' +
+                    /* pravá ruka s předmětem */
                     '<g class="pincl-buddy__arm-r">' +
-                        '<path d="M57 50 Q64 46 67 38" fill="none" stroke="' + dark + '" stroke-width="5" stroke-linecap="round"/>' +
-                        props[prop] +
+                        '<path d="M47 40 L63 32" fill="none" stroke="' + color + '" stroke-width="11" stroke-linecap="round"/>' +
+                        '<g transform="translate(1 -10)">' + props[prop] + '</g>' +
                     '</g>' +
                 '</g>' +
             '</svg>'

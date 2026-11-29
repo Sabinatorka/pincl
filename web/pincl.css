@@ -10647,3 +10647,15 @@ body #pincl-age-picker .pincl-age-arrow-next {
         margin-right: 10px;
     }
 }
+
+/* ====================================================================
+   PINČL – BÍLÉ POZADÍ STRÁNKY NA VŠECH ŠÍŘKÁCH
+
+   Šablona má pozadí stránky šedé (#f5f6f8). Bílé ho dělá až nastavení
+   vzhledu v Shoptetu, a to jen na širokých obrazovkách. Na mobilu
+   a tabletu tak bylo šedé a bílé hero na něm vypadalo jako vystřižené.
+   Teď je všude bílé jako na velkém monitoru.
+   ==================================================================== */
+html body {
+    background-color: #ffffff;
+}

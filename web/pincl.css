@@ -11042,6 +11042,9 @@ html body {
     height: 68px;
     /* Šablona dává SVG overflow: hidden – při poskoku by se uřízla hlava */
     overflow: visible !important;
+    /* Hero je v kódu za lištou a kreslí se přes ni – panďulák musí být navrchu */
+    position: relative;
+    z-index: 3;
 }
 .pincl-buddy__body,
 .pincl-buddy__shadow,

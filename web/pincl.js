@@ -323,8 +323,59 @@
     }
 
 
+    /* PINČL – BANNER PINČLOVNY NA ÚVODCE
+       Vkládá se hned za Novinky (před výběr podle věku). Je to HTML
+       z tohoto skriptu, ne banner ze Shoptetu – banner by šablona
+       zavřela do úzkého sloupce. Vzhled je v pincl.css (PINČLOVNA). */
+    function addPinclovnaBanner() {
+        if (!document.body.classList.contains("type-index")) return;
+        if (document.getElementById("pincl-club")) return;
+
+        const novinky = document.querySelector(".products-block.homepage-products-2");
+        if (!novinky) return;
+
+        const arrow =
+            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+        const meeple =
+            '<svg class="pincl-club__meeple" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8c8.8 0 15.5 6.7 15.5 15.2 0 5.6-2.6 9.6-5.8 12.6 10.4 1.8 28.6 5.6 32.6 11.8 3 4.8-1.6 9-7.6 9-5 0-11.6-1-16.6-2 3 9 10 21.8 13.8 29.6 2.2 4.8-.2 9.8-5.8 9.8H63.4c-3.8 0-6-2-7.8-5.8L50 78.4l-5.6 9.8c-1.8 3.8-4 5.8-7.8 5.8H23.9c-5.6 0-8-5-5.8-9.8 3.8-7.8 10.8-20.6 13.8-29.6-5 1-11.6 2-16.6 2-6 0-10.6-4.2-7.6-9 4-6.2 22.2-10 32.6-11.8-3.2-3-5.8-7-5.8-12.6C34.5 14.7 41.2 8 50 8z"/></svg>';
+
+        const html =
+            '<section id="pincl-club" class="pincl-club" aria-labelledby="pincl-club-title">' +
+                '<div class="pincl-club__card">' +
+                    '<div class="pincl-club__text">' +
+                        '<span class="pincl-club__pill">Pinčlovna</span>' +
+                        '<h2 id="pincl-club-title" class="pincl-club__title">Ne každá hra musí bydlet u&nbsp;<em>tebe.</em></h2>' +
+                        '<p class="pincl-club__lead">Vyzkoušej ji. Zahraj. Vrať. A&nbsp;třeba se příště potkáte znovu. V&nbsp;naší půjčovně najdeš hry, které si můžeš nejdřív otestovat.</p>' +
+                        '<a class="pincl-club__btn" href="/pinclovna/">Objevit PINČLOVNU ' + arrow + '</a>' +
+                    '</div>' +
+                    '<a class="pincl-club__scene" href="/pinclovna/" tabindex="-1" aria-hidden="true">' +
+                        '<span class="pincl-club__shelves"></span>' +
+                        '<span class="pincl-club__lamp"></span>' +
+                        '<span class="pincl-club__sign">' +
+                            '<span class="pincl-club__neon">PINČLOVNA</span>' +
+                            meeple +
+                        '</span>' +
+                    '</a>' +
+                    '<div class="pincl-club__note" aria-hidden="true">' +
+                        '<span class="pincl-club__pin"></span>' +
+                        '<ul>' +
+                            '<li>Vyzkoušej</li>' +
+                            '<li>Zahraj</li>' +
+                            '<li>Vrať</li>' +
+                            '<li>Zamiluj se…</li>' +
+                        '</ul>' +
+                        '<p>…nebo vyber jinou <span class="pincl-club__heart">♥</span></p>' +
+                    '</div>' +
+                '</div>' +
+            '</section>';
+
+        novinky.insertAdjacentHTML("afterend", html);
+    }
+
+
     /* PINČL – SPOLEČNÉ SPUŠTĚNÍ ÚPRAV */
     function runPinclScripts() {
+        addPinclovnaBanner();
         reorderProductCards();
         setSearchPlaceholder();
         addNovinkySubtitle();

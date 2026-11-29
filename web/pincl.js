@@ -455,28 +455,28 @@
         };
         return (
             '<svg class="pincl-buddy" viewBox="0 0 84 92" aria-hidden="true">' +
-                '<ellipse class="pincl-buddy__shadow" cx="40" cy="87" rx="19" ry="3.6" fill="rgba(0,0,0,.13)"/>' +
+                '<ellipse class="pincl-buddy__shadow" cx="40" cy="87" rx="18" ry="3.6" fill="rgba(0,0,0,.13)"/>' +
                 '<g class="pincl-buddy__body">' +
-                    /* levá ruka – pahýl jako u figurky */
-                    '<path class="pincl-buddy__arm-l" d="M33 40 L16 47" fill="none" stroke="' + color + '" stroke-width="11" stroke-linecap="round"/>' +
-                    /* trup a nohy figurky */
-                    '<path d="M32 30 C29 40 30 48 28 56 L20 77 Q17.5 85 25 85 L32 85 Q35.5 85 37 81.5 L40 73 L43 81.5 Q44.5 85 48 85 L55 85 Q62.5 85 60 77 L52 56 C50 48 51 40 48 30 Z" fill="' + color + '"/>' +
-                    '<path d="M40 73 L37 81.5 Q35.5 85 32 85 L25 85" fill="none" stroke="' + dark + '" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>' +
-                    '<path d="M40 73 L43 81.5 Q44.5 85 48 85 L55 85" fill="none" stroke="' + dark + '" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>' +
-                    /* hlava */
-                    '<circle cx="40" cy="22" r="13" fill="' + color + '"/>' +
-                    '<ellipse cx="34.5" cy="15.5" rx="4" ry="2.6" fill="rgba(255,255,255,.35)" transform="rotate(-25 34.5 15.5)"/>' +
+                    /* levá ručka */
+                    '<path class="pincl-buddy__arm-l" d="M30 50 L15 58" fill="none" stroke="' + color + '" stroke-width="11" stroke-linecap="round"/>' +
+                    /* tělo figurky bez nožiček, dole zakulacené */
+                    '<path d="M31 38 C28 50 26 62 22 74 Q20 84 30 84 L50 84 Q60 84 58 74 C54 62 52 50 49 38 Z" fill="' + color + '"/>' +
+                    /* hlava s velkým obličejem */
+                    '<circle cx="40" cy="28" r="18" fill="' + color + '"/>' +
+                    '<ellipse cx="31" cy="18" rx="5" ry="3" fill="rgba(255,255,255,.3)" transform="rotate(-30 31 18)"/>' +
                     '<g class="pincl-buddy__eyes">' +
-                        '<ellipse cx="35.5" cy="22" rx="2.8" ry="3.6" fill="#1E1E1E"/>' +
-                        '<ellipse cx="44.5" cy="22" rx="2.8" ry="3.6" fill="#1E1E1E"/>' +
-                        '<circle cx="36.5" cy="20.7" r="1" fill="#fff"/><circle cx="45.5" cy="20.7" r="1" fill="#fff"/>' +
+                        '<ellipse cx="33.35" cy="29" rx="4" ry="5.1" fill="#1E1E1E"/>' +
+                        '<ellipse cx="46.65" cy="29" rx="4" ry="5.1" fill="#1E1E1E"/>' +
+                        '<circle cx="34.7" cy="26.9" r="1.5" fill="#fff"/><circle cx="48" cy="26.9" r="1.5" fill="#fff"/>' +
+                        '<circle cx="32.4" cy="30.3" r=".75" fill="#fff"/><circle cx="45.7" cy="30.3" r=".75" fill="#fff"/>' +
                     '</g>' +
-                    '<circle cx="31" cy="27.5" r="2.3" fill="rgba(255,120,140,.5)"/><circle cx="49" cy="27.5" r="2.3" fill="rgba(255,120,140,.5)"/>' +
-                    '<path d="M37 28 Q40 31 43 28" fill="none" stroke="#1E1E1E" stroke-width="1.8" stroke-linecap="round"/>' +
-                    /* pravá ruka s předmětem */
+                    '<ellipse cx="27.6" cy="34.7" rx="3.2" ry="2.2" fill="rgba(255,120,140,.55)"/>' +
+                    '<ellipse cx="52.4" cy="34.7" rx="3.2" ry="2.2" fill="rgba(255,120,140,.55)"/>' +
+                    '<path d="M36.2 34.7 Q40 38.5 43.8 34.7" fill="none" stroke="#1E1E1E" stroke-width="1.9" stroke-linecap="round"/>' +
+                    /* pravá ručka s předmětem */
                     '<g class="pincl-buddy__arm-r">' +
-                        '<path d="M47 40 L63 32" fill="none" stroke="' + color + '" stroke-width="11" stroke-linecap="round"/>' +
-                        '<g transform="translate(1 -10)">' + props[prop] + '</g>' +
+                        '<path d="M50 50 L66 38" fill="none" stroke="' + color + '" stroke-width="11" stroke-linecap="round"/>' +
+                        '<g transform="translate(0 2)">' + props[prop] + '</g>' +
                     '</g>' +
                 '</g>' +
             '</svg>'

@@ -11051,9 +11051,9 @@ html body {
 }
 .pincl-buddy__body { transform-origin: 40px 85px; }
 .pincl-buddy__shadow { transform-origin: 40px 87px; }
-.pincl-buddy__eyes { transform-origin: 40px 22px; }
-.pincl-buddy__arm-r { transform-origin: 47px 40px; }
-.pincl-buddy__arm-l { transform-origin: 33px 40px; }
+.pincl-buddy__eyes { transform-origin: 40px 29px; }
+.pincl-buddy__arm-r { transform-origin: 50px 50px; }
+.pincl-buddy__arm-l { transform-origin: 30px 50px; }
 
 @media (prefers-reduced-motion: no-preference) {
     /* Samovolné mrknutí, každý panďulák v jinou chvíli */

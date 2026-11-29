@@ -10684,7 +10684,7 @@ html body {
     --club-cream: #FFFBF4;
 
     width: 100%;
-    margin: 56px 0 48px;
+    margin: 16px 0 0;
     font-family: 'Poppins', Arial, sans-serif;
     color: var(--club-ink);
     text-align: left;
@@ -10992,7 +10992,7 @@ html body {
 
 /* ---------- Počítač: text vlevo, scéna vpravo ---------- */
 @media (min-width: 992px) {
-    .pincl-club { margin: 72px 0 56px; }
+    .pincl-club { margin: 36px 0 0; }
     .pincl-club__card {
         grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
         min-height: 440px;
@@ -11123,4 +11123,27 @@ html body {
    Mezera 7 px jako na ostatních šířkách. */
 body.mobile.in-index .products-block[class*="homepage-products"]:not(.products-additional) > .product {
     padding-top: 7px !important;
+}
+
+/* ====================================================================
+   PINČL – MEZERY MEZI SEKCEMI NA ÚVODCE
+
+   Mezery se sčítaly z více okrajů (banner + obsah stránky + výběr
+   podle věku + patička), takže na některých šířkách byly sekce daleko
+   od sebe. Tady je jedna mezera mezi každými dvěma sekcemi:
+   telefon cca 48 px, tablet cca 60 px, počítač cca 68 px.
+   ==================================================================== */
+html body.type-index #content-wrapper { margin-bottom: 0 !important; }
+html body.type-index #pincl-age-picker { padding: 26px 0 0 !important; }
+html body.type-index #footer { margin-top: 36px !important; }
+/* Mezi Novinkami a Pinčlovnou: na telefonu/tabletu bez puntíků slideru */
+@media (min-width: 768px) {
+    body.type-index:not(.mobile) .pincl-club { margin-top: 32px; }
+    html body.type-index #pincl-age-picker { padding-top: 36px !important; }
+    html body.type-index #footer { margin-top: 44px !important; }
+}
+@media (min-width: 992px) {
+    body.type-index .pincl-club { margin-top: 36px; }
+    html body.type-index #pincl-age-picker { padding-top: 44px !important; }
+    html body.type-index #footer { margin-top: 48px !important; }
 }

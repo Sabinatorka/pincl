@@ -10974,7 +10974,7 @@ html body {
     .pincl-club__lead { font-size: 16.5px; }
     .pincl-club { --club-note-h: 182px; }
     .pincl-club__sign { left: 50%; top: 44%; }
-    .pincl-club__note { right: -12px; width: 150px; }
+    .pincl-club__note { right: -8px; width: 150px; }
     .pincl-club__note li { font-size: 21px; }
 }
 
@@ -10998,8 +10998,8 @@ html body {
     .pincl-club__sign { left: 46%; top: 42%; }
     .pincl-club__note {
         top: auto;
-        bottom: -22px;
-        right: -18px;
+        bottom: -30px;
+        right: -6px;
         width: 168px;
         padding: 24px 14px 14px 18px;
     }

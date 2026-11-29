@@ -11040,7 +11040,8 @@ html body {
     display: block;
     width: 62px;
     height: 68px;
-    overflow: visible;
+    /* Šablona dává SVG overflow: hidden – při poskoku by se uřízla hlava */
+    overflow: visible !important;
 }
 .pincl-buddy__body,
 .pincl-buddy__shadow,

@@ -11010,7 +11010,7 @@ html body {
     .pincl-club { --club-fade: linear-gradient(90deg, #ffffff 0%, #ffffff 4%, rgba(255, 255, 255, 0.75) 18%, rgba(255, 255, 255, 0.3) 34%, rgba(255, 255, 255, 0) 52%); }
     /* Bez šedého proužku mezi textem a scénou (zakryje ho bílý lem textu) */
     .pincl-club__scene { background: #ffffff; margin-left: -2px; }
-    .pincl-club__text { box-shadow: 4px 0 0 #ffffff; }
+    .pincl-club__text { box-shadow: 4px 0 0 #ffffff; border-radius: 26px 0 0 26px; }
     .pincl-club__sign { left: 56%; top: 42%; }
     .pincl-club__note {
         top: auto;

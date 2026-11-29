@@ -10725,6 +10725,8 @@ html body {
     align-content: center;
     gap: 18px;
     padding: 26px 22px 30px;
+    box-shadow: 0 -4px 0 #ffffff;
+    border-radius: 0 0 26px 26px;
 }
 .pincl-club__pill {
     display: inline-block;
@@ -11006,8 +11008,9 @@ html body {
         border-radius: 0 26px 26px 0;
     }
     .pincl-club { --club-fade: linear-gradient(90deg, #ffffff 0%, #ffffff 4%, rgba(255, 255, 255, 0.75) 18%, rgba(255, 255, 255, 0.3) 34%, rgba(255, 255, 255, 0) 52%); }
-    /* Bez tmavého proužku na levém okraji scény */
+    /* Bez šedého proužku mezi textem a scénou (zakryje ho bílý lem textu) */
     .pincl-club__scene { background: #ffffff; margin-left: -2px; }
+    .pincl-club__text { box-shadow: 4px 0 0 #ffffff; }
     .pincl-club__sign { left: 56%; top: 42%; }
     .pincl-club__note {
         top: auto;

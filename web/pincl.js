@@ -431,8 +431,77 @@
     }
 
 
+    /* PINČL – PANĎULÁCI MÍSTO IKONEK VÝHOD
+       Ikonky ze Shoptetu (obrázky) nahradí kreslení panďuláci v SVG.
+       Pořadí odpovídá pořadí výhod v administraci: 1. hra pro každý stůl
+       (kostka), 2. poštovné (balík), 3. servis (bublina), 4. věrnost (dárek).
+       Animace při najetí je v pincl.css (PANĎULÁCI). */
+    function pinclBuddySvg(color, dark, prop) {
+        const props = {
+            dice:
+                '<rect x="62" y="22" width="16" height="16" rx="3.5" fill="#fff" stroke="#1E1E1E" stroke-width="2"/>' +
+                '<circle cx="66.5" cy="26.5" r="1.6" fill="#1E1E1E"/><circle cx="70" cy="30" r="1.6" fill="#1E1E1E"/><circle cx="73.5" cy="33.5" r="1.6" fill="#1E1E1E"/>',
+            parcel:
+                '<rect x="60" y="22" width="19" height="16" rx="2.5" fill="#C9935B" stroke="#7A4E25" stroke-width="2"/>' +
+                '<path d="M69.5 22v16M60 28h19" stroke="#F5DDB5" stroke-width="2.2"/>',
+            bubble:
+                '<path d="M60 20h18a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4h-9l-5 5v-5h-4a4 4 0 0 1-4-4v-9a4 4 0 0 1 4-4z" fill="#fff" stroke="#1E1E1E" stroke-width="2"/>' +
+                '<circle cx="64" cy="28.5" r="1.7" fill="#1E1E1E"/><circle cx="69" cy="28.5" r="1.7" fill="#1E1E1E"/><circle cx="74" cy="28.5" r="1.7" fill="#1E1E1E"/>',
+            gift:
+                '<rect x="61" y="26" width="17" height="13" rx="2" fill="#E8584A" stroke="#9C2E25" stroke-width="2"/>' +
+                '<rect x="59.5" y="22" width="20" height="6" rx="2" fill="#E8584A" stroke="#9C2E25" stroke-width="2"/>' +
+                '<path d="M69.5 22v17" stroke="#FFD15C" stroke-width="2.6"/>' +
+                '<path d="M69.5 22c-2-4-7-5-6-1.5 1 2.5 6 1.5 6 1.5zm0 0c2-4 7-5 6-1.5-1 2.5-6 1.5-6 1.5z" fill="#FFD15C" stroke="#C99400" stroke-width="1"/>'
+        };
+        return (
+            '<svg class="pincl-buddy" viewBox="0 0 84 92" aria-hidden="true">' +
+                '<ellipse class="pincl-buddy__shadow" cx="40" cy="86" rx="17" ry="3.6" fill="rgba(0,0,0,.13)"/>' +
+                '<g class="pincl-buddy__body">' +
+                    '<rect x="29" y="70" width="8" height="13" rx="4" fill="' + dark + '"/>' +
+                    '<rect x="43" y="70" width="8" height="13" rx="4" fill="' + dark + '"/>' +
+                    '<path class="pincl-buddy__arm-l" d="M23 50 Q14 55 11 63" fill="none" stroke="' + dark + '" stroke-width="5" stroke-linecap="round"/>' +
+                    '<rect x="20" y="20" width="40" height="56" rx="20" fill="' + color + '"/>' +
+                    '<ellipse cx="31" cy="34" rx="5" ry="8" fill="rgba(255,255,255,.28)"/>' +
+                    '<path d="M36 19 Q38 11 44 9" fill="none" stroke="' + dark + '" stroke-width="3" stroke-linecap="round"/>' +
+                    '<g class="pincl-buddy__eyes">' +
+                        '<ellipse cx="34" cy="42" rx="3.4" ry="4.4" fill="#1E1E1E"/>' +
+                        '<ellipse cx="47" cy="42" rx="3.4" ry="4.4" fill="#1E1E1E"/>' +
+                        '<circle cx="35.2" cy="40.4" r="1.2" fill="#fff"/><circle cx="48.2" cy="40.4" r="1.2" fill="#fff"/>' +
+                    '</g>' +
+                    '<circle cx="29" cy="50" r="2.6" fill="rgba(255,120,140,.45)"/><circle cx="52" cy="50" r="2.6" fill="rgba(255,120,140,.45)"/>' +
+                    '<path d="M36.5 51 Q40.5 55 44.5 51" fill="none" stroke="#1E1E1E" stroke-width="2" stroke-linecap="round"/>' +
+                    '<g class="pincl-buddy__arm-r">' +
+                        '<path d="M57 50 Q64 46 67 38" fill="none" stroke="' + dark + '" stroke-width="5" stroke-linecap="round"/>' +
+                        props[prop] +
+                    '</g>' +
+                '</g>' +
+            '</svg>'
+        );
+    }
+
+    function addBenefitBuddies() {
+        const items = document.querySelectorAll(".benefitBanner .benefitBanner__item");
+        if (!items.length) return;
+
+        const buddies = [
+            ["#E8584A", "#B83E33", "dice"],
+            ["#FFBB00", "#D39A00", "parcel"],
+            ["#149DA8", "#0F7E86", "bubble"],
+            ["#2E8FD0", "#1F6FA6", "gift"]
+        ];
+
+        items.forEach(function (item, i) {
+            const picture = item.querySelector(".benefitBanner__picture");
+            if (!picture || picture.querySelector(".pincl-buddy") || !buddies[i]) return;
+            picture.classList.add("has-pincl-buddy");
+            picture.insertAdjacentHTML("afterbegin", pinclBuddySvg(buddies[i][0], buddies[i][1], buddies[i][2]));
+        });
+    }
+
+
     /* PINČL – SPOLEČNÉ SPUŠTĚNÍ ÚPRAV */
     function runPinclScripts() {
+        addBenefitBuddies();
         addPinclovnaBanner();
         reorderProductCards();
         setSearchPlaceholder();

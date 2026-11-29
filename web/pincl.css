@@ -11022,3 +11022,94 @@ html body {
     .pincl-club__text { padding-left: 56px; }
     .pincl-club__neon { font-size: 52px; }
 }
+
+/* ====================================================================
+   PINČL – PANĎULÁCI V LIŠTĚ VÝHOD
+
+   SVG vkládá pincl.js (addBenefitBuddies) místo obrázkových ikonek.
+   Občas mrknou samy, po najetí myší (na mobilu po klepnutí) poskočí,
+   zamávají tím, co drží, a mrknou.
+   ==================================================================== */
+.benefitBanner__picture.has-pincl-buddy {
+    height: 68px !important;
+    min-height: 68px !important;
+    overflow: visible !important;
+}
+.benefitBanner__picture.has-pincl-buddy img { display: none !important; }
+.pincl-buddy {
+    display: block;
+    width: 62px;
+    height: 68px;
+    overflow: visible;
+}
+.pincl-buddy__body,
+.pincl-buddy__shadow,
+.pincl-buddy__eyes,
+.pincl-buddy__arm-r,
+.pincl-buddy__arm-l {
+    transform-box: view-box;
+}
+.pincl-buddy__body { transform-origin: 40px 83px; }
+.pincl-buddy__shadow { transform-origin: 40px 86px; }
+.pincl-buddy__eyes { transform-origin: 40px 42px; }
+.pincl-buddy__arm-r { transform-origin: 57px 50px; }
+.pincl-buddy__arm-l { transform-origin: 23px 50px; }
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Samovolné mrknutí, každý panďulák v jinou chvíli */
+    .pincl-buddy__eyes { animation: pincl-buddy-blink 5s infinite; }
+    .benefitBanner__item:nth-child(2) .pincl-buddy__eyes { animation-delay: 1.3s; }
+    .benefitBanner__item:nth-child(3) .pincl-buddy__eyes { animation-delay: 2.6s; }
+    .benefitBanner__item:nth-child(4) .pincl-buddy__eyes { animation-delay: 3.9s; }
+
+    .benefitBanner__item:hover .pincl-buddy__body,
+    .benefitBanner__item:focus-within .pincl-buddy__body {
+        animation: pincl-buddy-hop 0.9s ease-in-out infinite;
+    }
+    .benefitBanner__item:hover .pincl-buddy__shadow,
+    .benefitBanner__item:focus-within .pincl-buddy__shadow {
+        animation: pincl-buddy-shadow 0.9s ease-in-out infinite;
+    }
+    .benefitBanner__item:hover .pincl-buddy__arm-r,
+    .benefitBanner__item:focus-within .pincl-buddy__arm-r {
+        animation: pincl-buddy-wave 0.45s ease-in-out infinite alternate;
+    }
+    .benefitBanner__item:hover .pincl-buddy__arm-l,
+    .benefitBanner__item:focus-within .pincl-buddy__arm-l {
+        animation: pincl-buddy-wave-l 0.45s ease-in-out infinite alternate;
+    }
+    .benefitBanner__item:hover .pincl-buddy__eyes,
+    .benefitBanner__item:focus-within .pincl-buddy__eyes {
+        animation: pincl-buddy-blink 0.9s infinite;
+    }
+}
+@keyframes pincl-buddy-blink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    95% { transform: scaleY(0.1); }
+}
+@keyframes pincl-buddy-hop {
+    0%, 100% { transform: translateY(0) scale(1, 1); }
+    12% { transform: translateY(0) scale(1.06, 0.92); }
+    40% { transform: translateY(-9px) scale(0.96, 1.05); }
+    62% { transform: translateY(0) scale(1.04, 0.95); }
+    78% { transform: translateY(0) scale(1, 1); }
+}
+@keyframes pincl-buddy-shadow {
+    0%, 100%, 78% { transform: scale(1); opacity: 1; }
+    40% { transform: scale(0.65); opacity: 0.6; }
+}
+@keyframes pincl-buddy-wave {
+    from { transform: rotate(-10deg); }
+    to { transform: rotate(16deg); }
+}
+@keyframes pincl-buddy-wave-l {
+    from { transform: rotate(8deg); }
+    to { transform: rotate(-14deg); }
+}
+@media (max-width: 767px) {
+    .benefitBanner__picture.has-pincl-buddy {
+        height: 60px !important;
+        min-height: 60px !important;
+    }
+    .pincl-buddy { width: 55px; height: 60px; }
+}

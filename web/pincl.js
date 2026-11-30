@@ -549,8 +549,45 @@
     }
 
 
+    /* PINČL – PINČLÍK VYKUKUJÍCÍ ZPOZA PILULKY „NOVINKY“
+       Pilulka je dokreslená v CSS (::before nadpisu), proto se její šířka
+       měří a předává do CSS proměnné --pincl-pill-w. Hlava je za pilulkou,
+       ručičky před ní. Vzhled a pohyb v pincl.css (VYKUKUJÍCÍ PINČLÍK). */
+    function addNovinkyPeek() {
+        const heading = document.querySelector(".homepage-group-title.homepage-products-heading-2");
+        if (!heading) return;
+
+        const pillW = parseFloat(getComputedStyle(heading, "::before").width) || 108;
+        heading.style.setProperty("--pincl-pill-w", pillW + "px");
+        if (heading.querySelector(".pincl-peek")) return;
+
+        const Y = "#FFBB00", D = "#D39A00";
+        heading.insertAdjacentHTML(
+            "afterbegin",
+            '<span class="pincl-peek" aria-hidden="true">' +
+                '<svg class="pincl-peek__head" viewBox="0 0 44 40">' +
+                    '<circle cx="22" cy="22" r="17" fill="' + Y + '"/>' +
+                    '<ellipse cx="15" cy="13" rx="4.5" ry="2.6" fill="rgba(255,255,255,.35)" transform="rotate(-30 15 13)"/>' +
+                    '<g class="pincl-peek__eyes">' +
+                        '<ellipse cx="16" cy="21" rx="3.4" ry="4.4" fill="#1E1E1E"/>' +
+                        '<ellipse cx="28" cy="21" rx="3.4" ry="4.4" fill="#1E1E1E"/>' +
+                        '<circle cx="17.3" cy="19.3" r="1.3" fill="#fff"/><circle cx="29.3" cy="19.3" r="1.3" fill="#fff"/>' +
+                    '</g>' +
+                    '<ellipse cx="10.5" cy="27" rx="2.8" ry="1.9" fill="rgba(255,120,140,.55)"/>' +
+                    '<ellipse cx="33.5" cy="27" rx="2.8" ry="1.9" fill="rgba(255,120,140,.55)"/>' +
+                '</svg>' +
+                '<svg class="pincl-peek__hands" viewBox="0 0 44 10">' +
+                    '<ellipse cx="9" cy="5" rx="5" ry="4.2" fill="' + Y + '" stroke="' + D + '" stroke-width="1"/>' +
+                    '<ellipse cx="35" cy="5" rx="5" ry="4.2" fill="' + Y + '" stroke="' + D + '" stroke-width="1"/>' +
+                '</svg>' +
+            '</span>'
+        );
+    }
+
+
     /* PINČL – SPOLEČNÉ SPUŠTĚNÍ ÚPRAV */
     function runPinclScripts() {
+        addNovinkyPeek();
         addHeroPickFigures();
         addBenefitBuddies();
         addPinclovnaBanner();

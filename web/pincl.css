@@ -11271,7 +11271,7 @@ html body.type-index #footer { margin-top: 36px !important; }
 #pincl-age-picker .pincl-age-content { position: relative; }
 #pincl-age-picker .pincl-age-fig {
     position: absolute;
-    left: calc(50% + 38px);
+    left: calc(50% + 40px);
     z-index: 2;
     display: block;
     overflow: visible !important;
@@ -11280,7 +11280,7 @@ html body.type-index #footer { margin-top: 36px !important; }
 }
 #pincl-age-picker .pincl-age-fig__in > * {
     stroke: #ffffff;
-    stroke-width: 3;
+    stroke-width: 4;
     paint-order: stroke;
 }
 #pincl-age-picker .pincl-age-fig__in {

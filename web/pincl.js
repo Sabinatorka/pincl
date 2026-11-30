@@ -559,8 +559,8 @@
         const cards = document.querySelectorAll("#pincl-age-picker .pincl-age-card");
         if (!cards.length) return;
         const map = {
-            three: [22, "#F2B705"], five: [28, "#69B578"], seven: [34, "#149DA8"],
-            ten: [40, "#149DA8"], twelve: [46, "#149DA8"], eighteen: [52, "#D14B4B"]
+            three: [26, "#F2B705"], five: [32, "#69B578"], seven: [38, "#149DA8"],
+            ten: [44, "#149DA8"], twelve: [50, "#149DA8"], eighteen: [56, "#D14B4B"]
         };
         cards.forEach(function (card) {
             const content = card.querySelector(".pincl-age-content");
@@ -572,7 +572,7 @@
             const h = map[key][0], c = map[key][1];
             content.insertAdjacentHTML(
                 "afterbegin",
-                '<svg class="pincl-age-fig" viewBox="0 0 42 47" style="height:' + h + 'px;width:' + (h * 42 / 47).toFixed(1) + 'px;top:-' + h + 'px" aria-hidden="true">' +
+                '<svg class="pincl-age-fig" viewBox="0 0 42 47" style="height:' + h + 'px;width:' + (h * 42 / 47).toFixed(1) + 'px;top:' + (31 - h) + 'px" aria-hidden="true">' +
                     '<g class="pincl-age-fig__in">' +
                         '<rect x="8" y="17" width="26" height="26" rx="11" fill="' + c + '"/>' +
                         '<circle cx="21" cy="10" r="10" fill="' + c + '"/>' +

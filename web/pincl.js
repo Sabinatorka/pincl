@@ -503,8 +503,55 @@
     }
 
 
+    /* PINČL – PINČLÍCI V DLAŽDICÍCH HERO
+       Zjednodušené figurky (jako v krátkém popisku produktu) ukazují
+       situaci: 1. večer ve dvou, 2. návštěva, 3. rodina, 4. zavařený mozek.
+       Pořadí = pořadí dlaždic v HTML hero. Vzhled v pincl.css (PINČLÍCI V HERO). */
+    function pinclFig(x, s, color) {
+        const y = 46 * (1 - s);
+        return (
+            '<g class="pincl-fig"><g transform="translate(' + x + ' ' + y.toFixed(1) + ') scale(' + s + ')">' +
+                '<ellipse class="pincl-fig__foot" cx="14" cy="43.5" rx="4.5" ry="2.6"/>' +
+                '<ellipse class="pincl-fig__foot" cx="28" cy="43.5" rx="4.5" ry="2.6"/>' +
+                '<rect class="pincl-fig__b" x="8" y="17" width="26" height="25" rx="11" fill="' + color + '"/>' +
+                '<circle class="pincl-fig__b" cx="21" cy="10" r="10" fill="' + color + '"/>' +
+            '</g></g>'
+        );
+    }
+
+    function addHeroPickFigures() {
+        const tiles = document.querySelectorAll(".pincl-hero__picks a");
+        if (!tiles.length) return;
+
+        const P = "#149DA8", Y = "#F2B705", T = "#DD6A3A", R = "#D14B4B";
+        const heart = '<path class="pincl-fig__extra" d="M36 -1.5c-1.6-2.6-5.8-1.6-5.2 1.6.4 2 2.8 3.4 5.2 5.2 2.4-1.8 4.8-3.2 5.2-5.2.6-3.2-3.6-4.2-5.2-1.6z" fill="' + R + '"/>';
+        const steam =
+            '<path class="pincl-fig__steam" d="M14 -2q-3-3 0-6t0-6"/>' +
+            '<path class="pincl-fig__steam" d="M21 -3q-3-3 0-6t0-6"/>' +
+            '<path class="pincl-fig__steam" d="M28 -2q-3-3 0-6t0-6"/>';
+        const groups = [
+            { w: 72, html: pinclFig(0, 1, R) + pinclFig(30, 1, P) + heart },
+            { w: 116, html: pinclFig(0, 0.85, P) + pinclFig(26, 0.85, Y) + pinclFig(52, 0.85, T) + pinclFig(78, 0.85, R) },
+            { w: 120, html: pinclFig(0, 1, P) + pinclFig(36, 0.62, Y) + pinclFig(57, 0.62, T) + pinclFig(80, 1, R) },
+            { w: 42, html: pinclFig(0, 1, P) + steam }
+        ];
+
+        tiles.forEach(function (a, i) {
+            const box = a.querySelector("span");
+            if (!box || box.querySelector(".pincl-pick-figs") || !groups[i]) return;
+            box.insertAdjacentHTML(
+                "afterbegin",
+                '<svg class="pincl-pick-figs" viewBox="0 -16 ' + groups[i].w + ' 64" style="aspect-ratio:' + groups[i].w + ' / 64" aria-hidden="true">' +
+                    groups[i].html +
+                '</svg>'
+            );
+        });
+    }
+
+
     /* PINČL – SPOLEČNÉ SPUŠTĚNÍ ÚPRAV */
     function runPinclScripts() {
+        addHeroPickFigures();
         addBenefitBuddies();
         addPinclovnaBanner();
         reorderProductCards();

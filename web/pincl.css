@@ -11193,3 +11193,66 @@ html body.type-index #footer { margin-top: 36px !important; }
     body:not(.mobile) .top-navigation-bar-menu li a { font-size: 10.5px !important; }
     body:not(.mobile) .top-navigation-bar-menu li + li::before { left: -6.5px; width: 3px; height: 3px; margin-top: -1.5px; }
 }
+
+/* ====================================================================
+   PINČL – PINČLÍCI V DLAŽDICÍCH HERO
+
+   Skupinky figurek nad nadpisem dlaždice vkládá pincl.js
+   (addHeroPickFigures). Styl jako figurky v krátkém popisku produktu.
+   Při najetí dlaždice zpetrolejí – figurky zbělají a poskakují.
+   ==================================================================== */
+.pincl-pick-figs {
+    display: block;
+    height: 34px;
+    width: auto;
+    margin: 0 0 10px;
+    overflow: visible !important;
+}
+.pincl-fig__foot { fill: rgba(30, 30, 30, 0.18); transition: fill 0.16s ease; }
+.pincl-fig__b,
+.pincl-fig__extra { transition: fill 0.16s ease; }
+.pincl-fig__steam {
+    fill: none;
+    stroke: #A3AAB2;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    transition: stroke 0.16s ease;
+}
+.pincl-fig { transform-box: fill-box; transform-origin: 50% 100%; }
+
+.pincl-hero__picks a:hover .pincl-fig__b,
+.pincl-hero__picks a:focus-visible .pincl-fig__b,
+.pincl-hero__picks a:hover .pincl-fig__extra,
+.pincl-hero__picks a:focus-visible .pincl-fig__extra { fill: #ffffff; }
+.pincl-hero__picks a:hover .pincl-fig__foot,
+.pincl-hero__picks a:focus-visible .pincl-fig__foot { fill: rgba(255, 255, 255, 0.35); }
+.pincl-hero__picks a:hover .pincl-fig__steam,
+.pincl-hero__picks a:focus-visible .pincl-fig__steam { stroke: #ffffff; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .pincl-hero__picks a:hover .pincl-fig,
+    .pincl-hero__picks a:focus-visible .pincl-fig {
+        animation: pincl-fig-hop 0.5s ease-in-out infinite alternate;
+    }
+    .pincl-hero__picks a:hover .pincl-fig:nth-child(2) { animation-delay: 0.12s; }
+    .pincl-hero__picks a:hover .pincl-fig:nth-child(3) { animation-delay: 0.24s; }
+    .pincl-hero__picks a:hover .pincl-fig:nth-child(4) { animation-delay: 0.36s; }
+    .pincl-hero__picks a:hover .pincl-fig__steam,
+    .pincl-hero__picks a:focus-visible .pincl-fig__steam {
+        animation: pincl-fig-steam 0.9s ease-in-out infinite;
+    }
+    .pincl-hero__picks a:hover .pincl-fig__steam:nth-of-type(2) { animation-delay: 0.3s; }
+    .pincl-hero__picks a:hover .pincl-fig__steam:nth-of-type(3) { animation-delay: 0.6s; }
+}
+@keyframes pincl-fig-hop {
+    from { transform: translateY(0); }
+    to { transform: translateY(-4px); }
+}
+@keyframes pincl-fig-steam {
+    0% { opacity: 0.2; transform: translateY(2px); }
+    50% { opacity: 1; }
+    100% { opacity: 0.2; transform: translateY(-3px); }
+}
+@media (max-width: 519px) {
+    .pincl-pick-figs { height: 26px; margin-bottom: 7px; }
+}

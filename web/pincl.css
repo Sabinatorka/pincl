@@ -11262,52 +11262,97 @@ html body.type-index #footer { margin-top: 36px !important; }
 }
 
 /* ====================================================================
-   PINČL – DOODLY U NOVINEK (kostka a panďulák)
+   PINČL – PINČLÍCI U VĚKU (výběr deskovky podle věku)
 
-   Tenké obrysové kresby vkládá pincl.js (addNovinkyDoodles).
-   Počítač/tablet: kostka vlevo od nadpisu, panďulák vpravo.
-   Telefon: menší, kostka vedle pilulky, panďulák v pravém horním rohu.
+   Figurku vkládá pincl.js (addAgeFigures). Stojí vpravo vedle kolečka
+   s věkem na spodním okraji fotky a roste s věkem. Bílý obrys ji
+   odliší od fotky. Při najetí na kartu poskočí.
    ==================================================================== */
-.homepage-group-title.homepage-products-heading-2 { position: relative; }
-.pincl-doodle {
+#pincl-age-picker .pincl-age-content { position: relative; }
+#pincl-age-picker .pincl-age-fig {
     position: absolute;
+    left: calc(50% + 38px);
+    z-index: 2;
     display: block;
     overflow: visible !important;
     pointer-events: none;
-    fill: none;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    filter: drop-shadow(0 3px 4px rgba(30, 30, 30, 0.18));
 }
-.pincl-doodle--dice {
-    width: 40px;
-    height: 40px;
-    left: calc(50% - 215px);
-    top: 44px;
-    stroke: #149DA8;
-    opacity: 0.6;
+#pincl-age-picker .pincl-age-fig__in > * {
+    stroke: #ffffff;
+    stroke-width: 3;
+    paint-order: stroke;
 }
-.pincl-doodle--dice circle { fill: #149DA8; stroke: none; }
-.pincl-doodle--meeple {
-    width: 44px;
-    height: 44px;
-    right: calc(50% - 222px);
-    top: 34px;
-    stroke: #DD6A3A;
-    opacity: 0.6;
-    transform: rotate(10deg);
+#pincl-age-picker .pincl-age-fig__in {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
 }
-@media (max-width: 575px) {
-    .pincl-doodle--dice {
-        width: 30px;
-        height: 30px;
-        left: 122px;
-        top: 3px;
+@media (prefers-reduced-motion: no-preference) {
+    #pincl-age-picker .pincl-age-card:hover .pincl-age-fig__in {
+        animation: pincl-age-fig-hop 0.55s ease-in-out infinite alternate;
     }
-    .pincl-doodle--meeple {
-        width: 32px;
-        height: 32px;
-        right: 4px;
-        top: 0;
+}
+@keyframes pincl-age-fig-hop {
+    from { transform: translateY(0); }
+    to { transform: translateY(-5px); }
+}
+
+/* ====================================================================
+   PINČL – PANĎULÁK V PATIČCE U KONTAKTU
+
+   Vkládá pincl.js (addFooterBuddy) vedle tlačítka „Kontaktní formulář“.
+   Každé 4 s zamává a ukáže „ahoj!“, po najetí na kontakt mává pořád.
+   ==================================================================== */
+.pincl-footer-buddy {
+    position: relative;
+    display: inline-block;
+    vertical-align: bottom;
+    width: 50px;
+    height: 55px;
+    margin-left: 12px;
+    line-height: 0;
+}
+.pincl-footer-buddy .pincl-buddy {
+    width: 50px;
+    height: 55px;
+}
+.pincl-footer-buddy__hi {
+    position: absolute;
+    left: 42px;
+    top: -10px;
+    font-family: 'Caveat', cursive;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+    color: #0F7E86;
+    white-space: nowrap;
+    transform: rotate(-8deg);
+    opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .pincl-footer-buddy .pincl-buddy__arm-r {
+        animation: pincl-footer-wave 4s ease-in-out infinite;
     }
+    .pincl-footer-buddy__hi {
+        animation: pincl-footer-hi 4s ease-in-out infinite;
+    }
+    .footer-item--contact:hover .pincl-footer-buddy .pincl-buddy__arm-r {
+        animation: pincl-buddy-wave 0.4s ease-in-out infinite alternate;
+    }
+    .footer-item--contact:hover .pincl-footer-buddy__hi { animation: none; opacity: 1; }
+    .footer-item--contact:hover .pincl-footer-buddy .pincl-buddy__body {
+        animation: pincl-buddy-hop 0.9s ease-in-out infinite;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .pincl-footer-buddy__hi { opacity: 1; }
+}
+@keyframes pincl-footer-wave {
+    0%, 40%, 100% { transform: rotate(0deg); }
+    6%, 18%, 30% { transform: rotate(-16deg); }
+    12%, 24%, 36% { transform: rotate(14deg); }
+}
+@keyframes pincl-footer-hi {
+    0%, 44%, 100% { opacity: 0; transform: rotate(-8deg) translateY(4px); }
+    6%, 36% { opacity: 1; transform: rotate(-8deg) translateY(0); }
 }

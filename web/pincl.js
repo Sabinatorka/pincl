@@ -438,6 +438,8 @@
        Animace při najetí je v pincl.css (PANĎULÁCI). */
     function pinclBuddySvg(color, dark, prop) {
         const props = {
+            /* jen otevřená dlaň – na mávání */
+            wave: '<circle cx="66" cy="36" r="5.5" fill="' + color + '"/>',
             dice:
                 '<rect x="62" y="22" width="16" height="16" rx="3.5" fill="#fff" stroke="#1E1E1E" stroke-width="2"/>' +
                 '<circle cx="66.5" cy="26.5" r="1.6" fill="#1E1E1E"/><circle cx="70" cy="30" r="1.6" fill="#1E1E1E"/><circle cx="73.5" cy="33.5" r="1.6" fill="#1E1E1E"/>',
@@ -549,29 +551,57 @@
     }
 
 
-    /* PINČL – DOODLY U NADPISU NOVINEK
-       Tenké obrysové kresby kostky a panďuláka v prázdném místě kolem
-       nadpisu. Umístění v pincl.css (DOODLY U NOVINEK). */
-    function addNovinkyDoodles() {
-        const heading = document.querySelector(".homepage-group-title.homepage-products-heading-2");
-        if (!heading || heading.querySelector(".pincl-doodle")) return;
+    /* PINČL – ROSTOUCÍ PINČLÍCI U VĚKOVÝCH ODZNÁČKŮ
+       Vedle kolečka s věkem stojí zjednodušená figurka, která roste
+       s věkem (3+ malinká … 18+ velká). Barva podle kolečka.
+       Vzhled v pincl.css (PINČLÍCI U VĚKU). */
+    function addAgeFigures() {
+        const cards = document.querySelectorAll("#pincl-age-picker .pincl-age-card");
+        if (!cards.length) return;
+        const map = {
+            three: [22, "#F2B705"], five: [28, "#69B578"], seven: [34, "#149DA8"],
+            ten: [40, "#149DA8"], twelve: [46, "#149DA8"], eighteen: [52, "#D14B4B"]
+        };
+        cards.forEach(function (card) {
+            const content = card.querySelector(".pincl-age-content");
+            if (!content || content.querySelector(".pincl-age-fig")) return;
+            const key = Object.keys(map).find(function (k) {
+                return card.classList.contains("pincl-age-card--" + k);
+            });
+            if (!key) return;
+            const h = map[key][0], c = map[key][1];
+            content.insertAdjacentHTML(
+                "afterbegin",
+                '<svg class="pincl-age-fig" viewBox="0 0 42 47" style="height:' + h + 'px;width:' + (h * 42 / 47).toFixed(1) + 'px;top:-' + h + 'px" aria-hidden="true">' +
+                    '<g class="pincl-age-fig__in">' +
+                        '<rect x="8" y="17" width="26" height="26" rx="11" fill="' + c + '"/>' +
+                        '<circle cx="21" cy="10" r="10" fill="' + c + '"/>' +
+                    '</g>' +
+                '</svg>'
+            );
+        });
+    }
 
-        heading.insertAdjacentHTML(
-            "beforeend",
-            '<svg class="pincl-doodle pincl-doodle--dice" viewBox="0 0 40 40" aria-hidden="true">' +
-                '<rect x="7" y="7" width="26" height="26" rx="5" transform="rotate(-14 20 20)"/>' +
-                '<circle cx="15.5" cy="16" r="1.9"/><circle cx="24.5" cy="24" r="1.9"/>' +
-            '</svg>' +
-            '<svg class="pincl-doodle pincl-doodle--meeple" viewBox="0 0 44 44" aria-hidden="true">' +
-                '<path d="M22 5c4 0 7 3 7 7 0 3-1 4-3 6 5 1 12 2 14 5 1 2-1 4-3 4-2 0-5 0-7-1 1 4 4 9 6 13 1 2 0 4-2 4h-5c-2 0-3-1-3-2l-3-4-3 4c-1 1-2 2-3 2h-5c-2 0-3-2-2-4 2-4 5-9 6-13-2 1-5 1-7 1-2 0-4-2-3-4 2-3 9-4 14-5-2-2-3-3-3-6 0-4 3-7 7-7z"/>' +
-            '</svg>'
+    /* PINČL – MÁVAJÍCÍ PANĎULÁK V PATIČCE U KONTAKTU
+       Stojí vedle tlačítka „Kontaktní formulář“, občas zamává a řekne ahoj.
+       Vzhled a pohyb v pincl.css (PANĎULÁK V PATIČCE). */
+    function addFooterBuddy() {
+        const btn = document.querySelector("#footer .footer-item--contact .contact-box .btn");
+        if (!btn || btn.parentElement.querySelector(".pincl-footer-buddy")) return;
+        btn.insertAdjacentHTML(
+            "afterend",
+            '<span class="pincl-footer-buddy" aria-hidden="true">' +
+                '<span class="pincl-footer-buddy__hi">ahoj!</span>' +
+                pinclBuddySvg("#149DA8", "#0F7E86", "wave") +
+            '</span>'
         );
     }
 
 
     /* PINČL – SPOLEČNÉ SPUŠTĚNÍ ÚPRAV */
     function runPinclScripts() {
-        addNovinkyDoodles();
+        addAgeFigures();
+        addFooterBuddy();
         addHeroPickFigures();
         addBenefitBuddies();
         addPinclovnaBanner();

@@ -549,8 +549,29 @@
     }
 
 
+    /* PINČL – DOODLY U NADPISU NOVINEK
+       Tenké obrysové kresby kostky a panďuláka v prázdném místě kolem
+       nadpisu. Umístění v pincl.css (DOODLY U NOVINEK). */
+    function addNovinkyDoodles() {
+        const heading = document.querySelector(".homepage-group-title.homepage-products-heading-2");
+        if (!heading || heading.querySelector(".pincl-doodle")) return;
+
+        heading.insertAdjacentHTML(
+            "beforeend",
+            '<svg class="pincl-doodle pincl-doodle--dice" viewBox="0 0 40 40" aria-hidden="true">' +
+                '<rect x="7" y="7" width="26" height="26" rx="5" transform="rotate(-14 20 20)"/>' +
+                '<circle cx="15.5" cy="16" r="1.9"/><circle cx="24.5" cy="24" r="1.9"/>' +
+            '</svg>' +
+            '<svg class="pincl-doodle pincl-doodle--meeple" viewBox="0 0 44 44" aria-hidden="true">' +
+                '<path d="M22 5c4 0 7 3 7 7 0 3-1 4-3 6 5 1 12 2 14 5 1 2-1 4-3 4-2 0-5 0-7-1 1 4 4 9 6 13 1 2 0 4-2 4h-5c-2 0-3-1-3-2l-3-4-3 4c-1 1-2 2-3 2h-5c-2 0-3-2-2-4 2-4 5-9 6-13-2 1-5 1-7 1-2 0-4-2-3-4 2-3 9-4 14-5-2-2-3-3-3-6 0-4 3-7 7-7z"/>' +
+            '</svg>'
+        );
+    }
+
+
     /* PINČL – SPOLEČNÉ SPUŠTĚNÍ ÚPRAV */
     function runPinclScripts() {
+        addNovinkyDoodles();
         addHeroPickFigures();
         addBenefitBuddies();
         addPinclovnaBanner();

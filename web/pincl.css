@@ -11260,3 +11260,54 @@ html body.type-index #footer { margin-top: 36px !important; }
 @media (max-width: 519px) {
     .pincl-hero__picks .pincl-pick-figs { height: 26px; margin-bottom: 7px; }
 }
+
+/* ====================================================================
+   PINČL – DOODLY U NOVINEK (kostka a panďulák)
+
+   Tenké obrysové kresby vkládá pincl.js (addNovinkyDoodles).
+   Počítač/tablet: kostka vlevo od nadpisu, panďulák vpravo.
+   Telefon: menší, kostka vedle pilulky, panďulák v pravém horním rohu.
+   ==================================================================== */
+.homepage-group-title.homepage-products-heading-2 { position: relative; }
+.pincl-doodle {
+    position: absolute;
+    display: block;
+    overflow: visible !important;
+    pointer-events: none;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.pincl-doodle--dice {
+    width: 40px;
+    height: 40px;
+    left: calc(50% - 215px);
+    top: 44px;
+    stroke: #149DA8;
+    opacity: 0.6;
+}
+.pincl-doodle--dice circle { fill: #149DA8; stroke: none; }
+.pincl-doodle--meeple {
+    width: 44px;
+    height: 44px;
+    right: calc(50% - 222px);
+    top: 34px;
+    stroke: #DD6A3A;
+    opacity: 0.6;
+    transform: rotate(10deg);
+}
+@media (max-width: 575px) {
+    .pincl-doodle--dice {
+        width: 30px;
+        height: 30px;
+        left: 122px;
+        top: 3px;
+    }
+    .pincl-doodle--meeple {
+        width: 32px;
+        height: 32px;
+        right: 4px;
+        top: 0;
+    }
+}

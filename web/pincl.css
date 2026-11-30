@@ -11283,6 +11283,12 @@ html body.type-index #footer { margin-top: 36px !important; }
     height: 40px;
     line-height: 0;
     pointer-events: none;
+    /* zvětšení kolem okraje pilulky, ručičky na něm zůstanou */
+    transform: scale(1.35);
+    transform-origin: 50% 24px;
+}
+@media (max-width: 575px) {
+    .pincl-peek { transform: scale(1.2); }
 }
 .pincl-peek__head {
     position: absolute;

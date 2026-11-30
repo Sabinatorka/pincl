@@ -11201,12 +11201,16 @@ html body.type-index #footer { margin-top: 36px !important; }
    (addHeroPickFigures). Styl jako figurky v krátkém popisku produktu.
    Při najetí dlaždice zpetrolejí – figurky zbělají a poskakují.
    ==================================================================== */
-.pincl-pick-figs {
+.pincl-hero__picks .pincl-pick-figs {
     display: block;
     height: 34px;
     width: auto;
     margin: 0 0 10px;
     overflow: visible !important;
+    /* Pravidla pro šipku v dlaždici (průhlednost, posun) se jich netýkají */
+    opacity: 1 !important;
+    transform: none !important;
+    color: inherit;
 }
 .pincl-fig__foot { fill: rgba(30, 30, 30, 0.18); transition: fill 0.16s ease; }
 .pincl-fig__b,
@@ -11254,5 +11258,5 @@ html body.type-index #footer { margin-top: 36px !important; }
     100% { opacity: 0.2; transform: translateY(-3px); }
 }
 @media (max-width: 519px) {
-    .pincl-pick-figs { height: 26px; margin-bottom: 7px; }
+    .pincl-hero__picks .pincl-pick-figs { height: 26px; margin-bottom: 7px; }
 }

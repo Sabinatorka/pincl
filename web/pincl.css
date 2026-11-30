@@ -11644,8 +11644,8 @@ html body.type-index #footer { margin-top: 44px !important; }
 @media (min-width: 992px) {
     html body.type-index #footer { margin-top: 64px !important; }
 }
-/* Užší počítač (992–1199 px): dlaždice pod notebookem i textem, 4 v řadě */
-@media (min-width: 992px) and (max-width: 1199.98px) {
+/* Užší počítač (992–1279 px): dlaždice pod notebookem i textem, 4 v řadě */
+@media (min-width: 992px) and (max-width: 1279.98px) {
     .pincl-open {
         grid-template-areas: "media text" "tiles tiles";
         grid-template-rows: auto auto;

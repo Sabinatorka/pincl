@@ -428,6 +428,7 @@
             '</section>';
 
         novinky.insertAdjacentHTML("afterend", html);
+        arrangeHomeBlocks();
     }
 
 
@@ -598,8 +599,34 @@
     }
 
 
+    /* PINČL – POŘADÍ A ŠÍŘKA BLOKŮ NA ÚVODCE
+       Výběr podle věku vkládá jeho skript až před patičku (mimo obsah
+       stránky), proto byl širší než ostatní bloky. Přesouvám ho do obsahu
+       hned za Novinky – tím má stejnou šířku jako hero, Novinky a patička.
+       Pinčlovna jde až pod něj. Pořadí: Novinky → výběr podle věku → Pinčlovna. */
+    function arrangeHomeBlocks() {
+        if (!document.body.classList.contains("type-index")) return;
+        const novinky = document.querySelector(".products-block.homepage-products-2");
+        const age = document.getElementById("pincl-age-picker");
+        const club = document.getElementById("pincl-club");
+        if (!novinky) return;
+
+        if (age && age.previousElementSibling !== novinky) {
+            novinky.insertAdjacentElement("afterend", age);
+            const sw = age.querySelector(".swiper-container");
+            if (sw && sw.swiper) sw.swiper.update();
+            window.dispatchEvent(new Event("resize"));
+        }
+        if (club) {
+            const before = age || novinky;
+            if (club.previousElementSibling !== before) before.insertAdjacentElement("afterend", club);
+        }
+    }
+
+
     /* PINČL – SPOLEČNÉ SPUŠTĚNÍ ÚPRAV */
     function runPinclScripts() {
+        arrangeHomeBlocks();
         addAgeFigures();
         addFooterBuddy();
         addHeroPickFigures();

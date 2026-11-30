@@ -11361,7 +11361,11 @@ html body.type-index #footer { margin-top: 36px !important; }
 #footer .footer-item--contact .contact-box:has(.pincl-footer-buddy) { position: relative; }
 #footer .footer-item--contact .pincl-footer-buddy {
     position: absolute;
-    left: calc(100% - 4px);
+    left: 212px;              /* telefon: vpravo vedle tlačítka (200 px) */
     bottom: 0;
     margin-left: 0;
+}
+@media (min-width: 768px) {
+    /* tablet a počítač: vlevo od tlačítka, v odsazení sloupce */
+    #footer .footer-item--contact .pincl-footer-buddy { left: -58px; }
 }

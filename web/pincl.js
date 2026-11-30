@@ -630,9 +630,10 @@
 
 
     /* PINČL – BANNER „HRAJEME OTEVŘENÝMI KARTAMI“ (proč nakoupit u nás)
-       Pod Pinčlovnou. Vlevo notebook se screenshotem úvodní stránky,
-       vpravo nadpis, text a 4 dlaždice. Vzhled v pincl.css (OTEVŘENÉ KARTY).
-       Obrázek: nejdřív z Shoptetu (až ho nahraješ do /user/documents/upload/image/),
+       Pod Pinčlovnou. Vlevo notebook a telefon se stránkou hry Atol
+       a ručně psané poznámky se šipkami, vpravo nadpis a text.
+       Vzhled v pincl.css (OTEVŘENÉ KARTY).
+       Obrázky: nejdřív ze Shoptetu (až je nahraješ do /user/documents/upload/image/),
        jinak z vývojové kopie na GitHubu. */
     function addOpenCardsBanner() {
         if (!document.body.classList.contains("type-index")) return;
@@ -640,56 +641,48 @@
         const novinky = document.querySelector(".products-block.homepage-products-2");
         if (!novinky) return;
 
-        const imgLive = "https://www.pincl.cz/user/documents/upload/image/pincl-homepage-ntb.jpg";
-        const imgDev = "https://sabinatorka.github.io/pincl/web/img/pincl-homepage-ntb.jpg";
-        const ico = function (d) {
-            return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+        const live = "https://www.pincl.cz/user/documents/upload/image/";
+        const dev = "https://sabinatorka.github.io/pincl/web/img/";
+        const img = function (file, alt, w, h) {
+            return '<img src="' + live + file + '" data-fallback="' + dev + file + '" alt="' + alt + '" loading="lazy" width="' + w + '" height="' + h + '">';
         };
-        const tiles = [
-            ["yellow", ico('<path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4z"/><path d="M9.5 10.5q2.5 2.5 5 0"/><path d="M9 8.3h.01M15 8.3h.01"/>'),
-                "Lidsky vysvětlujeme hry", "Žádné suché katalogové texty."],
-            ["red", ico('<rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 3.5V2.5h6v1"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/>'),
-                "Praktické informace", "Počet hráčů, čas, náročnost, pro koho hra je."],
-            ["terra", ico('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.3v5.4l4.5-2.7z" fill="currentColor"/>'),
-                "Videa a pravidla", "Ať víš, do čeho jdeš."],
-            ["petrol", ico('<path d="M12 20s-7-4.4-7-9.6A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.4C19 15.6 12 20 12 20z"/>'),
-                "Náš PINČL pohled", "Řekneme ti, jestli hra sedne právě tobě."]
-        ];
 
         const html =
             '<section id="pincl-open" class="pincl-open" aria-labelledby="pincl-open-title">' +
-                '<div class="pincl-open__media">' +
-                    '<div class="pincl-open__laptop">' +
-                        '<div class="pincl-open__screen">' +
-                            '<img src="' + imgLive + '" data-fallback="' + imgDev + '" alt="Úvodní stránka PINČL.cz na notebooku" loading="lazy" width="800" height="499">' +
-                        '</div>' +
-                        '<div class="pincl-open__base"></div>' +
-                    '</div>' +
-                    '<div class="pincl-open__note" aria-hidden="true">Všechno důležité<br>na jednom místě.</div>' +
-                    '<svg class="pincl-open__swirl" viewBox="0 0 60 50" aria-hidden="true"><path d="M8 6c-6 14 4 30 22 30 10 0 16-6 14-12-2-6-12-4-10 4 2 8 12 14 22 12"/><path d="M50 34l7 6-9 2"/></svg>' +
-                '</div>' +
                 '<div class="pincl-open__text">' +
                     '<span class="pincl-open__pill">Proč PINČL</span>' +
                     '<h2 id="pincl-open-title" class="pincl-open__title">Hrajeme <em>otevřenými</em> kartami.</h2>' +
-                    '<p class="pincl-open__lead">Než pošleš hru do košíku, chceme, abys opravdu věděl, co tě čeká. Proto u&nbsp;každé hry najdeš vlastní popis, praktické info, tipy, videa i&nbsp;náš PINČL pohled.</p>' +
+                    '<p class="pincl-open__lead">Než pošleš hru do košíku, chceme, aby tě nic nepřekvapilo. U&nbsp;každé hry najdeš vlastní popis, praktické info, tipy, videa i&nbsp;náš PINČL pohled.</p>' +
                 '</div>' +
-                '<ul class="pincl-open__tiles">' +
-                    tiles.map(function (t) {
-                        return '<li class="pincl-open__tile pincl-open__tile--' + t[0] + '">' +
-                            '<span class="pincl-open__icon">' + t[1] + '</span>' +
-                            '<span><b>' + t[2] + '</b><i>' + t[3] + '</i></span>' +
-                        '</li>';
-                    }).join("") +
-                '</ul>' +
+                '<div class="pincl-open__stage">' +
+                    '<div class="pincl-open__laptop">' +
+                        '<div class="pincl-open__screen">' + img("pincl-hra-ntb.jpg", "Stránka hry Atol na notebooku: počet hráčů, délka hry, věk a komu hra sedne", 800, 499) + '</div>' +
+                        '<div class="pincl-open__base"></div>' +
+                    '</div>' +
+                    '<div class="pincl-open__phone">' + img("pincl-hra-mobil.jpg", "Stránka hry Atol na telefonu: videonávod a pravidla v PDF", 361, 781) + '</div>' +
+                    '<svg class="pincl-open__arrows" viewBox="0 0 1000 660" aria-hidden="true">' +
+                        /* 1: k parametrům hry */
+                        '<path d="M300 72 C 300 110, 270 140, 250 205"/><path d="M236 190 l14 16 10-19"/>' +
+                        /* 2: k videu v telefonu */
+                        '<path d="M900 150 C 920 210, 900 280, 880 352"/><path d="M866 338 l14 15 9-19"/>' +
+                        /* 3: ke „Sedne ti ke stolu?“ */
+                        '<path d="M120 590 C 150 540, 190 500, 230 478"/><path d="M212 470 l19 7 -9 17"/>' +
+                        /* 4: k vlastním textům v kartách */
+                        '<path d="M540 590 C 520 520, 470 420, 452 330"/><path d="M440 347 l11 -18 13 17"/>' +
+                    '</svg>' +
+                    '<span class="pincl-open__hand pincl-open__hand--1" aria-hidden="true">kolik hráčů, jak dlouho,<br>od kolika let</span>' +
+                    '<span class="pincl-open__hand pincl-open__hand--2" aria-hidden="true">video<br>i pravidla<br>v PDF</span>' +
+                    '<span class="pincl-open__hand pincl-open__hand--3" aria-hidden="true">komu hra sedne –<br>náš PINČL pohled</span>' +
+                    '<span class="pincl-open__hand pincl-open__hand--4" aria-hidden="true">vlastní texty,<br>žádný katalog</span>' +
+                '</div>' +
             '</section>';
 
         novinky.insertAdjacentHTML("afterend", html);
-        const img = document.querySelector("#pincl-open .pincl-open__screen img");
-        if (img) {
-            img.addEventListener("error", function () {
-                if (img.dataset.fallback && img.src !== img.dataset.fallback) img.src = img.dataset.fallback;
+        document.querySelectorAll("#pincl-open img[data-fallback]").forEach(function (im) {
+            im.addEventListener("error", function () {
+                if (im.src !== im.dataset.fallback) im.src = im.dataset.fallback;
             });
-        }
+        });
         arrangeHomeBlocks();
     }
 

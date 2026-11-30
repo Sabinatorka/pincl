@@ -11399,3 +11399,41 @@ html body.type-index #footer { margin-top: 44px !important; }
     /* lístek Pinčlovny přečuhuje ~30 px pod banner */
     html body.type-index #footer { margin-top: 84px !important; }
 }
+
+/* ====================================================================
+   PINČL – ŠIPKY NOVINEK A VÝBĚRU PODLE VĚKU PŘESNĚ NA OKRAJI KARET
+
+   Střed šipky (48 px) leží přesně na okraji první/poslední karty
+   a na výšku uprostřed karty.
+   Novinky: obal slideru je o 10 px širší než karty, pod kartami je
+   ~5 px víc místa než nad nimi → posun −14 px a střed 50 % − 2,5 px.
+   Výběr podle věku: karty jsou 2 px od okraje, pod nimi puntíky
+   (~44 px navíc) → posun −22 px a střed 50 % − 22 px.
+   ==================================================================== */
+@media (min-width: 992px) {
+    body .products-block[class*="homepage-products"] .swiper-arrow {
+        top: calc(50% - 2.5px) !important;
+        margin-top: -24px !important;
+        bottom: auto !important;
+    }
+    body .products-block[class*="homepage-products"] .swiper-arrow-prev {
+        left: -14px !important;
+        right: auto !important;
+    }
+    body .products-block[class*="homepage-products"] .swiper-arrow-next {
+        right: -14px !important;
+        left: auto !important;
+    }
+    body #pincl-age-picker .pincl-age-arrow {
+        top: calc(50% - 22px) !important;
+        margin-top: -24px !important;
+    }
+    body #pincl-age-picker .pincl-age-arrow-prev {
+        left: -22px !important;
+        right: auto !important;
+    }
+    body #pincl-age-picker .pincl-age-arrow-next {
+        right: -22px !important;
+        left: auto !important;
+    }
+}

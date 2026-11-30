@@ -11644,3 +11644,14 @@ html body.type-index #footer { margin-top: 44px !important; }
 @media (min-width: 992px) {
     html body.type-index #footer { margin-top: 64px !important; }
 }
+/* Užší počítač (992–1199 px): dlaždice pod notebookem i textem, 4 v řadě */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .pincl-open {
+        grid-template-areas: "media text" "tiles tiles";
+        grid-template-rows: auto auto;
+        row-gap: 32px;
+    }
+    .pincl-open__text { align-self: center; }
+    .pincl-open__tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .pincl-open__tile { flex-direction: column; gap: 10px; }
+}

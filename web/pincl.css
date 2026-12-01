@@ -12618,3 +12618,14 @@ html body.mobile:not(.navigation-window-visible) #header .search a.btn.btn-defau
         width: auto !important;
     }
 }
+
+/* 768–991 px: u přihlášení a košíku jen kolečka, ať se vyhledávání vejde celé */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    html body:not(.mobile) #header .navigation-buttons .pl-label,
+    html body:not(.mobile) #header .navigation-buttons .pincl-cart-body {
+        display: none !important;
+    }
+    html body:not(.mobile) #header .navigation-buttons {
+        gap: 10px !important;
+    }
+}

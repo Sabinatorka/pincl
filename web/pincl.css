@@ -13288,3 +13288,85 @@ html:root body .popup-widget.login-widget #formLoginIncluded .form-control-wrapp
         margin: 0 !important;
     }
 }
+
+/* Mini košík – řádek produktu: obrázek | název, pod ním množství a cena | koš (nic se nepřekrývá) */
+html:root body .popup-widget.cart-widget .cart-widget-product {
+    display: grid !important;
+    grid-template-columns: 48px minmax(0, 1fr) 32px;
+    column-gap: 12px;
+    align-items: start;
+    position: relative;
+}
+html:root body .popup-widget.cart-widget .cart-widget-product-image {
+    grid-column: 1;
+    grid-row: 1;
+    width: 48px !important;
+    height: 48px !important;
+    margin: 0 !important;
+}
+html:root body .popup-widget.cart-widget .cart-widget-product-image img {
+    width: 48px !important;
+    height: 48px !important;
+    object-fit: contain;
+}
+html:root body .popup-widget.cart-widget .cart-widget-product-unit { display: none !important; }
+html:root body .popup-widget.cart-widget .cart-widget-product-name {
+    grid-column: 2;
+    grid-row: 1;
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    row-gap: 6px;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+html:root body .popup-widget.cart-widget .cart-widget-product-name > strong {
+    grid-column: 1 / -1;
+    display: block;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 13.5px;
+    line-height: 1.35;
+}
+html:root body .popup-widget.cart-widget .cart-widget-product-name > strong a {
+    display: inline !important;
+    white-space: normal !important;
+}
+html:root body .popup-widget.cart-widget .cart-widget-product-amount {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 0 !important;
+    position: static !important;
+}
+html:root body .popup-widget.cart-widget .cart-widget-product-name > span {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+    position: static !important;
+    margin: 0 !important;
+    font-size: 14px !important;
+    white-space: nowrap;
+}
+html:root body .popup-widget.cart-widget .cart-widget-product-delete {
+    grid-column: 3;
+    grid-row: 1;
+    position: static !important;
+    transform: none !important;
+    width: 32px !important;
+    height: 32px !important;
+    margin: -4px 0 0 !important;
+}
+html:root body .popup-widget.cart-widget .cart-widget-product-delete .remove-item {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    border: 0 !important;
+    transition: background-color .15s ease;
+}
+html:root body .popup-widget.cart-widget .cart-widget-product-delete .remove-item:hover {
+    background: #FDECEA !important;
+}

@@ -12873,3 +12873,25 @@ html:root body #header .search .search-whisperer:has(.search-whisperer-btn) .sea
 html:root body #header .search .search-whisperer:has(.search-whisperer-btn) .search-whisperer-documents:not(:has(> :not(a.whisperer-trigger))) {
     display: none !important;
 }
+
+/* Telefon: pole jako pilulka, žlutá lupa jako kolečko uvnitř (stejné zaoblení) */
+html:root body.mobile:not(.navigation-window-visible):not(.pincl-x1):not(.pincl-x2):not(.pincl-x3) #header .search input[type="search"].form-control {
+    height: 44px !important;
+    border-radius: 22px !important;
+    border: 1.5px solid #DDE4E4 !important;
+    padding-left: 18px !important;
+    padding-right: 52px !important;
+    box-shadow: none !important;
+}
+html:root body.mobile:not(.navigation-window-visible):not(.pincl-x1):not(.pincl-x2):not(.pincl-x3) #header .search input[type="search"].form-control:focus {
+    border-color: var(--pincl-petrol) !important;
+    box-shadow: 0 0 0 3px #E6F4F5 !important;
+}
+html:root body.mobile:not(.navigation-window-visible):not(.pincl-x1):not(.pincl-x2):not(.pincl-x3) #header .search .btn.btn-default,
+html:root body.mobile:not(.navigation-window-visible):not(.pincl-x1):not(.pincl-x2):not(.pincl-x3) #header .search a.btn.btn-default {
+    width: 36px !important;
+    min-width: 36px !important;
+    height: 36px !important;
+    right: 4px !important;
+    border-radius: 50% !important;
+}

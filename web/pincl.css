@@ -12476,3 +12476,11 @@ html body.mobile.navigation-window-visible #header .pincl-hb-ico--menu {
         animation: pincl-menu-fig-hop 0.6s ease 1;
     }
 }
+
+/* Mobil: stejné mezery mezi kolečky */
+html body.mobile .responsive-tools:has(.pincl-hb) {
+    gap: 6px;
+}
+html body.mobile .responsive-tools:has(.pincl-hb) > .click-cart {
+    margin: 0 !important;
+}

@@ -12395,16 +12395,16 @@ html body .click-cart > a.cart-count.pincl-hb i {
 }
 
 /* --- Mobil: tři stejná kolečka (účet, košík, menu) --- */
-html body.mobile .pincl-hb-ico {
+html body .responsive-tools .pincl-hb-ico {
     flex-basis: 40px;
     width: 40px;
     height: 40px;
 }
-html body.mobile .pincl-hb-ico--acc svg { width: 26px; height: 26px; }
-html body.mobile .pincl-hb-ico--cart svg,
-html body.mobile .pincl-hb-ico--menu svg { width: 21px; height: 21px; }
-html body.mobile .responsive-tools > a.pincl-hb,
-html body.mobile .responsive-tools .click-cart > a.pincl-hb {
+html body .responsive-tools .pincl-hb-ico--acc svg { width: 26px; height: 26px; }
+html body .responsive-tools .pincl-hb-ico--cart svg,
+html body .responsive-tools .pincl-hb-ico--menu svg { width: 21px; height: 21px; }
+html body .responsive-tools > a.pincl-hb,
+html body .responsive-tools .click-cart > a.pincl-hb {
     position: relative;
     display: inline-flex !important;
     align-items: center;
@@ -12418,30 +12418,30 @@ html body.mobile .responsive-tools .click-cart > a.pincl-hb {
     background: transparent !important;
     font-size: 0 !important;
 }
-html body.mobile .responsive-tools > a.pincl-hb::before,
-html body.mobile .responsive-tools > a.pincl-hb::after,
-html body.mobile .responsive-tools .click-cart > a.pincl-hb::before,
-html body.mobile .responsive-tools .click-cart > a.pincl-hb::after {
+html body .responsive-tools > a.pincl-hb::before,
+html body .responsive-tools > a.pincl-hb::after,
+html body .responsive-tools .click-cart > a.pincl-hb::before,
+html body .responsive-tools .click-cart > a.pincl-hb::after {
     content: none !important;
     display: none !important;
 }
-html body.mobile .responsive-tools .click-cart > a.pincl-hb .cart-price,
-html body.mobile .responsive-tools .click-cart > a.pincl-hb .pincl-cart-body {
+html body .responsive-tools .click-cart > a.pincl-hb .cart-price,
+html body .responsive-tools .click-cart > a.pincl-hb .pincl-cart-body {
     display: none !important;
 }
-html body.mobile .responsive-tools .click-cart > a.pincl-hb i {
+html body .responsive-tools .click-cart > a.pincl-hb i {
     top: 2px;
     left: auto;
     right: -2px;
 }
-html body.mobile .pincl-hb-ico--menu .pincl-hb-close,
-html body.mobile.navigation-window-visible .pincl-hb-ico--menu .pincl-hb-open {
+html body .responsive-tools .pincl-hb-ico--menu .pincl-hb-close,
+html body.navigation-window-visible .responsive-tools .pincl-hb-ico--menu .pincl-hb-open {
     display: none;
 }
-html body.mobile.navigation-window-visible .pincl-hb-ico--menu .pincl-hb-close {
+html body.navigation-window-visible .responsive-tools .pincl-hb-ico--menu .pincl-hb-close {
     display: block;
 }
-html body.mobile.navigation-window-visible .pincl-hb-ico--menu {
+html body.navigation-window-visible .responsive-tools .pincl-hb-ico--menu {
     border-color: var(--pincl-petrol);
 }
 
@@ -12478,13 +12478,13 @@ html body.mobile.navigation-window-visible .pincl-hb-ico--menu {
 }
 
 /* Mobil: stejné mezery mezi kolečky */
-html body.mobile .responsive-tools:has(.pincl-hb) {
+html body .responsive-tools:has(.pincl-hb) {
     gap: 6px;
 }
-html body.mobile .responsive-tools:has(.pincl-hb) > .click-cart {
+html body .responsive-tools:has(.pincl-hb) > .click-cart {
     margin: 0 !important;
 }
-html body.mobile .responsive-tools > a.pincl-hb[data-target="navigation"] {
+html body .responsive-tools > a.pincl-hb[data-target="navigation"] {
     left: auto !important;
     right: auto !important;
 }

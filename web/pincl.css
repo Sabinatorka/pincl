@@ -11817,13 +11817,19 @@ html body.type-index #footer { margin-top: 44px !important; }
     .pincl-blog .pincl-blog__title { font-size: clamp(36px, 3.2vw, 46px); }
 }
 
-/* Barvy štítků rubrik u článků (seznam rubrik je u pinclBlogBadgeKey v pincl.js) */
-.pincl-blog-card__badge--recenze   { background: #149DA8; color: #ffffff; }
-.pincl-blog-card__badge--tipy      { background: #FFBB00; color: #1E1E1E; }
-.pincl-blog-card__badge--navod     { background: #DD6A3A; color: #ffffff; }
-.pincl-blog-card__badge--pinclovna { background: #D14B4B; color: #ffffff; }
-.pincl-blog-card__badge--novinky   { background: #4E9661; color: #ffffff; }
-.pincl-blog-card__badge--rodina    { background: #2E8FD0; color: #ffffff; }
-.pincl-blog-card__badge--pribehy   { background: #7A4A6E; color: #ffffff; }
-.pincl-blog-card__badge--akce      { background: #E0458F; color: #ffffff; }
-.pincl-blog-card__badge--jine      { background: #ffffff; color: #0F7E86; }
+/* Štítky rubrik u článků jako pilulky: bílé, barevný okraj a písmo
+   (stejně jako pilulka NOVINKY). Seznam rubrik je u pinclBlogBadgeKey v pincl.js. */
+.pincl-blog-card__badge {
+    background: #ffffff !important;
+    border: 2px solid currentColor;
+    padding: 6px 12px 5px !important;
+}
+.pincl-blog-card__badge--recenze   { color: #0F7E86; }
+.pincl-blog-card__badge--tipy      { color: #B88300; }
+.pincl-blog-card__badge--navod     { color: #C4552A; }
+.pincl-blog-card__badge--pinclovna { color: #C23B3B; }
+.pincl-blog-card__badge--novinky   { color: #3F7E51; }
+.pincl-blog-card__badge--rodina    { color: #2276B4; }
+.pincl-blog-card__badge--pribehy   { color: #7A4A6E; }
+.pincl-blog-card__badge--akce      { color: #C9307A; }
+.pincl-blog-card__badge--jine      { color: #0F7E86; }

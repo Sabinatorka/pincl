@@ -12484,3 +12484,7 @@ html body.mobile .responsive-tools:has(.pincl-hb) {
 html body.mobile .responsive-tools:has(.pincl-hb) > .click-cart {
     margin: 0 !important;
 }
+html body.mobile .responsive-tools > a.pincl-hb[data-target="navigation"] {
+    left: auto !important;
+    right: auto !important;
+}

@@ -78,26 +78,39 @@
     content: none !important;
 }
 
-/* Kostička z herního plánu mezi odkazy */
-.top-navigation-bar-menu li + li::before {
+/* V liště jen Doprava a platba, Vrácení a reklamace, Provozní řád (+ e-mail).
+   Obchodní podmínky a Ochrana osobních údajů zůstávají v patičce. */
+.top-navigation-bar-menu .top-navigation-menu-item-39,
+.top-navigation-bar-menu .top-navigation-menu-item-691,
+.top-navigation-bar-menu-helper .top-navigation-menu-item-39,
+.top-navigation-bar-menu-helper .top-navigation-menu-item-691 {
+    display: none !important;
+}
+
+/* Barevná kolečka (barvy herních figurek) mezi odkazy */
+.top-navigation-bar-menu li:not(.top-navigation-menu-item-39):not(.top-navigation-menu-item-691) ~ li::before {
     display: block !important;
     content: "" !important;
     position: absolute;
-    left: -13px;
+    left: -14px;
     top: 50%;
-    width: 4px;
-    height: 4px;
-    margin-top: -2px;
+    width: 6px;
+    height: 6px;
+    margin-top: -3px;
+    border-radius: 50%;
     background: var(--pincl-petrol);
-    opacity: 0.55;
 }
+.top-navigation-bar-menu li:nth-child(4n+1)::before { background: #E8584A; }
+.top-navigation-bar-menu li:nth-child(4n+2)::before { background: #FFBB00; }
+.top-navigation-bar-menu li:nth-child(4n+3)::before { background: #149DA8; }
+.top-navigation-bar-menu li:nth-child(4n)::before { background: #2E8FD0; }
 
 @media (min-width: 768px) and (max-width: 991px) {
-    .top-navigation-bar-menu li + li::before { left: -9px; }
+    .top-navigation-bar-menu li::before { left: -10px !important; }
 }
 
 @media (max-width: 767px) {
-    .top-navigation-bar-menu li + li::before { left: -7px; }
+    .top-navigation-bar-menu li::before { left: -8px !important; }
 }
 
 .top-navigation-bar a,

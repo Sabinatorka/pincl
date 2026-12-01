@@ -587,10 +587,10 @@
        Stojí vedle tlačítka „Kontaktní formulář“, občas zamává a řekne ahoj.
        Vzhled a pohyb v pincl.css (PANĎULÁK V PATIČCE). */
     function addFooterBuddy() {
-        const btn = document.querySelector("#footer .footer-item--contact .contact-box .btn");
-        if (!btn || btn.parentElement.querySelector(".pincl-footer-buddy")) return;
-        btn.insertAdjacentHTML(
-            "afterend",
+        const head = document.querySelector("#footer .footer-item--contact .pageElement__heading");
+        if (!head || head.querySelector(".pincl-footer-buddy")) return;
+        head.insertAdjacentHTML(
+            "beforeend",
             '<span class="pincl-footer-buddy" aria-hidden="true">' +
                 '<span class="pincl-footer-buddy__hi">ahoj!</span>' +
                 pinclBuddySvg("#149DA8", "#0F7E86", "wave") +
@@ -892,8 +892,94 @@
     }
 
 
+    /* PINČL – PATIČKA
+       - nadpis „Co bys měl vědět“ → PINCL_FOOTER_INFO_TITLE (jde změnit
+         i v administraci; pak tuhle konstantu nastav na "")
+       - nový sloupec „Sleduj nás“: odkazy bere z ikonek sociálních sítí,
+         které Shoptet vypisuje do kontaktu (vyplníš je v administraci
+         v kontaktních údajích). Dokud tam nic není, ukáže zástupné ikonky.
+       - kontakt: věta o odpovědi (na zkoušku)
+       - řádek „Platby a doprava“ se zástupnými štítky (doplní se loga)
+       - spodní lišta: copyright, motto ručním písmem, Shoptet
+       Vzhled v pincl.css (PATIČKA). */
+    const PINCL_FOOTER_INFO_TITLE = "Jak to u nás chodí";
+    const PINCL_FOOTER_REPLY = "Odpovídáme obvykle do 24 hodin.";
+
+    function pinclSocialIcon(kind) {
+        const icons = {
+            instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/>',
+            facebook: '<path d="M14.5 8H17V4.5h-2.5C11.9 4.5 10.5 6 10.5 8.6V11H8v3.5h2.5V21H14v-6.5h2.6l.5-3.5H14V8.9c0-.6.2-.9.5-.9z" fill="currentColor" stroke="none"/>',
+            youtube: '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.3 9.4v5.2l4.6-2.6z" fill="currentColor" stroke="none"/>',
+            tiktok: '<path d="M13.5 3.5v11a3.5 3.5 0 1 1-3.5-3.5"/><path d="M13.5 3.5c.6 2.6 2.3 4.1 4.8 4.4"/>'
+        };
+        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (icons[kind] || icons.instagram) + '</svg>';
+    }
+
+    function enhanceFooter() {
+        const footer = document.getElementById("footer");
+        if (!footer || footer.dataset.pinclFooter) return;
+        const contact = footer.querySelector(".footer-item--contact");
+        const bottom = footer.querySelector(".footer-bottom");
+        if (!contact || !bottom) return;
+        footer.dataset.pinclFooter = "1";
+        footer.classList.add("pincl-footer");
+
+        const infoTitle = footer.querySelector(".custom-footer__articles .pageElement__heading span");
+        if (infoTitle && PINCL_FOOTER_INFO_TITLE) infoTitle.textContent = PINCL_FOOTER_INFO_TITLE;
+
+        /* Kontakt: věta o odpovědi pod e-mail */
+        const mailList = contact.querySelector(".contact-box > ul");
+        if (mailList && PINCL_FOOTER_REPLY) {
+            mailList.insertAdjacentHTML("afterend", '<p class="pincl-footer-reply">' + PINCL_FOOTER_REPLY + '</p>');
+        }
+
+        /* Sociální sítě */
+        const order = ["instagram", "facebook", "youtube", "tiktok"];
+        const names = { instagram: "Instagram", facebook: "Facebook", youtube: "YouTube", tiktok: "TikTok" };
+        const found = {};
+        contact.querySelectorAll(".contact-box-icon-list a[href]").forEach(function (a) {
+            const h = a.getAttribute("href");
+            order.forEach(function (k) { if (h.indexOf(k) !== -1) found[k] = h; });
+        });
+        const real = Object.keys(found).length > 0;
+        const links = (real ? order.filter(function (k) { return found[k]; }) : order).map(function (k) {
+            return real
+                ? '<a class="pincl-social" href="' + found[k] + '" target="_blank" rel="noopener" aria-label="' + names[k] + '">' + pinclSocialIcon(k) + '</a>'
+                : '<span class="pincl-social is-placeholder" title="' + names[k] + ' – odkaz doplníme">' + pinclSocialIcon(k) + '</span>';
+        }).join("");
+        contact.insertAdjacentHTML(
+            "afterend",
+            '<div class="footer-item pincl-footer-social">' +
+                '<h3 class="pageElement__heading"><span>Sleduj nás</span></h3>' +
+                '<div class="pincl-footer-social__icons">' + links + '</div>' +
+            '</div>'
+        );
+
+        /* Platby a doprava – zatím jen naznačené */
+        const chip = function (icon, label) {
+            return '<span class="pincl-pay-chip">' +
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icon + '</svg>' +
+                label + '</span>';
+        };
+        bottom.insertAdjacentHTML(
+            "beforebegin",
+            '<div class="container pincl-footer-pay">' +
+                '<span class="pincl-footer-pay__label">Platby a doprava</span>' +
+                chip('<rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19"/>', "logo platby") +
+                chip('<rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19"/>', "logo platby") +
+                chip('<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/>', "logo dopravce") +
+                chip('<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/>', "logo dopravce") +
+            '</div>'
+        );
+
+        /* Spodní lišta: motto ručním písmem */
+        bottom.insertAdjacentHTML("beforeend", '<span class="pincl-footer-motto">Tvůj první tah k dobré hře.</span>');
+    }
+
+
     /* PINČL – SPOLEČNÉ SPUŠTĚNÍ ÚPRAV */
     function runPinclScripts() {
+        enhanceFooter();
         addNewsletterBanner();
         enhanceHomeBlog();
         addOpenCardsBanner();

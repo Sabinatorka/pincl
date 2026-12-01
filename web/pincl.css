@@ -12039,3 +12039,185 @@ html body.type-index #footer { margin-top: 8px !important; }
 @media (min-width: 1200px) {
     html body.type-index .pincl-news { margin-top: 52px; }
 }
+
+/* ====================================================================
+   PINČL – PATIČKA
+
+   Doplňky vkládá pincl.js (enhanceFooter). Bílé pozadí, nahoře tenká
+   petrolejová linka. Počítač: 4 sloupce (Jak to u nás chodí, Poznej nás,
+   Kontakt, Sleduj nás), tablet 2 × 2, telefon pod sebou.
+   Pod sloupci řádek „Platby a doprava“ (zatím zástupné štítky)
+   a spodní lišta: copyright, motto ručním písmem, Shoptet.
+   ==================================================================== */
+#footer.pincl-footer {
+    background: #ffffff !important;
+    border-top: 1.5px solid rgba(20, 157, 168, 0.22);
+}
+#footer.pincl-footer .footer-rows { padding-top: 40px !important; }
+
+/* Kontakt ve stylu zbytku webu */
+#footer.pincl-footer .footer-item--contact .contact-box .btn {
+    display: inline-flex !important;
+    align-items: center;
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 42px;
+    margin-top: 14px !important;
+    padding: 0 20px !important;
+    border: 2px solid #149DA8 !important;
+    border-radius: 999px !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    font-family: 'Poppins', Arial, sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #0F7E86 !important;
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+#footer.pincl-footer .footer-item--contact .contact-box .btn:hover,
+#footer.pincl-footer .footer-item--contact .contact-box .btn:focus-visible {
+    background: #149DA8 !important;
+    color: #ffffff !important;
+}
+.pincl-footer-reply {
+    margin: 6px 0 0 !important;
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #6E7385;
+}
+/* Mávající panďulák teď u nadpisu Kontakt */
+#footer .footer-item--contact .pageElement__heading .pincl-footer-buddy {
+    position: relative !important;
+    left: auto !important;
+    bottom: auto !important;
+    display: inline-block;
+    width: 40px;
+    height: 44px;
+    margin: -14px 0 -10px 8px !important;
+    vertical-align: middle;
+}
+#footer .footer-item--contact .pageElement__heading .pincl-footer-buddy .pincl-buddy { width: 40px; height: 44px; }
+#footer .footer-item--contact .pageElement__heading .pincl-footer-buddy__hi {
+    left: 36px;
+    top: -12px;
+    font-size: 18px;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+/* Sleduj nás */
+.pincl-footer-social__icons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.pincl-social {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 2px solid #149DA8;
+    border-radius: 999px;
+    color: #0F7E86 !important;
+    background: #ffffff;
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+.pincl-social svg { width: 20px; height: 20px; }
+a.pincl-social:hover,
+a.pincl-social:focus-visible { background: #149DA8; color: #ffffff !important; }
+.pincl-social.is-placeholder { opacity: 0.55; cursor: default; }
+
+/* Platby a doprava (zatím zástupné štítky) */
+.pincl-footer-pay {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 12px;
+    padding-top: 22px !important;
+    padding-bottom: 22px !important;
+    font-family: 'Poppins', Arial, sans-serif;
+}
+.pincl-footer-pay__label {
+    margin-right: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #6E7385;
+}
+.pincl-pay-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 34px;
+    padding: 0 12px;
+    border: 1.5px dashed #C9D3D6;
+    border-radius: 10px;
+    font-size: 11.5px;
+    color: #9AA3A8;
+}
+.pincl-pay-chip svg { width: 18px; height: 18px; }
+
+/* Spodní lišta */
+#footer.pincl-footer .footer-bottom {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 20px;
+    background: #ffffff !important;
+    border-top: 1px solid #E2E8E8;
+    padding-top: 16px !important;
+    padding-bottom: 18px !important;
+    font-family: 'Poppins', Arial, sans-serif;
+}
+#footer.pincl-footer .footer-bottom::before,
+#footer.pincl-footer .footer-bottom::after,
+#footer.pincl-footer .footer-bottom-bg { display: none !important; }
+#footer.pincl-footer .footer-bottom .copyright { order: 1; margin: 0 !important; font-size: 12.5px; color: #6E7385 !important; float: none !important; }
+#footer.pincl-footer .footer-bottom .copyright strong { color: #6E7385 !important; }
+#footer.pincl-footer .pincl-footer-motto {
+    order: 2;
+    font-family: 'Caveat', cursive;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1;
+    color: #0F7E86;
+}
+#footer.pincl-footer .footer-bottom #signature { order: 3; float: none !important; margin: 0 !important; opacity: 0.7; font-size: 12px; }
+#footer.pincl-footer .footer-bottom #signature a { color: #6E7385 !important; }
+/* Logo šablony Apollo je bílé – na bílém pozadí ho ztmavím */
+#footer.pincl-footer .footer-bottom #signature .apollo img { filter: invert(1) brightness(0.45); }
+
+@media (max-width: 767.98px) {
+    #footer.pincl-footer .footer-bottom { flex-direction: column; justify-content: center; text-align: center; }
+    .pincl-footer-pay { justify-content: center; }
+    .pincl-footer-pay__label { flex: 0 0 100%; text-align: center; margin: 0; }
+    .pincl-footer-social { padding: 0 20px 18px; text-align: center; }
+    .pincl-footer-social__icons { justify-content: center; }
+}
+
+/* Počítač a tablet: sloupce ve mřížce */
+@media (min-width: 768px) {
+    body:not(.mobile) #footer.pincl-footer .custom-footer {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px 32px;
+        width: 100% !important;
+    }
+    body:not(.mobile) #footer.pincl-footer .custom-footer-left-panel { display: contents !important; }
+    body:not(.mobile) #footer.pincl-footer .custom-footer__instagram { display: none !important; }
+    body:not(.mobile) #footer.pincl-footer .footer-item {
+        width: auto !important;
+        max-width: none !important;
+        flex: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        text-align: left !important;
+    }
+    body:not(.mobile) #footer.pincl-footer .footer-item .pageElement__heading,
+    body:not(.mobile) #footer.pincl-footer .footer-item h4 { text-align: left !important; justify-content: flex-start !important; }
+}
+@media (min-width: 992px) {
+    body:not(.mobile) #footer.pincl-footer .custom-footer { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

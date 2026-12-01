@@ -87,7 +87,7 @@
     display: none !important;
 }
 
-/* Barevná kolečka (barvy herních figurek) mezi odkazy */
+/* Petrolejová kolečka mezi odkazy */
 .top-navigation-bar-menu li:not(.top-navigation-menu-item-39):not(.top-navigation-menu-item-691) ~ li::before {
     display: block !important;
     content: "" !important;
@@ -99,10 +99,7 @@
     margin-top: -3px;
     border-radius: 50%;
 }
-html body .top-navigation-bar-menu li:nth-child(4n+1)::before { background: #E8584A; }
-html body .top-navigation-bar-menu li:nth-child(4n+2)::before { background: #FFBB00; }
-html body .top-navigation-bar-menu li:nth-child(4n+3)::before { background: #149DA8; }
-html body .top-navigation-bar-menu li:nth-child(4n)::before { background: #2E8FD0; }
+html body .top-navigation-bar-menu li::before { background: var(--pincl-petrol); }
 
 .top-navigation-bar a,
 .top-navigation-bar .dropdown button,
@@ -12629,4 +12626,13 @@ html:root body.mobile:not(.navigation-window-visible) #header .search a.btn.btn-
     html body:not(.mobile) #header .navigation-buttons {
         gap: 10px !important;
     }
+}
+
+/* Při psaní šablona kreslí kolem formuláře šedý rámeček se stínem – pryč */
+html body #header .search form.search-form,
+html body.search-focused #header .search form.search-form {
+    border: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    border-radius: 0 !important;
 }

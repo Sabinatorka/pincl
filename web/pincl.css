@@ -12236,3 +12236,7 @@ a.pincl-social:focus-visible { background: #149DA8; color: #ffffff !important; }
 #footer.pincl-footer .pageElement__heading,
 #footer.pincl-footer .pageElement__heading span,
 #footer.pincl-footer .custom-footer__banner1 h4 { color: #222222 !important; }
+@media (max-width: 767.98px) {
+    .pincl-footer-social { margin-top: 22px !important; }
+}
+body.mobile .pincl-footer-social { margin-top: 22px !important; }

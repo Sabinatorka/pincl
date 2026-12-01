@@ -11833,3 +11833,189 @@ html body.type-index #footer { margin-top: 44px !important; }
 .pincl-blog-card__badge--pribehy   { color: #7A4A6E; }
 .pincl-blog-card__badge--akce      { color: #C9307A; }
 .pincl-blog-card__badge--jine      { color: #0F7E86; }
+
+/* ====================================================================
+   PINČL – NEWSLETTER „Herní signál do schránky.“ (zatím maketa)
+
+   HTML vkládá pincl.js (addNewsletterBanner) pod články. Tmavá karta
+   s hvězdičkami: vlevo místo na ilustraci, uprostřed text a formulář,
+   vpravo ručně psaná poznámka s papírovou vlaštovkou.
+   Telefon: ilustrace nahoře, pod ní text, formulář pod sebou, poznámka dole.
+   ==================================================================== */
+.pincl-news {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "art" "body" "note";
+    gap: 18px;
+    margin: 56px 0 0;
+    padding: 26px 22px 28px;
+    border-radius: 26px;
+    overflow: hidden;
+    color: #ffffff;
+    font-family: 'Poppins', Arial, sans-serif;
+    text-align: left;
+    background:
+        radial-gradient(1.5px 1.5px at 12% 22%, #ffffff 98%, transparent),
+        radial-gradient(1.5px 1.5px at 38% 12%, rgba(255,255,255,.8) 98%, transparent),
+        radial-gradient(2px 2px at 62% 80%, rgba(255,255,255,.7) 98%, transparent),
+        radial-gradient(1.5px 1.5px at 78% 18%, #ffffff 98%, transparent),
+        radial-gradient(1.5px 1.5px at 90% 62%, rgba(255,255,255,.8) 98%, transparent),
+        radial-gradient(1.5px 1.5px at 52% 40%, rgba(255,255,255,.5) 98%, transparent),
+        radial-gradient(2px 2px at 24% 70%, rgba(255,255,255,.6) 98%, transparent),
+        radial-gradient(ellipse 60% 80% at 0% 50%, rgba(20,157,168,.35), transparent 70%),
+        linear-gradient(135deg, #0D2733 0%, #12384A 55%, #0E2C3B 100%);
+}
+.pincl-news *, .pincl-news *::before, .pincl-news *::after { box-sizing: border-box; }
+
+/* Místo na ilustraci */
+.pincl-news__art {
+    grid-area: art;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 150px;
+}
+.pincl-news__art img {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    max-height: 260px;
+    object-fit: contain;
+}
+.pincl-news__planet { width: 130px; height: 130px; overflow: visible !important; }
+
+.pincl-news__body { grid-area: body; display: grid; justify-items: start; gap: 12px; min-width: 0; }
+.pincl-news__pill {
+    display: inline-block;
+    padding: 9px 16px 8px;
+    border: 2px solid #5BE3EE;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    line-height: 1;
+    color: #5BE3EE;
+}
+.pincl-news .pincl-news__title {
+    margin: 0;
+    padding: 0;
+    text-align: left !important;
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: clamp(28px, 7vw, 40px);
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+    color: #ffffff;
+    text-transform: none;
+}
+.pincl-news__title em { font-style: normal; color: #FFBB00; }
+.pincl-news__lead {
+    margin: 0;
+    max-width: 34em;
+    font-size: 15px;
+    line-height: 1.55;
+    color: #C9DDE3;
+}
+.pincl-news__form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 560px;
+    margin: 6px 0 0;
+}
+.pincl-news__sr {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    overflow: hidden; clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+.pincl-news .pincl-news__input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 56px;
+    margin: 0;
+    padding: 0 22px;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background: #ffffff;
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 15px;
+    color: #1E1E1E;
+    box-shadow: none;
+    outline: none;
+}
+.pincl-news .pincl-news__input:focus { border-color: #FFBB00; }
+.pincl-news .pincl-news__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex: none;
+    height: 56px;
+    padding: 0 26px;
+    border: 2px solid #FFBB00;
+    border-radius: 999px;
+    background: #FFBB00;
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1E1E1E;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+.pincl-news .pincl-news__btn:hover,
+.pincl-news .pincl-news__btn:focus-visible { background: #E5A900; border-color: #E5A900; }
+.pincl-news__msg {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #FFD35C;
+}
+
+/* Ručně psaná poznámka */
+.pincl-news__note {
+    grid-area: note;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Caveat', cursive;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.05;
+    color: #FFD35C;
+    transform: rotate(-4deg);
+}
+.pincl-news__plane { width: 90px; height: 52px; flex: none; overflow: visible !important; }
+.pincl-news__trail { fill: none; stroke: #FFD35C; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 5 7; }
+.pincl-news__ship { fill: none; stroke: #FFD35C; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+
+@media (min-width: 576px) {
+    .pincl-news__form { flex-direction: row; }
+}
+@media (min-width: 768px) {
+    .pincl-news {
+        grid-template-columns: minmax(0, 30fr) minmax(0, 70fr);
+        grid-template-areas: "art body" "art note";
+        column-gap: 26px;
+        padding: 32px 34px;
+    }
+    .pincl-news__art { min-height: 220px; }
+    .pincl-news__note { justify-self: end; }
+}
+@media (min-width: 1200px) {
+    .pincl-news {
+        grid-template-columns: minmax(0, 24fr) minmax(0, 56fr) minmax(0, 20fr);
+        grid-template-areas: "art body note";
+        align-items: center;
+        padding: 36px 40px;
+        margin-top: 72px;
+    }
+    .pincl-news__note { flex-direction: column; align-items: flex-start; justify-self: center; }
+    .pincl-news .pincl-news__title { font-size: clamp(36px, 3vw, 44px); }
+}

@@ -626,6 +626,12 @@
             const before2 = club || age || novinky;
             if (open.previousElementSibling !== before2) before2.insertAdjacentElement("afterend", open);
         }
+        const news = document.getElementById("pincl-news");
+        if (news) {
+            const blog = document.querySelector(".homepage-blog-wrapper");
+            const before3 = blog || open || club || age || novinky;
+            if (news.previousElementSibling !== before3) before3.insertAdjacentElement("afterend", news);
+        }
     }
 
 
@@ -828,8 +834,68 @@
     }
 
 
+    /* PINČL – NEWSLETTER „HERNÍ SIGNÁL DO SCHRÁNKY“ (zatím jen maketa)
+       Banner pod články. Formulář NIC NEODESÍLÁ ani neukládá – po kliknutí
+       jen ukáže hlášku, že newsletter chystáme. Až bude vyřešené odesílání,
+       napojí se sem skutečný formulář.
+       ILUSTRACE: vlož plnou adresu obrázku do PINCL_NEWS_IMG (např.
+       "https://www.pincl.cz/user/documents/upload/image/newsletter.png").
+       Dokud je prázdná, je na jejím místě kreslená planetka.
+       Vzhled v pincl.css (NEWSLETTER). */
+    const PINCL_NEWS_IMG = "";
+
+    function addNewsletterBanner() {
+        if (!document.body.classList.contains("type-index")) return;
+        if (document.getElementById("pincl-news")) return;
+        const novinky = document.querySelector(".products-block.homepage-products-2");
+        if (!novinky) return;
+
+        const art = PINCL_NEWS_IMG
+            ? '<img src="' + PINCL_NEWS_IMG + '" alt="" loading="lazy">'
+            : '<svg class="pincl-news__planet" viewBox="0 0 160 160" aria-hidden="true">' +
+                  '<circle cx="80" cy="82" r="46" fill="#F2B705"/>' +
+                  '<circle cx="66" cy="66" r="9" fill="#FFD35C" opacity=".7"/><circle cx="96" cy="98" r="6" fill="#D39A00" opacity=".6"/><circle cx="62" cy="104" r="4" fill="#D39A00" opacity=".6"/>' +
+                  '<ellipse cx="80" cy="84" rx="76" ry="17" fill="none" stroke="#5BE3EE" stroke-width="5" transform="rotate(-16 80 84)"/>' +
+                  '<path d="M33 66 a47 47 0 0 1 94 0" fill="#F2B705" transform="rotate(-16 80 84)" opacity="0"/>' +
+              '</svg>';
+        const arrow = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+        const html =
+            '<section id="pincl-news" class="pincl-news" aria-labelledby="pincl-news-title">' +
+                '<div class="pincl-news__art' + (PINCL_NEWS_IMG ? ' has-img' : '') + '">' + art + '</div>' +
+                '<div class="pincl-news__body">' +
+                    '<span class="pincl-news__pill">Newsletter</span>' +
+                    '<h2 id="pincl-news-title" class="pincl-news__title">Herní signál <em>do schránky.</em></h2>' +
+                    '<p class="pincl-news__lead">Novinky, tipy a hry, které stojí za rozbalení. Žádný spam, jen to nejlepší ze světa PINČLa.</p>' +
+                    '<form class="pincl-news__form" novalidate>' +
+                        '<label class="pincl-news__sr" for="pincl-news-email">Tvůj e-mail</label>' +
+                        '<input id="pincl-news-email" class="pincl-news__input" type="email" placeholder="Tvůj e-mail" autocomplete="email">' +
+                        '<button class="pincl-news__btn" type="submit">Chci herní signál ' + arrow + '</button>' +
+                    '</form>' +
+                    '<p class="pincl-news__msg" role="status" hidden>Díky za zájem! Newsletter teprve chystáme, zatím se přihlásit nedá. Brzy ho spustíme.</p>' +
+                '</div>' +
+                '<div class="pincl-news__note" aria-hidden="true">' +
+                    '<svg class="pincl-news__plane" viewBox="0 0 120 70"><path class="pincl-news__trail" d="M4 60 C 30 66, 50 40, 76 30"/><path class="pincl-news__ship" d="M84 20 L116 8 L102 40 L94 30 Z M94 30 L116 8"/></svg>' +
+                    '<span>Méně šumu,<br>více her.</span>' +
+                '</div>' +
+            '</section>';
+
+        novinky.insertAdjacentHTML("afterend", html);
+        const form = document.querySelector("#pincl-news .pincl-news__form");
+        if (form) {
+            form.addEventListener("submit", function (e) {
+                e.preventDefault();
+                const msg = document.querySelector("#pincl-news .pincl-news__msg");
+                if (msg) msg.hidden = false;
+            });
+        }
+        arrangeHomeBlocks();
+    }
+
+
     /* PINČL – SPOLEČNÉ SPUŠTĚNÍ ÚPRAV */
     function runPinclScripts() {
+        addNewsletterBanner();
         enhanceHomeBlog();
         addOpenCardsBanner();
         arrangeHomeBlocks();

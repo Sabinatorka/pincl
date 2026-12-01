@@ -1025,8 +1025,45 @@
 
 
     /* PINČL – SPOLEČNÉ SPUŠTĚNÍ ÚPRAV */
+    /* Okna přihlášení a košíku: vždy přímo pod ikonou, i když je hlavička přilepená po scrollu.
+       Šablona je dává 130 px od vrchu stránky, takže po scrollu zalezla pod lištu. */
+    function pinclPlacePopups() {
+        if (window.innerWidth < 768 || document.body.classList.contains("mobile")) return;
+        [
+            [".popup-widget.login-widget", '#header .navigation-buttons [data-target="login"]'],
+            [".popup-widget.cart-widget", "#header .click-cart > a.cart-count"]
+        ].forEach(function (pair) {
+            const pop = document.querySelector(pair[0]);
+            const trigger = document.querySelector(pair[1]);
+            if (!pop || !trigger) return;
+            const r = trigger.getBoundingClientRect();
+            if (!r.width) return;
+            const top = Math.max(8, Math.round(r.bottom + 10)) + "px";
+            const right = Math.max(8, Math.round(document.documentElement.clientWidth - r.right)) + "px";
+            if (pop.style.getPropertyValue("--pincl-pop-top") !== top) pop.style.setProperty("--pincl-pop-top", top);
+            if (pop.style.getPropertyValue("--pincl-pop-right") !== right) pop.style.setProperty("--pincl-pop-right", right);
+        });
+    }
+    if (!window.pinclPopupsBound) {
+        window.pinclPopupsBound = true;
+        let pinclPopRaf = 0;
+        const schedule = function () {
+            if (pinclPopRaf) return;
+            pinclPopRaf = requestAnimationFrame(function () { pinclPopRaf = 0; pinclPlacePopups(); });
+        };
+        window.addEventListener("scroll", schedule, { passive: true });
+        window.addEventListener("resize", schedule);
+        document.addEventListener("mouseover", function (e) {
+            if (e.target.closest && e.target.closest("#header .navigation-buttons")) pinclPlacePopups();
+        });
+        document.addEventListener("click", function (e) {
+            if (e.target.closest && e.target.closest("#header .navigation-buttons")) pinclPlacePopups();
+        }, true);
+    }
+
     function runPinclScripts() {
         enhanceHeader();
+        pinclPlacePopups();
         enhanceFooter();
         addNewsletterBanner();
         enhanceHomeBlog();
@@ -1602,6 +1639,12 @@ document.addEventListener("DOMContentLoaded", function () {
             }
             if (cartLink.getAttribute("data-pincl-state") !== state) {
                 cartLink.setAttribute("data-pincl-state", state);
+            }
+        });
+        /* Stejný poměr i pro pruh v rozbaleném košíku */
+        document.querySelectorAll(".cart-widget .cart-free-shipping").forEach(function (box) {
+            if (box.style.getPropertyValue("--pincl-ship-ratio") !== String(progress)) {
+                box.style.setProperty("--pincl-ship-ratio", progress);
             }
         });
 

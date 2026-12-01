@@ -12838,3 +12838,17 @@ html:root body #header .search .search-whisperer .availability-label { margin: 0
         font-size: 13px !important;
     }
 }
+/* Šablona dává obsah do sloupců (wrap) – tlačítko pak uteče doprava mimo okno */
+html body #header .search .search-whisperer {
+    flex-wrap: nowrap !important;
+}
+html body #header .search .search-whisperer > ul,
+html body #header .search .search-whisperer > .search-whisperer-ul-group {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+}
+html body #header .search .search-whisperer > .search-whisperer-documents,
+html body #header .search .search-whisperer > .search-whisperer-btn {
+    flex: 0 0 auto;
+}

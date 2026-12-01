@@ -12242,3 +12242,10 @@ a.pincl-social:focus-visible { background: #149DA8; color: #ffffff !important; }
 body.mobile .pincl-footer-social { margin-top: 22px !important; }
 /* Motto ve spodní liště černě (šablona ho přebíjela) */
 #footer.pincl-footer .footer-bottom .pincl-footer-motto { color: #1E1E1E !important; }
+/* Linka patičky dál od newsletteru (mezera nad linkou větší, pod ní menší) */
+html body.type-index #footer.pincl-footer { margin-top: 28px !important; }
+html body.type-index #footer.pincl-footer .footer-rows { padding-top: 24px !important; }
+@media (min-width: 768px) {
+    html body.type-index #footer.pincl-footer { margin-top: 40px !important; }
+    html body.type-index #footer.pincl-footer .footer-rows { padding-top: 28px !important; }
+}

@@ -12866,3 +12866,10 @@ html:root body #header .search .search-whisperer .search-whisperer-documents a.w
     width: 100% !important;
     max-width: none !important;
 }
+/* Šablona někdy pošle odkaz „Zobrazit všechny výsledky“ a zároveň doplní tlačítko – necháme jen jedno */
+html:root body #header .search .search-whisperer:has(.search-whisperer-btn) .search-whisperer-documents a.whisperer-trigger {
+    display: none !important;
+}
+html:root body #header .search .search-whisperer:has(.search-whisperer-btn) .search-whisperer-documents:not(:has(> :not(a.whisperer-trigger))) {
+    display: none !important;
+}

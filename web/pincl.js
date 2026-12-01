@@ -1473,7 +1473,7 @@ document.addEventListener("DOMContentLoaded", function () {
             button.classList.add("pincl-login-mascot");
 
             const label = Array.from(button.children).find(function (child) {
-                return child.tagName === "SPAN" && !child.classList.contains("pl-character");
+                return child.tagName === "SPAN" && !child.classList.contains("pl-character") && !child.classList.contains("pincl-hb-ico");
             });
 
             if (label) {

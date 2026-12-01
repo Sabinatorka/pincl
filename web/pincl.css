@@ -12806,3 +12806,9 @@ html body #header .search .search-whisperer a.whisperer-trigger:hover,
 html body #header .search .search-whisperer a.whisperer-trigger:focus {
     background: #F2A900 !important;
 }
+/* Názvy v našeptávači se zalamují (šablona je jinak zkracuje „…“) */
+html:root body #header .search .search-whisperer .p-info .p-name {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+}

@@ -12446,34 +12446,13 @@ html body.navigation-window-visible .responsive-tools .pincl-hb-ico--menu {
 }
 
 
-/* ====================================================================
-   PINČL – FIGURKA U PINČLOVNY V MENU
-   ==================================================================== */
-.menu-item-783 > a.has-pincl-fig {
-    display: inline-flex !important;
-    align-items: center;
-    gap: 7px;
-}
-.menu-item-783 > a .pincl-menu-fig {
-    flex: 0 0 auto;
-    width: 15px;
-    height: 17px;
-    overflow: visible;
-    transform-origin: 50% 100%;
-}
-.menu-item-783 > a .pincl-menu-fig--b {
-    width: 21px;
-    height: 21px;
-    margin-top: -2px;
-}
-@keyframes pincl-menu-fig-hop {
-    0%, 100% { transform: translateY(0) rotate(0); }
-    35% { transform: translateY(-4px) rotate(-6deg); }
-    70% { transform: translateY(0) rotate(4deg); }
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .menu-item-783 > a:hover .pincl-menu-fig {
-        animation: pincl-menu-fig-hop 0.6s ease 1;
+/* Okna přihlášení a košíku nad lepivou hlavičkou
+   (šablona je staví mimo hlavičku, 130 px od vrchu; hlavička
+   s z-index 100 by jim zakryla horní část). */
+@media (min-width: 768px) {
+    .popup-widget.login-widget,
+    .popup-widget.cart-widget {
+        z-index: 1000 !important;
     }
 }
 

@@ -915,7 +915,7 @@
         return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (icons[kind] || icons.instagram) + '</svg>';
     }
 
-    /* PINČL – HLAVIČKA: ÚČET A KOŠÍK V KOLEČKÁCH, FIGURKA U PINČLOVNY
+    /* PINČL – HLAVIČKA: ÚČET A KOŠÍK V KOLEČKÁCH
        Účet má plného pajduláka s obličejem, košík obrysovou ikonu, obojí
        ve stejném kolečku. Na mobilu má kolečko i tlačítko menu.
        Vzhled v pincl.css (HLAVIČKA – KOLEČKA). */
@@ -935,33 +935,6 @@
     const PINCL_MENU_SVG =
         '<svg class="pincl-hb-open" viewBox="0 0 24 24" fill="none" stroke="#149DA8" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg>' +
         '<svg class="pincl-hb-close" viewBox="0 0 24 24" fill="none" stroke="#149DA8" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-
-    /* Figurka u Pinčlovny: "a" = pinčlík, "b" = pajdulák s obličejem.
-       Na vyzkoušení jde přepnout adresou ?pinclfig=a / ?pinclfig=b
-       (prohlížeč si volbu pamatuje). */
-    const PINCL_MENU_FIG = "b";
-    const PINCL_MENU_FIGS = {
-        a: '<svg class="pincl-menu-fig" viewBox="0 0 42 46" aria-hidden="true">' +
-               '<ellipse cx="14" cy="43.5" rx="4.5" ry="2.6" fill="#0F7E86"/><ellipse cx="28" cy="43.5" rx="4.5" ry="2.6" fill="#0F7E86"/>' +
-               '<rect x="8" y="17" width="26" height="25" rx="11" fill="#FFBB00"/><circle cx="21" cy="10" r="10" fill="#FFBB00"/>' +
-           '</svg>',
-        b: '<svg class="pincl-menu-fig pincl-menu-fig--b" viewBox="0 0 30 30" aria-hidden="true">' +
-               '<path d="M10 17C9 21 8.5 24 7.5 26Q7 28 10 28H20Q23 28 22.5 26C21.5 24 21 21 20 17Z" fill="#E8584A"/>' +
-               '<circle cx="15" cy="11" r="8" fill="#E8584A"/>' +
-               '<ellipse cx="12" cy="11.5" rx="1.6" ry="2.1" fill="#1E1E1E"/><ellipse cx="18" cy="11.5" rx="1.6" ry="2.1" fill="#1E1E1E"/>' +
-               '<path d="M13.4 14.6q1.6 1.4 3.2 0" stroke="#1E1E1E" stroke-width="1.1" fill="none" stroke-linecap="round"/>' +
-           '</svg>'
-    };
-
-    function pinclMenuFigKey() {
-        let key = PINCL_MENU_FIG;
-        try {
-            const m = window.location.search.match(/[?&]pinclfig=([ab])/);
-            if (m) window.localStorage.setItem("pinclMenuFig", m[1]);
-            key = window.localStorage.getItem("pinclMenuFig") || key;
-        } catch (e) { /* bez úložiště zůstane výchozí */ }
-        return PINCL_MENU_FIGS[key] ? key : PINCL_MENU_FIG;
-    }
 
     function pinclAddIco(el, cls, svg) {
         if (!el || el.querySelector(":scope > .pincl-hb-ico")) return;
@@ -983,15 +956,6 @@
 
         document.querySelectorAll('.responsive-tools > a[data-target="navigation"]').forEach(function (el) {
             pinclAddIco(el, "pincl-hb-ico--menu", PINCL_MENU_SVG);
-        });
-
-        const key = pinclMenuFigKey();
-        document.querySelectorAll(".menu-item-783 > a").forEach(function (a) {
-            const old = a.querySelector(":scope > .pincl-menu-fig");
-            if (old && old.classList.contains("pincl-menu-fig--b") === (key === "b")) return;
-            if (old) old.remove();
-            a.classList.add("has-pincl-fig");
-            a.insertAdjacentHTML("afterbegin", PINCL_MENU_FIGS[key]);
         });
     }
 

@@ -868,8 +868,7 @@
                     '<h2 id="pincl-news-title" class="pincl-news__title">Herní signál <em>do schránky.</em></h2>' +
                     '<p class="pincl-news__lead">Novinky, tipy a hry, které stojí za rozbalení. Žádný spam, jen to nejlepší ze světa PINČLa.</p>' +
                     '<form class="pincl-news__form" novalidate>' +
-                        '<label class="pincl-news__sr" for="pincl-news-email">Tvůj e-mail</label>' +
-                        '<input id="pincl-news-email" class="pincl-news__input" type="email" placeholder="Tvůj e-mail" autocomplete="email">' +
+                        '<input id="pincl-news-email" class="pincl-news__input" type="email" placeholder="Tvůj e-mail" aria-label="Tvůj e-mail" autocomplete="email">' +
                         '<button class="pincl-news__btn" type="submit">Chci herní signál ' + arrow + '</button>' +
                     '</form>' +
                     '<p class="pincl-news__msg" role="status" hidden>Díky za zájem! Newsletter teprve chystáme, zatím se přihlásit nedá. Brzy ho spustíme.</p>' +

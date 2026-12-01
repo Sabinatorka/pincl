@@ -12895,3 +12895,15 @@ html:root body.mobile:not(.navigation-window-visible):not(.pincl-x1):not(.pincl-
     right: 4px !important;
     border-radius: 50% !important;
 }
+html:root body.mobile #header .search input[type="search"].form-control::placeholder {
+    font-size: 14px !important;
+}
+@media (max-width: 359.98px) {
+    html:root body.mobile #header .search input[type="search"].form-control::placeholder {
+        font-size: 13px !important;
+    }
+    html:root body.mobile:not(.navigation-window-visible):not(.pincl-x1):not(.pincl-x2):not(.pincl-x3) #header .search input[type="search"].form-control {
+        padding-left: 14px !important;
+        padding-right: 46px !important;
+    }
+}

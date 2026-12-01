@@ -668,7 +668,7 @@
                         /* 1: od poznámky nahoře k parametrům hry */
                         '<path marker-end="url(#pincl-open-head)" d="M215 80 Q 205 140 238 196"/>' +
                         /* 2: od poznámky vpravo k videu v telefonu */
-                        '<path marker-end="url(#pincl-open-head)" d="M935 172 Q 950 270 885 330"/>' +
+                        '<path marker-end="url(#pincl-open-head)" d="M935 172 Q 965 300 868 372"/>' +
                         /* 3: od poznámky vlevo dole ke „Sedne ti ke stolu?“ */
                         '<path marker-end="url(#pincl-open-head)" d="M95 588 Q 105 505 210 474"/>' +
                         /* 4: od poznámky dole k vlastním textům v kartách */

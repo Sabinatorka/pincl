@@ -12249,3 +12249,230 @@ html body.type-index #footer.pincl-footer .footer-rows { padding-top: 24px !impo
     html body.type-index #footer.pincl-footer { margin-top: 40px !important; }
     html body.type-index #footer.pincl-footer .footer-rows { padding-top: 28px !important; }
 }
+
+
+/* ====================================================================
+   PINČL – HLAVIČKA – KOLEČKA (účet s pajdulákem, košík, mobilní menu)
+   Ikony vkládá enhanceHeader() v pincl.js.
+   ==================================================================== */
+
+html body #header .pincl-hb-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(20, 157, 168, 0.28);
+    background: #ffffff;
+    box-sizing: border-box;
+    pointer-events: none;
+    transition: border-color 0.2s ease;
+}
+html body #header .pincl-hb-ico svg {
+    display: block;
+    overflow: visible;
+}
+html body #header .pincl-hb-ico--acc svg { width: 30px; height: 30px; }
+html body #header .pincl-hb-ico--cart svg,
+html body #header .pincl-hb-ico--menu svg { width: 23px; height: 23px; }
+
+html body #header .pincl-hb:hover > .pincl-hb-ico,
+html body #header .pincl-hb:focus-visible > .pincl-hb-ico,
+html body #header .pincl-hb[aria-expanded="true"] > .pincl-hb-ico,
+.cart-window-visible #header .click-cart > a.pincl-hb > .pincl-hb-ico {
+    border-color: var(--pincl-petrol);
+}
+
+@keyframes pincl-hb-hop {
+    0%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-3px); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    html body #header .pincl-hb:hover .pincl-hb-paj {
+        animation: pincl-hb-hop 0.5s ease 1;
+    }
+}
+
+/* --- Počítač a tablet: tlačítko účtu --- */
+html body #header .navigation-buttons button.top-nav-button-login.pincl-hb > .pl-character {
+    display: none !important;
+}
+html body #header .navigation-buttons .pincl-hb[data-target="login"],
+html body #header .navigation-buttons a.top-nav-button-account.pincl-hb {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 10px;
+    padding: 0 !important;
+    min-height: 0;
+}
+html body #header .navigation-buttons a.top-nav-button-account.pincl-hb::before,
+html body #header .navigation-buttons a.top-nav-button-account.pincl-hb::after {
+    content: none !important;
+    display: none !important;
+}
+html body #header .navigation-buttons .pincl-hb[data-target="login"] > .pl-label {
+    display: flex !important;
+    flex-direction: column;
+    align-items: flex-start;
+    font-family: 'Poppins', Arial, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1.25 !important;
+    color: var(--pincl-text) !important;
+}
+html body #header .navigation-buttons .pincl-hb[data-target="login"] > .pl-label::before {
+    content: "Ahoj!";
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--pincl-text-soft);
+}
+html body #header .navigation-buttons .pincl-hb[data-target="login"]:hover > .pl-label {
+    color: var(--pincl-petrol-dark) !important;
+}
+
+/* --- Počítač a tablet: košík --- */
+html body #header .navigation-buttons .click-cart {
+    padding-left: 0 !important;
+    border-left: 0 !important;
+}
+html body #header .navigation-buttons .click-cart > a.cart-count.pincl-hb[data-target="cart"],
+html body #header .navigation-buttons .click-cart > a.cart-count.pincl-hb[data-target="cart"]:hover,
+html body #header .navigation-buttons .click-cart > a.cart-count.pincl-hb[data-target="cart"]:focus,
+html body.cart-window-visible #header .navigation-buttons .click-cart > a.cart-count.pincl-hb[data-target="cart"] {
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    overflow: visible !important;
+}
+html body #header .navigation-buttons .click-cart > a.cart-count.pincl-hb::before {
+    content: none !important;
+    display: none !important;
+}
+html body #header .navigation-buttons .click-cart > a.cart-count.pincl-hb .pincl-cart-body {
+    gap: 2px;
+}
+html body #header .navigation-buttons .click-cart > a.cart-count.pincl-hb .pincl-cart-body::before {
+    content: "Košík";
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--pincl-text-soft);
+}
+html body #header .navigation-buttons .click-cart > a.cart-count.pincl-hb .cart-price {
+    display: block !important;
+    font-size: 14px !important;
+    line-height: 1.25;
+}
+html body #header .navigation-buttons .click-cart > a.cart-count.pincl-hb:hover .cart-price {
+    color: var(--pincl-petrol-dark) !important;
+}
+html body #header .navigation-buttons .click-cart .pincl-cart-meter {
+    margin-top: 4px;
+}
+/* Prázdný košík: bez textu o dopravě */
+html body #header .click-cart .cart-count[data-pincl-state="empty"] .pincl-cart-note {
+    display: none !important;
+}
+/* Puntík s počtem kusů na kolečku */
+html body #header .click-cart > a.cart-count.pincl-hb i {
+    position: absolute !important;
+    top: -4px;
+    left: 30px;
+    margin: 0 !important;
+    box-shadow: 0 0 0 2px #ffffff !important;
+    z-index: 1;
+}
+
+/* --- Mobil: tři stejná kolečka (účet, košík, menu) --- */
+html body.mobile #header .pincl-hb-ico {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+}
+html body.mobile #header .pincl-hb-ico--acc svg { width: 26px; height: 26px; }
+html body.mobile #header .pincl-hb-ico--cart svg,
+html body.mobile #header .pincl-hb-ico--menu svg { width: 21px; height: 21px; }
+html body.mobile #header .responsive-tools > a.pincl-hb,
+html body.mobile #header .responsive-tools .click-cart > a.pincl-hb {
+    position: relative;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 50px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    font-size: 0 !important;
+}
+html body.mobile #header .responsive-tools > a.pincl-hb::before,
+html body.mobile #header .responsive-tools > a.pincl-hb::after,
+html body.mobile #header .responsive-tools .click-cart > a.pincl-hb::before,
+html body.mobile #header .responsive-tools .click-cart > a.pincl-hb::after {
+    content: none !important;
+    display: none !important;
+}
+html body.mobile #header .responsive-tools .click-cart > a.pincl-hb .cart-price,
+html body.mobile #header .responsive-tools .click-cart > a.pincl-hb .pincl-cart-body {
+    display: none !important;
+}
+html body.mobile #header .responsive-tools .click-cart > a.pincl-hb i {
+    top: 2px;
+    left: auto;
+    right: -2px;
+}
+html body.mobile #header .pincl-hb-ico--menu .pincl-hb-close,
+html body.mobile.navigation-window-visible #header .pincl-hb-ico--menu .pincl-hb-open {
+    display: none;
+}
+html body.mobile.navigation-window-visible #header .pincl-hb-ico--menu .pincl-hb-close {
+    display: block;
+}
+html body.mobile.navigation-window-visible #header .pincl-hb-ico--menu {
+    border-color: var(--pincl-petrol);
+}
+
+
+/* ====================================================================
+   PINČL – FIGURKA U PINČLOVNY V MENU
+   ==================================================================== */
+.menu-item-783 > a.has-pincl-fig {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 7px;
+}
+.menu-item-783 > a .pincl-menu-fig {
+    flex: 0 0 auto;
+    width: 15px;
+    height: 17px;
+    overflow: visible;
+    transform-origin: 50% 100%;
+}
+.menu-item-783 > a .pincl-menu-fig--b {
+    width: 21px;
+    height: 21px;
+    margin-top: -2px;
+}
+@keyframes pincl-menu-fig-hop {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    35% { transform: translateY(-4px) rotate(-6deg); }
+    70% { transform: translateY(0) rotate(4deg); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .menu-item-783 > a:hover .pincl-menu-fig {
+        animation: pincl-menu-fig-hop 0.6s ease 1;
+    }
+}

@@ -12486,4 +12486,8 @@ html body .responsive-tools > a.pincl-hb[data-target="navigation"] {
     html body:not(.mobile) #header {
         top: 50px;
     }
+    /* Šablona při otevřeném menu hlavičku skryje, i s menu uvnitř. */
+    html body.navigation-window-visible:not(.mobile) #header {
+        display: block !important;
+    }
 }

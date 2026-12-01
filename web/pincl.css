@@ -12852,3 +12852,8 @@ html body #header .search .search-whisperer > .search-whisperer-documents,
 html body #header .search .search-whisperer > .search-whisperer-btn {
     flex: 0 0 auto;
 }
+html body #header .search .search-whisperer > * {
+    align-self: stretch !important;
+    width: auto !important;
+    max-width: none !important;
+}

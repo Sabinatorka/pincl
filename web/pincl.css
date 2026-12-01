@@ -12595,8 +12595,9 @@ html:root body.mobile:not(.navigation-window-visible) #header .search a.btn.btn-
     color: #1E1E1E !important;
 }
 
-/* 768–1199 px: vyhledávání v jednom řádku mezi logem a tlačítky (šablona ho dává pod logo) */
-@media (min-width: 768px) and (max-width: 1199.98px) {
+/* Od 768 px: logo | vyhledávání | tlačítka v jednom řádku.
+   Šablona ho do 1100 px dává pod logo a nad 1200 px má mřížku o 20 px širší (tlačítka přečuhovala). */
+@media (min-width: 768px) {
     html body:not(.mobile) #header .header-top {
         grid-template-columns: auto minmax(0, 1fr) auto !important;
         grid-template-rows: auto !important;

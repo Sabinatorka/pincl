@@ -12295,6 +12295,9 @@ html body .pincl-hb[aria-expanded="true"] > .pincl-hb-ico,
     }
 }
 
+/* Jen od 768 px: pod tím šablona tlačítka v hlavičce schovává
+   a používá ikonky v horní liště (i v úzkém okně počítače). */
+@media (min-width: 768px) {
 /* --- Počítač a tablet: tlačítko účtu --- */
 html body #header .navigation-buttons button.top-nav-button-login.pincl-hb > .pl-character {
     display: none !important;
@@ -12392,6 +12395,7 @@ html body .click-cart > a.cart-count.pincl-hb i {
     margin: 0 !important;
     box-shadow: 0 0 0 2px #ffffff !important;
     z-index: 1;
+}
 }
 
 /* --- Mobil: tři stejná kolečka (účet, košík, menu) --- */

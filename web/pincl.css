@@ -12232,3 +12232,7 @@ a.pincl-social:focus-visible { background: #149DA8; color: #ffffff !important; }
 @media (max-width: 767.98px) {
     #footer.pincl-footer .footer-bottom { flex-direction: column !important; }
 }
+/* Všechny nadpisy v patičce stejnou barvou (Kontakt byl světlejší) */
+#footer.pincl-footer .pageElement__heading,
+#footer.pincl-footer .pageElement__heading span,
+#footer.pincl-footer .custom-footer__banner1 h4 { color: #222222 !important; }

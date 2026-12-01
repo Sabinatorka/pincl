@@ -12812,3 +12812,29 @@ html:root body #header .search .search-whisperer .p-info .p-name {
     overflow: visible !important;
     text-overflow: clip !important;
 }
+html:root body #header .search .search-whisperer .p-info .p-name { margin: 0 !important; }
+html:root body #header .search .search-whisperer .availability-label { margin: 0 !important; }
+
+/* Telefon: cena pod názvem, ať má název celou šířku */
+@media (max-width: 575.98px) {
+    html body #header .search .search-whisperer li > a {
+        grid-template-columns: 44px minmax(0, 1fr);
+        row-gap: 2px;
+        padding: 8px 12px !important;
+    }
+    html body #header .search .search-whisperer .search-whisperer-image {
+        grid-row: 1 / span 2;
+        width: 44px !important;
+        height: 44px !important;
+        align-self: start;
+    }
+    html body #header .search .search-whisperer .price {
+        grid-column: 2;
+        grid-row: 2;
+        text-align: left;
+        font-size: 13px !important;
+    }
+    html:root body #header .search .search-whisperer .p-info .p-name {
+        font-size: 13px !important;
+    }
+}

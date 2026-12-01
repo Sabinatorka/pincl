@@ -12471,3 +12471,19 @@ html body .responsive-tools > a.pincl-hb[data-target="navigation"] {
     left: auto !important;
     right: auto !important;
 }
+
+/* Úzké okno počítače (pod 768 px, ne telefon): šablona tu ukazuje
+   ikonky v horní liště jako na mobilu. Tlačítka v hlavičce schováme
+   a zrušíme dvojí odsazení (pevná lišta 50 px + rezerva pro hlavičku,
+   která je u nás lepivá, ne pevná). */
+@media (max-width: 767.98px) {
+    html body:not(.mobile) #header .navigation-buttons {
+        display: none !important;
+    }
+    html body:not(.mobile) .overall-wrapper {
+        padding-top: 50px !important;
+    }
+    html body:not(.mobile) #header {
+        top: 50px;
+    }
+}

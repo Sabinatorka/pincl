@@ -12520,6 +12520,7 @@ html body #header .search a.btn.btn-default {
     width: auto !important;
     min-width: 0 !important;
     height: 38px !important;
+    min-height: 0 !important;
     padding: 0 16px !important;
     gap: 7px;
     border-radius: 10px !important;
@@ -12586,6 +12587,7 @@ html body.mobile:not(.navigation-window-visible) #header .search a.btn.btn-defau
     width: 34px !important;
     min-width: 34px !important;
     height: 34px !important;
+    min-height: 0 !important;
     padding: 0 !important;
     right: 4px !important;
     background: #FFBB00 !important;

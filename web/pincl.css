@@ -41,7 +41,7 @@
 
 .top-navigation-bar .container > div.top-navigation-menu {
     flex: 1 1 auto !important;
-    text-align: center;
+    text-align: left;
     padding-right: 0 !important;
 }
 
@@ -49,7 +49,7 @@
 .top-navigation-bar-menu-helper {
     display: flex !important;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start; /* odkazy vlevo (pod logem), e-mail vpravo */
     --pincl-tb-gap: 22px; gap: var(--pincl-tb-gap);
     margin: 0 !important;
     padding: 0 !important;
@@ -11187,8 +11187,6 @@ html body.type-index #footer { margin-top: 36px !important; }
 }
 /* Tablet: u e-mailu jen obálka (odkaz funguje dál), ať se vejdou všechny odkazy */
 @media (min-width: 768px) and (max-width: 991.98px) {
-    body:not(.mobile) .top-navigation-bar .top-navigation-contacts a span { display: none !important; }
-    body:not(.mobile) .top-navigation-bar .top-navigation-contacts a { padding-left: 12px !important; }
 }
 @media (min-width: 768px) and (max-width: 991.98px) {
     body:not(.mobile) .top-navigation-bar-menu { --pincl-tb-gap: 16px; gap: var(--pincl-tb-gap); }

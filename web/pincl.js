@@ -939,7 +939,7 @@
     /* Figurka u Pinčlovny: "a" = pinčlík, "b" = pajdulák s obličejem.
        Na vyzkoušení jde přepnout adresou ?pinclfig=a / ?pinclfig=b
        (prohlížeč si volbu pamatuje). */
-    const PINCL_MENU_FIG = "a";
+    const PINCL_MENU_FIG = "b";
     const PINCL_MENU_FIGS = {
         a: '<svg class="pincl-menu-fig" viewBox="0 0 42 46" aria-hidden="true">' +
                '<ellipse cx="14" cy="43.5" rx="4.5" ry="2.6" fill="#0F7E86"/><ellipse cx="28" cy="43.5" rx="4.5" ry="2.6" fill="#0F7E86"/>' +

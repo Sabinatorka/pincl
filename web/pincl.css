@@ -12969,3 +12969,20 @@ html body a.cart-count[data-pincl-state="free"] > .pincl-hb-ico--cart {
         max-width: 720px !important;
     }
 }
+
+/* Užší mezery mezi kolečky přihlášení a košíku */
+@media (min-width: 768px) {
+    html body:not(.mobile) #header .navigation-buttons > * {
+        margin: 0 !important;
+    }
+}
+@media (min-width: 768px) and (max-width: 991.98px) {
+    html body:not(.mobile) #header .navigation-buttons {
+        gap: 8px !important;
+    }
+}
+@media (min-width: 992px) {
+    html body:not(.mobile) #header .navigation-buttons {
+        gap: 18px !important;
+    }
+}

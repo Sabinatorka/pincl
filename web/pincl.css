@@ -12221,3 +12221,14 @@ a.pincl-social:focus-visible { background: #149DA8; color: #ffffff !important; }
 @media (min-width: 992px) {
     body:not(.mobile) #footer.pincl-footer .custom-footer { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+/* Pořadí sloupců a spodní lišty */
+@media (min-width: 768px) {
+    body:not(.mobile) #footer.pincl-footer .custom-footer__articles { order: 1; }
+    body:not(.mobile) #footer.pincl-footer .custom-footer__banner1 { order: 2; }
+    body:not(.mobile) #footer.pincl-footer .footer-item--contact { order: 3; }
+    body:not(.mobile) #footer.pincl-footer .pincl-footer-social { order: 4; }
+}
+#footer.pincl-footer .footer-bottom { flex-direction: row !important; }
+@media (max-width: 767.98px) {
+    #footer.pincl-footer .footer-bottom { flex-direction: column !important; }
+}

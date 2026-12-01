@@ -12582,8 +12582,8 @@ html body.mobile #header .search .btn.btn-default::after,
 html body.mobile #header .search a.btn.btn-default::after {
     display: none !important;
 }
-html body.mobile:not(.navigation-window-visible) #header .search .btn.btn-default,
-html body.mobile:not(.navigation-window-visible) #header .search a.btn.btn-default {
+html:root body.mobile:not(.navigation-window-visible) #header .search .btn.btn-default,
+html:root body.mobile:not(.navigation-window-visible) #header .search a.btn.btn-default {
     width: 34px !important;
     min-width: 34px !important;
     height: 34px !important;
@@ -12592,8 +12592,8 @@ html body.mobile:not(.navigation-window-visible) #header .search a.btn.btn-defau
     right: 4px !important;
     background: #FFBB00 !important;
 }
-html body.mobile:not(.navigation-window-visible) #header .search .btn.btn-default::before,
-html body.mobile:not(.navigation-window-visible) #header .search a.btn.btn-default::before {
+html:root body.mobile:not(.navigation-window-visible) #header .search .btn.btn-default::before,
+html:root body.mobile:not(.navigation-window-visible) #header .search a.btn.btn-default::before {
     color: #1E1E1E !important;
 }
 

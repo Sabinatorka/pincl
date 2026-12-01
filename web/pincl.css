@@ -12027,3 +12027,15 @@ html body.type-index #footer { margin-top: 44px !important; }
     .pincl-news__note { flex-direction: column; align-items: flex-start; justify-self: center; }
     .pincl-news .pincl-news__title { font-size: clamp(36px, 3vw, 44px); }
 }
+
+/* Mezery kolem newsletteru: nad ním jako mezi ostatními sekcemi, pod ním
+   menší – patička má nahoře vlastní volné místo (~40–60 px). */
+html body.type-index .pincl-news { margin-top: 36px; }
+html body.type-index #footer { margin-top: 8px !important; }
+@media (min-width: 768px) {
+    html body.type-index .pincl-news { margin-top: 48px; }
+    html body.type-index #footer { margin-top: 0 !important; }
+}
+@media (min-width: 1200px) {
+    html body.type-index .pincl-news { margin-top: 52px; }
+}

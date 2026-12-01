@@ -661,14 +661,18 @@
                     '</div>' +
                     '<div class="pincl-open__phone">' + img("pincl-hra-mobil.jpg", "Stránka hry Atol na telefonu: videonávod a pravidla v PDF", 361, 781) + '</div>' +
                     '<svg class="pincl-open__arrows" viewBox="0 0 1000 660" aria-hidden="true">' +
-                        /* 1: k parametrům hry */
-                        '<path d="M300 72 C 300 110, 270 140, 250 205"/><path d="M236 190 l14 16 10-19"/>' +
-                        /* 2: k videu v telefonu */
-                        '<path d="M900 150 C 920 210, 900 280, 880 352"/><path d="M866 338 l14 15 9-19"/>' +
-                        /* 3: ke „Sedne ti ke stolu?“ */
-                        '<path d="M120 590 C 150 540, 190 500, 230 478"/><path d="M212 470 l19 7 -9 17"/>' +
-                        /* 4: k vlastním textům v kartách */
-                        '<path d="M540 590 C 520 520, 470 420, 452 330"/><path d="M440 347 l11 -18 13 17"/>' +
+                        /* hrot šipky se sám natočí podle směru čáry (orient=auto) */
+                        '<defs><marker id="pincl-open-head" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="5" markerHeight="5" orient="auto" markerUnits="strokeWidth">' +
+                            '<path d="M1.5 1.5 L10 6 L1.5 10.5" fill="none" stroke="#0F7E86" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+                        '</marker></defs>' +
+                        /* 1: od poznámky nahoře k parametrům hry */
+                        '<path marker-end="url(#pincl-open-head)" d="M215 80 Q 205 140 238 196"/>' +
+                        /* 2: od poznámky vpravo k videu v telefonu */
+                        '<path marker-end="url(#pincl-open-head)" d="M935 172 Q 950 270 885 330"/>' +
+                        /* 3: od poznámky vlevo dole ke „Sedne ti ke stolu?“ */
+                        '<path marker-end="url(#pincl-open-head)" d="M95 588 Q 105 505 210 474"/>' +
+                        /* 4: od poznámky dole k vlastním textům v kartách */
+                        '<path marker-end="url(#pincl-open-head)" d="M540 588 Q 525 440 452 330"/>' +
                     '</svg>' +
                     '<span class="pincl-open__hand pincl-open__hand--1" aria-hidden="true">kolik hráčů, jak dlouho,<br>od kolika let</span>' +
                     '<span class="pincl-open__hand pincl-open__hand--2" aria-hidden="true">video<br>i pravidla<br>v PDF</span>' +

@@ -11995,8 +11995,16 @@ html body.type-index #footer { margin-top: 44px !important; }
 .pincl-news__trail { fill: none; stroke: #FFD35C; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 5 7; }
 .pincl-news__ship { fill: none; stroke: #FFD35C; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
 
-@media (min-width: 576px) {
+/* Pole a tlačítko pod sebou (na šířku celé), vedle sebe až na širokém počítači */
+.pincl-news .pincl-news__btn { width: 100%; }
+.pincl-news .pincl-news__input { width: 100%; }
+.pincl-news .pincl-news__title { white-space: normal !important; overflow-wrap: break-word; }
+@media (max-width: 374px) {
+    .pincl-news .pincl-news__btn { font-size: 15px; padding: 0 16px; }
+}
+@media (min-width: 1200px) {
     .pincl-news__form { flex-direction: row; }
+    .pincl-news .pincl-news__btn { width: auto; }
 }
 @media (min-width: 768px) {
     .pincl-news {

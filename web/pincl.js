@@ -706,6 +706,33 @@
         return d.getDate() + ". " + (d.getMonth() + 1) + ". " + d.getFullYear();
     }
 
+    /* Rubriky článků a jejich barvy (štítek na obrázku). Rubriku napiš
+       na začátek perexu do hranatých závorek, velikost písmen ani diakritika
+       nehrají roli. Neznámá rubrika dostane bílý štítek s petrolejovým písmem.
+         [Recenze]            petrolejová
+         [Tipy a inspirace]   žlutá        (i [Tipy], [Inspirace])
+         [Návod]              cihlová      (i [Návody], [Jak hrát], [Pravidla])
+         [Pinčlovna]          červená      (i [Půjčovna])
+         [Novinky]            zelená       (i [Novinka], [Novinky v e-shopu])
+         [Pro rodiny]         modrá        (i [Pro děti], [Rodina])
+         [Příběhy]            fialová      (i [Ze zákulisí], [Pinčl])
+         [Akce]               růžová       (i [Soutěž], [Událost]) */
+    function pinclBlogBadgeKey(text) {
+        const t = text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+        const map = [
+            ["recenze", /^recenz/],
+            ["tipy", /^(tip|inspirac)/],
+            ["navod", /^(navod|jak hrat|pravidl)/],
+            ["pinclovna", /^(pinclovna|pujcovna)/],
+            ["novinky", /^novink/],
+            ["rodina", /^(pro rodin|pro deti|rodin)/],
+            ["pribehy", /^(pribeh|ze zakulisi|pincl$)/],
+            ["akce", /^(akce|soutez|udalost)/]
+        ];
+        for (let i = 0; i < map.length; i++) if (map[i][1].test(t)) return map[i][0];
+        return "jine";
+    }
+
     function enhanceHomeBlog() {
         if (!document.body.classList.contains("type-index")) return;
         const wrap = document.querySelector(".homepage-blog-wrapper");
@@ -753,7 +780,7 @@
             card.href = href;
             card.innerHTML =
                 '<span class="pincl-blog-card__img">' + placeholder +
-                    (badge ? '<span class="pincl-blog-card__badge">' + badge.replace(/</g, "&lt;") + '</span>' : '') +
+                    (badge ? '<span class="pincl-blog-card__badge pincl-blog-card__badge--' + pinclBlogBadgeKey(badge) + '">' + badge.replace(/</g, "&lt;") + '</span>' : '') +
                 '</span>' +
                 '<span class="pincl-blog-card__body">' +
                     '<span class="pincl-blog-card__title"></span>' +

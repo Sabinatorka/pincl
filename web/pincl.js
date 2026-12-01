@@ -927,10 +927,12 @@
             '<circle cx="12.6" cy="10.6" r=".7" fill="#fff"/><circle cx="18.6" cy="10.6" r=".7" fill="#fff"/>' +
             '<path d="M13.4 14.6q1.6 1.4 3.2 0" stroke="#1E1E1E" stroke-width="1.1" fill="none" stroke-linecap="round"/>' +
         '</svg>';
+    /* Plný košík, ať má stejnou „váhu“ jako plný pinčlík */
     const PINCL_CART_SVG =
-        '<svg viewBox="0 0 24 24" fill="none" stroke="#149DA8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-            '<path d="M3 4h2l2.4 10.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.7L21 8H6.2"/>' +
-            '<circle cx="9" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/>' +
+        '<svg class="pincl-hb-cartsvg" viewBox="0 0 24 24" aria-hidden="true">' +
+            '<path d="M2.5 3.5h2.6l.6 2.5H21l-2.2 7.6a1.4 1.4 0 0 1-1.35 1H8.6a1.4 1.4 0 0 1-1.36-1.07Z" fill="#149DA8"/>' +
+            '<path d="M2.5 3.5h2.6" stroke="#149DA8" stroke-width="2.2" stroke-linecap="round"/>' +
+            '<circle cx="9" cy="19" r="2" fill="#149DA8"/><circle cx="17" cy="19" r="2" fill="#149DA8"/>' +
         '</svg>';
     const PINCL_MENU_SVG =
         '<svg class="pincl-hb-open" viewBox="0 0 24 24" fill="none" stroke="#149DA8" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg>' +
@@ -1593,11 +1595,15 @@ document.addEventListener("DOMContentLoaded", function () {
             state = "empty";
         }
 
-        link.style.setProperty("--pincl-progress", progress);
-
-        if (link.getAttribute("data-pincl-state") !== state) {
-            link.setAttribute("data-pincl-state", state);
-        }
+        /* Stav a postup i pro mobilní košík (kroužek kolem ikonky) */
+        document.querySelectorAll("#header .click-cart > a.cart-count, .responsive-tools .click-cart > a.cart-count").forEach(function (cartLink) {
+            if (cartLink.style.getPropertyValue("--pincl-progress") !== String(progress)) {
+                cartLink.style.setProperty("--pincl-progress", progress);
+            }
+            if (cartLink.getAttribute("data-pincl-state") !== state) {
+                cartLink.setAttribute("data-pincl-state", state);
+            }
+        });
 
         /* Zapisujeme jen při skutečné změně, jinak by se pozorovatel budil dokola. */
         if (note.textContent !== text) {

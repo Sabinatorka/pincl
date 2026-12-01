@@ -12907,3 +12907,40 @@ html:root body.mobile #header .search input[type="search"].form-control::placeho
         padding-right: 46px !important;
     }
 }
+
+/* =========================================================
+   PINČL – KOŠÍK B: kroužek kolem ikonky místo pruhu,
+   jednotný hover účtu a košíku
+   ========================================================= */
+/* Pruh a text „zbývá … Kč“ v hlavičce už nejsou – jsou v rozbaleném košíku */
+html body #header .click-cart .pincl-cart-meter,
+html body #header .click-cart .pincl-cart-note {
+    display: none !important;
+}
+
+/* Jednotný vnitřek a hover koleček */
+html body .pincl-hb-ico {
+    --pincl-ico-in: #ffffff;
+    background: var(--pincl-ico-in);
+    transition: border-color .2s ease, background-color .2s ease;
+}
+html body .pincl-hb:hover > .pincl-hb-ico,
+html body .pincl-hb:focus-visible > .pincl-hb-ico,
+html body .pincl-hb[aria-expanded="true"] > .pincl-hb-ico,
+.cart-window-visible #header .click-cart > a.pincl-hb > .pincl-hb-ico {
+    --pincl-ico-in: #E6F4F5;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    html body .pincl-hb:hover .pincl-hb-cartsvg {
+        animation: pincl-hb-hop 0.5s ease 1;
+    }
+}
+
+/* Kroužek: plní se petrolejovou podle toho, kolik zbývá do dopravy zdarma */
+html body a.cart-count[data-pincl-state="progress"] > .pincl-hb-ico--cart,
+html body a.cart-count[data-pincl-state="free"] > .pincl-hb-ico--cart {
+    border: 0 !important;
+    background:
+        radial-gradient(closest-side, var(--pincl-ico-in) calc(100% - 3px), transparent calc(100% - 2.5px)),
+        conic-gradient(var(--pincl-petrol) calc(var(--pincl-progress, 0) * 360deg), #DCEFF1 0);
+}

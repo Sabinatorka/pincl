@@ -12522,7 +12522,7 @@ html body #header .search a.btn.btn-default {
     height: 38px !important;
     min-height: 0 !important;
     padding: 0 16px !important;
-    gap: 7px;
+    gap: 0 !important;
     border-radius: 10px !important;
     background: #FFBB00 !important;
     text-indent: 0 !important;
@@ -12551,6 +12551,7 @@ html body #header .search .btn.btn-default::after,
 html body #header .search a.btn.btn-default::after {
     content: "Hledat" !important;
     display: block !important;
+    margin-left: 7px !important;
     position: static !important;
     font-family: 'Poppins', Arial, sans-serif !important;
     font-size: 14px !important;

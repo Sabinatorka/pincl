@@ -12322,7 +12322,7 @@ html body #header .navigation-buttons .pincl-hb[data-target="login"] > .pl-label
     color: var(--pincl-text) !important;
 }
 html body #header .navigation-buttons .pincl-hb[data-target="login"] > .pl-label::before {
-    content: "Ahoj!";
+    content: "Rádi tě vidíme";
     font-size: 11.5px;
     font-weight: 500;
     color: var(--pincl-text-soft);
@@ -12985,4 +12985,25 @@ html body a.cart-count[data-pincl-state="free"] > .pincl-hb-ico--cart {
     html body:not(.mobile) #header .navigation-buttons {
         gap: 18px !important;
     }
+}
+
+/* Mobil: počet kusů v košíku žlutě jako na počítači (šablona ho má červeně) */
+html:root body .responsive-tools .click-cart > a.cart-count i {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 999px;
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 11px !important;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--pincl-text) !important;
+    background: var(--pincl-yellow) !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: 0 0 0 2px #ffffff !important;
 }

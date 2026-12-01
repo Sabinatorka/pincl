@@ -973,15 +973,15 @@
         const header = document.querySelector("#header");
         if (!header) return;
 
-        header.querySelectorAll(
-            '.navigation-buttons [data-target="login"], .navigation-buttons a.top-nav-button-account, .responsive-tools > a[data-target="login"]'
+        document.querySelectorAll(
+            '#header .navigation-buttons [data-target="login"], #header .navigation-buttons a.top-nav-button-account, .responsive-tools > a[data-target="login"]'
         ).forEach(function (el) { pinclAddIco(el, "pincl-hb-ico--acc", PINCL_ACC_SVG); });
 
-        header.querySelectorAll(".click-cart > a.cart-count").forEach(function (el) {
+        document.querySelectorAll("#header .click-cart > a.cart-count, .responsive-tools .click-cart > a.cart-count").forEach(function (el) {
             pinclAddIco(el, "pincl-hb-ico--cart", PINCL_CART_SVG);
         });
 
-        header.querySelectorAll('.responsive-tools > a[data-target="navigation"]').forEach(function (el) {
+        document.querySelectorAll('.responsive-tools > a[data-target="navigation"]').forEach(function (el) {
             pinclAddIco(el, "pincl-hb-ico--menu", PINCL_MENU_SVG);
         });
 

@@ -12256,7 +12256,7 @@ html body.type-index #footer.pincl-footer .footer-rows { padding-top: 24px !impo
    Ikony vkládá enhanceHeader() v pincl.js.
    ==================================================================== */
 
-html body #header .pincl-hb-ico {
+html body .pincl-hb-ico {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -12270,17 +12270,17 @@ html body #header .pincl-hb-ico {
     pointer-events: none;
     transition: border-color 0.2s ease;
 }
-html body #header .pincl-hb-ico svg {
+html body .pincl-hb-ico svg {
     display: block;
     overflow: visible;
 }
-html body #header .pincl-hb-ico--acc svg { width: 30px; height: 30px; }
-html body #header .pincl-hb-ico--cart svg,
-html body #header .pincl-hb-ico--menu svg { width: 23px; height: 23px; }
+html body .pincl-hb-ico--acc svg { width: 30px; height: 30px; }
+html body .pincl-hb-ico--cart svg,
+html body .pincl-hb-ico--menu svg { width: 23px; height: 23px; }
 
-html body #header .pincl-hb:hover > .pincl-hb-ico,
-html body #header .pincl-hb:focus-visible > .pincl-hb-ico,
-html body #header .pincl-hb[aria-expanded="true"] > .pincl-hb-ico,
+html body .pincl-hb:hover > .pincl-hb-ico,
+html body .pincl-hb:focus-visible > .pincl-hb-ico,
+html body .pincl-hb[aria-expanded="true"] > .pincl-hb-ico,
 .cart-window-visible #header .click-cart > a.pincl-hb > .pincl-hb-ico {
     border-color: var(--pincl-petrol);
 }
@@ -12290,7 +12290,7 @@ html body #header .pincl-hb[aria-expanded="true"] > .pincl-hb-ico,
     40% { transform: translateY(-3px); }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    html body #header .pincl-hb:hover .pincl-hb-paj {
+    html body .pincl-hb:hover .pincl-hb-paj {
         animation: pincl-hb-hop 0.5s ease 1;
     }
 }
@@ -12385,7 +12385,7 @@ html body #header .click-cart .cart-count[data-pincl-state="empty"] .pincl-cart-
     display: none !important;
 }
 /* Puntík s počtem kusů na kolečku */
-html body #header .click-cart > a.cart-count.pincl-hb i {
+html body .click-cart > a.cart-count.pincl-hb i {
     position: absolute !important;
     top: -4px;
     left: 30px;
@@ -12395,16 +12395,16 @@ html body #header .click-cart > a.cart-count.pincl-hb i {
 }
 
 /* --- Mobil: tři stejná kolečka (účet, košík, menu) --- */
-html body.mobile #header .pincl-hb-ico {
+html body.mobile .pincl-hb-ico {
     flex-basis: 40px;
     width: 40px;
     height: 40px;
 }
-html body.mobile #header .pincl-hb-ico--acc svg { width: 26px; height: 26px; }
-html body.mobile #header .pincl-hb-ico--cart svg,
-html body.mobile #header .pincl-hb-ico--menu svg { width: 21px; height: 21px; }
-html body.mobile #header .responsive-tools > a.pincl-hb,
-html body.mobile #header .responsive-tools .click-cart > a.pincl-hb {
+html body.mobile .pincl-hb-ico--acc svg { width: 26px; height: 26px; }
+html body.mobile .pincl-hb-ico--cart svg,
+html body.mobile .pincl-hb-ico--menu svg { width: 21px; height: 21px; }
+html body.mobile .responsive-tools > a.pincl-hb,
+html body.mobile .responsive-tools .click-cart > a.pincl-hb {
     position: relative;
     display: inline-flex !important;
     align-items: center;
@@ -12418,23 +12418,23 @@ html body.mobile #header .responsive-tools .click-cart > a.pincl-hb {
     background: transparent !important;
     font-size: 0 !important;
 }
-html body.mobile #header .responsive-tools > a.pincl-hb::before,
-html body.mobile #header .responsive-tools > a.pincl-hb::after,
-html body.mobile #header .responsive-tools .click-cart > a.pincl-hb::before,
-html body.mobile #header .responsive-tools .click-cart > a.pincl-hb::after {
+html body.mobile .responsive-tools > a.pincl-hb::before,
+html body.mobile .responsive-tools > a.pincl-hb::after,
+html body.mobile .responsive-tools .click-cart > a.pincl-hb::before,
+html body.mobile .responsive-tools .click-cart > a.pincl-hb::after {
     content: none !important;
     display: none !important;
 }
-html body.mobile #header .responsive-tools .click-cart > a.pincl-hb .cart-price,
-html body.mobile #header .responsive-tools .click-cart > a.pincl-hb .pincl-cart-body {
+html body.mobile .responsive-tools .click-cart > a.pincl-hb .cart-price,
+html body.mobile .responsive-tools .click-cart > a.pincl-hb .pincl-cart-body {
     display: none !important;
 }
-html body.mobile #header .responsive-tools .click-cart > a.pincl-hb i {
+html body.mobile .responsive-tools .click-cart > a.pincl-hb i {
     top: 2px;
     left: auto;
     right: -2px;
 }
-html body.mobile #header .pincl-hb-ico--menu .pincl-hb-close,
+html body.mobile .pincl-hb-ico--menu .pincl-hb-close,
 html body.mobile.navigation-window-visible #header .pincl-hb-ico--menu .pincl-hb-open {
     display: none;
 }

@@ -13276,3 +13276,15 @@ html:root body .popup-widget.login-widget #formLoginIncluded .alternative-links 
     max-width: 100% !important;
 }
 html:root body .popup-widget.login-widget #formLoginIncluded .form-control-wrapper { margin: 0 !important; }
+/* Když se lišta při scrollu dolů schová, schovat i otevřená okna (jinak visí samotná nahoře) */
+@media (min-width: 768px) {
+    html:root body.is-header-hidden:not(.mobile) .popup-widget.login-widget,
+    html:root body.is-header-hidden:not(.mobile) .popup-widget.cart-widget {
+        display: none !important;
+    }
+    html:root body:not(.mobile) .popup-widget.cart-widget .btn.btn-conversion,
+    html:root body:not(.mobile) .popup-widget.cart-widget a#continue-order-button {
+        width: 100% !important;
+        margin: 0 !important;
+    }
+}

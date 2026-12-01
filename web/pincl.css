@@ -12240,3 +12240,5 @@ a.pincl-social:focus-visible { background: #149DA8; color: #ffffff !important; }
     .pincl-footer-social { margin-top: 22px !important; }
 }
 body.mobile .pincl-footer-social { margin-top: 22px !important; }
+/* Motto ve spodní liště černě (šablona ho přebíjela) */
+#footer.pincl-footer .footer-bottom .pincl-footer-motto { color: #1E1E1E !important; }

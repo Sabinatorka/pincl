@@ -902,8 +902,8 @@
        - řádek „Platby a doprava“ se zástupnými štítky (doplní se loga)
        - spodní lišta: copyright, motto ručním písmem, Shoptet
        Vzhled v pincl.css (PATIČKA). */
-    const PINCL_FOOTER_INFO_TITLE = "Jak to u nás chodí";
-    const PINCL_FOOTER_REPLY = "Odpovídáme obvykle do 24 hodin.";
+    const PINCL_FOOTER_INFO_TITLE = "";
+    const PINCL_FOOTER_REPLY = "";
 
     function pinclSocialIcon(kind) {
         const icons = {

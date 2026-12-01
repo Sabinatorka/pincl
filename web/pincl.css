@@ -13254,3 +13254,18 @@ html:root body .popup-widget.cart-widget .btn.btn-conversion {
     font-weight: 600 !important;
     font-size: 15px !important;
 }
+html:root body .popup-widget.login-widget *,
+html:root body .popup-widget.cart-widget * { box-sizing: border-box; }
+@media (min-width: 768px) {
+    html:root body:not(.mobile) .popup-widget.login-widget,
+    html:root body:not(.mobile) .popup-widget.cart-widget { overflow-x: hidden !important; }
+}
+html:root body .popup-widget.login-widget .form-control-wrapper,
+html:root body .popup-widget.login-widget input.form-control,
+html:root body .popup-widget.login-widget form,
+html:root body .popup-widget.login-widget #customerLogin {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}

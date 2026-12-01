@@ -12435,13 +12435,13 @@ html body.mobile .responsive-tools .click-cart > a.pincl-hb i {
     right: -2px;
 }
 html body.mobile .pincl-hb-ico--menu .pincl-hb-close,
-html body.mobile.navigation-window-visible #header .pincl-hb-ico--menu .pincl-hb-open {
+html body.mobile.navigation-window-visible .pincl-hb-ico--menu .pincl-hb-open {
     display: none;
 }
-html body.mobile.navigation-window-visible #header .pincl-hb-ico--menu .pincl-hb-close {
+html body.mobile.navigation-window-visible .pincl-hb-ico--menu .pincl-hb-close {
     display: block;
 }
-html body.mobile.navigation-window-visible #header .pincl-hb-ico--menu {
+html body.mobile.navigation-window-visible .pincl-hb-ico--menu {
     border-color: var(--pincl-petrol);
 }
 

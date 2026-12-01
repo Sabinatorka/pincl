@@ -691,8 +691,119 @@
     }
 
 
+    /* PINČL – ČLÁNKY Z PINČLOBLOGU NA ÚVODCE
+       Shoptet dává do bloku „Nové články“ jen název a perex. Skript
+       blok přestaví: pilulka PINČLOBLOG, nadpis „Z našeho herního doupěte“,
+       odkaz na blog a karty s obrázkem, rubrikou, datem a dobou čtení.
+       Obrázek, datum a délku textu si dočte ze stránky článku.
+       Rubrika: napiš ji na začátek perexu do hranatých závorek,
+       např. „[Recenze] Naše dojmy z Atolu…“ – zobrazí se jako štítek.
+       Článek bez obrázku dostane petrolejovou dlaždici s pinčlíky.
+       Vzhled v pincl.css (ČLÁNKY NA ÚVODCE). */
+    function pinclBlogDate(iso) {
+        const d = new Date(iso);
+        if (isNaN(d)) return "";
+        return d.getDate() + ". " + (d.getMonth() + 1) + ". " + d.getFullYear();
+    }
+
+    function enhanceHomeBlog() {
+        if (!document.body.classList.contains("type-index")) return;
+        const wrap = document.querySelector(".homepage-blog-wrapper");
+        if (!wrap || wrap.dataset.pinclBlog) return;
+        const list = wrap.querySelector(".news-wrapper");
+        if (!list) return;
+        wrap.dataset.pinclBlog = "1";
+        wrap.classList.add("pincl-blog");
+
+        const allLink = wrap.querySelector(".btn-secondary");
+        const blogHref = (allLink && allLink.getAttribute("href")) || "/pincloblog-2/";
+        const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+        list.insertAdjacentHTML(
+            "beforebegin",
+            '<div class="pincl-blog__head">' +
+                '<div class="pincl-blog__titles">' +
+                    '<span class="pincl-blog__pill">PinčloBLOG</span>' +
+                    '<h2 class="pincl-blog__title">Z našeho <em>herního doupěte</em></h2>' +
+                    '<p class="pincl-blog__sub">Tipy, recenze, návody a příběhy ze světa deskovek.</p>' +
+                '</div>' +
+                '<a class="pincl-blog__all" href="' + blogHref + '">Přejít na PinčloBLOG ' + arrow + '</a>' +
+            '</div>'
+        );
+
+        const placeholder =
+            '<svg class="pincl-blog-card__ph" viewBox="0 -16 120 64" aria-hidden="true">' +
+                pinclFig(0, 1, "#149DA8") + pinclFig(36, 0.62, "#F2B705") + pinclFig(57, 0.62, "#DD6A3A") + pinclFig(80, 1, "#D14B4B") +
+            '</svg>';
+
+        list.querySelectorAll(".news-item").forEach(function (item) {
+            const a = item.querySelector("a[href]");
+            if (!a) return;
+            const href = a.getAttribute("href");
+            const titleEl = item.querySelector(".title");
+            const descEl = item.querySelector(".description");
+            const title = titleEl ? titleEl.textContent.trim() : a.getAttribute("title") || "";
+            let perex = descEl ? descEl.textContent.trim().replace(/\s+/g, " ") : "";
+            let badge = "";
+            const m = perex.match(/^\[([^\]]{1,30})\]\s*/);
+            if (m) { badge = m[1]; perex = perex.slice(m[0].length); }
+
+            const card = document.createElement("a");
+            card.className = "pincl-blog-card";
+            card.href = href;
+            card.innerHTML =
+                '<span class="pincl-blog-card__img">' + placeholder +
+                    (badge ? '<span class="pincl-blog-card__badge">' + badge.replace(/</g, "&lt;") + '</span>' : '') +
+                '</span>' +
+                '<span class="pincl-blog-card__body">' +
+                    '<span class="pincl-blog-card__title"></span>' +
+                    (perex ? '<span class="pincl-blog-card__perex"></span>' : '') +
+                    '<span class="pincl-blog-card__meta"></span>' +
+                '</span>';
+            card.querySelector(".pincl-blog-card__title").textContent = title;
+            if (perex) card.querySelector(".pincl-blog-card__perex").textContent = perex;
+            item.innerHTML = "";
+            item.appendChild(card);
+
+            fetch(href, { credentials: "same-origin" })
+                .then(function (r) { return r.ok ? r.text() : ""; })
+                .then(function (html) {
+                    if (!html) return;
+                    const doc = new DOMParser().parseFromString(html, "text/html");
+                    const det = doc.querySelector(".news-item-detail");
+                    const pub = doc.querySelector('[itemprop="datePublished"]');
+                    const og = doc.querySelector('meta[property="og:image"]');
+                    let img = og && og.content && og.content.indexOf("/user/logos/") === -1 ? og.content : "";
+                    if (!img && det) {
+                        const first = det.querySelector(".text img");
+                        if (first) img = first.getAttribute("src");
+                    }
+                    const words = det ? (det.querySelector(".text") || det).textContent.trim().split(/\s+/).length : 0;
+                    const mins = Math.max(1, Math.round(words / 200));
+                    const meta = [pub ? pinclBlogDate(pub.getAttribute("content")) : "", mins + " min čtení"].filter(Boolean).join(" · ");
+                    card.querySelector(".pincl-blog-card__meta").textContent = meta;
+                    if (img) {
+                        const box = card.querySelector(".pincl-blog-card__img");
+                        const im = new Image();
+                        im.alt = "";
+                        im.loading = "lazy";
+                        im.src = img;
+                        im.onload = function () {
+                            const ph = box.querySelector(".pincl-blog-card__ph");
+                            if (ph) ph.remove();
+                            box.classList.add("has-img");
+                        };
+                        box.insertBefore(im, box.firstChild);
+                    }
+                })
+                .catch(function () {});
+        });
+    }
+
+
     /* PINČL – SPOLEČNÉ SPUŠTĚNÍ ÚPRAV */
     function runPinclScripts() {
+        enhanceHomeBlog();
         addOpenCardsBanner();
         arrangeHomeBlocks();
         addAgeFigures();

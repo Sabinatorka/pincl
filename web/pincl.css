@@ -13269,3 +13269,10 @@ html:root body .popup-widget.login-widget #customerLogin {
     margin-left: 0 !important;
     margin-right: 0 !important;
 }
+html:root body .popup-widget.login-widget #formLoginIncluded .btn,
+html:root body .popup-widget.login-widget #formLoginIncluded .alternative-links a[href*="registrace"] {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+}
+html:root body .popup-widget.login-widget #formLoginIncluded .form-control-wrapper { margin: 0 !important; }

@@ -50,7 +50,7 @@
     display: flex !important;
     align-items: center;
     justify-content: center;
-    gap: 22px;
+    --pincl-tb-gap: 22px; gap: var(--pincl-tb-gap);
     margin: 0 !important;
     padding: 0 !important;
     font-size: 12px !important;
@@ -92,7 +92,7 @@
     display: block !important;
     content: "" !important;
     position: absolute;
-    left: -14px;
+    left: calc(var(--pincl-tb-gap, 22px) / -2 - 3px) !important;
     top: 50%;
     width: 6px;
     height: 6px;
@@ -103,14 +103,6 @@ html body .top-navigation-bar-menu li:nth-child(4n+1)::before { background: #E85
 html body .top-navigation-bar-menu li:nth-child(4n+2)::before { background: #FFBB00; }
 html body .top-navigation-bar-menu li:nth-child(4n+3)::before { background: #149DA8; }
 html body .top-navigation-bar-menu li:nth-child(4n)::before { background: #2E8FD0; }
-
-@media (min-width: 768px) and (max-width: 991px) {
-    .top-navigation-bar-menu li::before { left: -10px !important; }
-}
-
-@media (max-width: 767px) {
-    .top-navigation-bar-menu li::before { left: -8px !important; }
-}
 
 .top-navigation-bar a,
 .top-navigation-bar .dropdown button,
@@ -202,7 +194,7 @@ html body .top-navigation-bar-menu li:nth-child(4n)::before { background: #2E8FD
 @media (min-width: 768px) and (max-width: 991px) {
     .top-navigation-bar-menu,
     .top-navigation-bar-menu-helper {
-        gap: 14px;
+        --pincl-tb-gap: 14px; gap: var(--pincl-tb-gap);
         font-size: 11px !important;
     }
 
@@ -221,7 +213,7 @@ html body .top-navigation-bar-menu li:nth-child(4n)::before { background: #2E8FD
 
     .top-navigation-bar-menu,
     .top-navigation-bar-menu-helper {
-        gap: 10px;
+        --pincl-tb-gap: 10px; gap: var(--pincl-tb-gap);
     }
 
     .top-navigation-bar a,
@@ -11187,23 +11179,20 @@ html body.type-index #footer { margin-top: 36px !important; }
     }
 }
 @media (min-width: 768px) and (max-width: 991.98px) {
-    body:not(.mobile) .top-navigation-bar-menu { gap: 12px; }
+    body:not(.mobile) .top-navigation-bar-menu { --pincl-tb-gap: 12px; gap: var(--pincl-tb-gap); }
     body:not(.mobile) .top-navigation-bar .top-navigation-contacts a { padding-left: 14px !important; }
 }
 @media (min-width: 992px) and (max-width: 1279px) {
-    body:not(.mobile) .top-navigation-bar-menu { gap: 17px; }
-    body:not(.mobile) .top-navigation-bar-menu li + li::before { left: -10.5px; }
+    body:not(.mobile) .top-navigation-bar-menu { --pincl-tb-gap: 17px; gap: var(--pincl-tb-gap); }
 }
 /* Tablet: u e-mailu jen obálka (odkaz funguje dál), ať se vejdou všechny odkazy */
 @media (min-width: 768px) and (max-width: 991.98px) {
     body:not(.mobile) .top-navigation-bar .top-navigation-contacts a span { display: none !important; }
     body:not(.mobile) .top-navigation-bar .top-navigation-contacts a { padding-left: 12px !important; }
-    body:not(.mobile) .top-navigation-bar-menu li::before { left: -11px !important; }
 }
 @media (min-width: 768px) and (max-width: 991.98px) {
-    body:not(.mobile) .top-navigation-bar-menu { gap: 16px; }
+    body:not(.mobile) .top-navigation-bar-menu { --pincl-tb-gap: 16px; gap: var(--pincl-tb-gap); }
     body:not(.mobile) .top-navigation-bar-menu li a { font-size: 11px !important; }
-    body:not(.mobile) .top-navigation-bar-menu li::before { left: -11px !important; }
 }
 
 /* ====================================================================

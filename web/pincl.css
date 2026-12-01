@@ -12861,3 +12861,8 @@ html body #header .search .search-whisperer .btn.btn-primary,
 html body #header .search .search-whisperer a.whisperer-trigger {
     max-width: none !important;
 }
+html:root body #header .search .search-whisperer .search-whisperer-btn .btn.btn-primary,
+html:root body #header .search .search-whisperer .search-whisperer-documents a.whisperer-trigger {
+    width: 100% !important;
+    max-width: none !important;
+}

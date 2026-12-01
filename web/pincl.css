@@ -12490,3 +12490,129 @@ html body .responsive-tools > a.pincl-hb[data-target="navigation"] {
         display: block !important;
     }
 }
+
+/* =========================================================
+   PINČL – VYHLEDÁVÁNÍ B: žluté tlačítko „Hledat“
+   ========================================================= */
+html body #header .search {
+    max-width: 600px;
+}
+
+html body #header .search input[type="search"].form-control {
+    height: 50px;
+    border: 2px solid #DDE4E4;
+    border-radius: 14px;
+    padding-left: 18px;
+    padding-right: 118px;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+html body #header .search input[type="search"].form-control:hover {
+    border-color: #A9D8DC;
+}
+html body #header .search input[type="search"].form-control:focus {
+    border-color: var(--pincl-petrol);
+    box-shadow: 0 0 0 4px #E6F4F5;
+}
+
+html body #header .search .btn.btn-default,
+html body #header .search a.btn.btn-default {
+    right: 6px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    height: 38px !important;
+    padding: 0 16px !important;
+    gap: 7px;
+    border-radius: 10px !important;
+    background: #FFBB00 !important;
+    text-indent: 0 !important;
+    overflow: visible !important;
+    transition: background-color .18s ease !important;
+}
+html body #header .search .btn.btn-default:hover,
+html body #header .search a.btn.btn-default:hover,
+html body #header .search .btn.btn-default:focus,
+html body #header .search a.btn.btn-default:focus {
+    background: #F2A900 !important;
+}
+html body #header .search .btn.btn-default::before,
+html body #header .search a.btn.btn-default::before {
+    color: #1E1E1E !important;
+    font-size: 17px !important;
+}
+html body #header .search .btn.btn-default:hover::before,
+html body #header .search a.btn.btn-default:hover::before,
+html body #header .search .btn.btn-default:focus::before,
+html body #header .search a.btn.btn-default:focus::before {
+    color: #1E1E1E !important;
+    transform: none !important;
+}
+html body #header .search .btn.btn-default::after,
+html body #header .search a.btn.btn-default::after {
+    content: "Hledat" !important;
+    display: block !important;
+    position: static !important;
+    font-family: 'Poppins', Arial, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    line-height: 1 !important;
+    color: #1E1E1E !important;
+    background: none !important;
+    border: 0 !important;
+    width: auto !important;
+    height: auto !important;
+}
+
+/* Užší obrazovky a telefon: jen žlutá lupa */
+@media (max-width: 991.98px) {
+    html body #header .search input[type="search"].form-control {
+        padding-right: 56px;
+    }
+    html body #header .search .btn.btn-default,
+    html body #header .search a.btn.btn-default {
+        width: 38px !important;
+        padding: 0 !important;
+    }
+    html body #header .search .btn.btn-default::after,
+    html body #header .search a.btn.btn-default::after {
+        display: none !important;
+    }
+}
+html body.mobile #header .search .btn.btn-default::after,
+html body.mobile #header .search a.btn.btn-default::after {
+    display: none !important;
+}
+html body.mobile:not(.navigation-window-visible) #header .search .btn.btn-default,
+html body.mobile:not(.navigation-window-visible) #header .search a.btn.btn-default {
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    padding: 0 !important;
+    right: 4px !important;
+    background: #FFBB00 !important;
+}
+html body.mobile:not(.navigation-window-visible) #header .search .btn.btn-default::before,
+html body.mobile:not(.navigation-window-visible) #header .search a.btn.btn-default::before {
+    color: #1E1E1E !important;
+}
+
+/* 768–1199 px: vyhledávání v jednom řádku mezi logem a tlačítky (šablona ho dává pod logo) */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+    html body:not(.mobile) #header .header-top {
+        grid-template-columns: auto minmax(0, 1fr) auto !important;
+        grid-template-rows: auto !important;
+        column-gap: 20px !important;
+        align-items: center !important;
+    }
+    html body:not(.mobile) #header .header-top > .site-name-wrapper { grid-column: 1 !important; grid-row: 1 !important; }
+    html body:not(.mobile) #header .header-top > .search {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+        width: 100% !important;
+        margin: 0 auto !important;
+    }
+    html body:not(.mobile) #header .header-top > .navigation-buttons {
+        grid-column: 3 !important;
+        grid-row: 1 !important;
+        width: auto !important;
+    }
+}

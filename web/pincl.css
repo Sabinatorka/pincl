@@ -12947,3 +12947,25 @@ html body a.cart-count[data-pincl-state="free"] > .pincl-hb-ico--cart {
         radial-gradient(closest-side, var(--pincl-ico-in) calc(100% - 3px), transparent calc(100% - 2.5px)),
         conic-gradient(var(--pincl-petrol) calc(var(--pincl-progress, 0) * 360deg), #DCEFF1 0);
 }
+
+/* Hlavička od 992 px: stejná mezera mezi přihlášením a košíkem a širší vyhledávání,
+   ať ikony neutíkají ke kraji na velkých monitorech */
+@media (min-width: 992px) {
+    html body:not(.mobile) #header .header-top {
+        column-gap: 28px !important;
+    }
+    html body:not(.mobile) #header .navigation-buttons {
+        display: flex !important;
+        align-items: center;
+        justify-content: flex-end !important;
+        gap: 22px !important;
+    }
+    html body:not(.mobile) #header .navigation-buttons > * {
+        margin: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+    html body:not(.mobile) #header .header-top > .search {
+        max-width: 720px !important;
+    }
+}

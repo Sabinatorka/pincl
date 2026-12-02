@@ -15490,3 +15490,29 @@ html:root body.type-category #content ul.subcategories.with-image > li > a .imag
     }
     html:root body #products.products-page .btn.btn-cart.add-to-cart-button::before { width: 13px !important; height: 13px !important; }
 }
+
+/* =====================================================================
+   PINČL – KATEGORIE: JEDNOTNÉ MEZERY MEZI BLOKY                  [mezery-1]
+   Mezi sekcemi (podkategorie → Nejprodávanější → filtry) 48 px na počítači,
+   36 px na telefonu a tabletu; filtry → hry 24 px.
+   ===================================================================== */
+html:root body.type-category #content ul.subcategories.with-image { margin-bottom: 0 !important; }
+html:root body.type-category .category-top .products-top-wrapper { margin: 0 !important; padding: 0 !important; }
+html:root body.type-category .category-top #productsTopHeading { margin: 48px 0 14px !important; padding: 0 !important; }
+html:root body.type-category .category-top .pincl-bestseller-subtitle { margin: 0 auto 20px !important; }
+@media (min-width: 992px) {
+    html:root body.type-category:not(.mobile) #filters#filters #category-filter-hover { margin-bottom: 0 !important; }
+    html:root body.type-category .category-content-wrapper > .filters-wrapper:has(#filters) { margin-bottom: 14px !important; }
+}
+@media (max-width: 991.98px) {
+    html:root body.type-category .category-top #productsTopHeading { margin-top: 36px !important; }
+    html:root body.type-category .category-content-wrapper .filters-unveil-button-wrapper,
+    html:root body.type-category .category-content-wrapper > #category-header { margin-bottom: 20px !important; }
+}
+/* plus v „Načíst 20 dalších“ jako obrázek – znak se v různých písmech/velikostech posouval */
+html:root body #content .listingControls .loadMore__button.loadMore__button::before {
+    content: "" !important;
+    background: #FFC629 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231D3436' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center / 12px 12px no-repeat !important;
+    font-size: 0 !important;
+    flex: 0 0 22px;
+}

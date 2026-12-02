@@ -13414,12 +13414,12 @@ html:root body #filters .filter-headline::before {
     text-transform: none;
     letter-spacing: 0;
 }
-html:root body #filters #category-filter-hover {
+html:root body #filters#filters {
     gap: 10px !important;
 }
 
 /* Pole (zavřená sekce) */
-html:root body #filters #category-filter-hover > * > h4 {
+html:root body #filters#filters :is(.filter-section, .slider-wrapper) > h4 {
     position: relative;
     display: flex !important;
     align-items: center;
@@ -13435,7 +13435,7 @@ html:root body #filters #category-filter-hover > * > h4 {
     cursor: pointer;
     transition: border-color .18s ease, box-shadow .18s ease;
 }
-html:root body #filters #category-filter-hover > * > h4 > span:first-child {
+html:root body #filters#filters :is(.filter-section, .slider-wrapper) > h4 > span:first-child {
     font-family: 'Poppins', Arial, sans-serif !important;
     font-size: 14px !important;
     font-weight: 500 !important;
@@ -13446,14 +13446,14 @@ html:root body #filters #category-filter-hover > * > h4 > span:first-child {
     overflow: hidden;
     text-overflow: ellipsis;
 }
-html:root body #filters #category-filter-hover > * > h4:hover { border-color: #A9D8DC !important; }
-html:root body #filters #category-filter-hover > .open > h4,
-html:root body #filters #category-filter-hover > * > h4[aria-expanded="true"] {
+html:root body #filters#filters :is(.filter-section, .slider-wrapper) > h4:hover { border-color: #A9D8DC !important; }
+html:root body #filters#filters :is(.filter-section, .slider-wrapper).open > h4,
+html:root body #filters#filters :is(.filter-section, .slider-wrapper) > h4[aria-expanded="true"] {
     border-color: var(--pincl-petrol) !important;
     box-shadow: 0 0 0 3px #E6F4F5 !important;
 }
 /* Šipka: petrolejová, bez žlutého kolečka */
-html:root body #filters #category-filter-hover > * > h4::after {
+html:root body #filters#filters :is(.filter-section, .slider-wrapper) > h4::after {
     content: "" !important;
     position: absolute !important;
     right: 18px !important;
@@ -13472,13 +13472,13 @@ html:root body #filters #category-filter-hover > * > h4::after {
     transition: transform .2s ease, margin .2s ease !important;
     font-size: 0 !important;
 }
-html:root body #filters #category-filter-hover > .open > h4::after {
+html:root body #filters#filters :is(.filter-section, .slider-wrapper).open > h4::after {
     transform: rotate(-135deg) !important;
     margin-top: -2px !important;
 }
-html:root body #filters #category-filter-hover > * > h4::before { display: none !important; content: none !important; }
+html:root body #filters#filters :is(.filter-section, .slider-wrapper) > h4::before { display: none !important; content: none !important; }
 /* Žlutý počet zaškrtnutých */
-html:root body #filters #category-filter-hover .pincl-fcount {
+html:root body #filters#filters .pincl-fcount {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -13496,9 +13496,9 @@ html:root body #filters #category-filter-hover .pincl-fcount {
 }
 
 /* Rozbalená nabídka jako karta */
-html:root body #filters #category-filter-hover > .filter-section > form,
-html:root body #filters #category-filter-hover > .filter-section > .param-filter-top,
-html:root body #filters #category-filter-hover > .slider-wrapper > .price-filter {
+html:root body #filters#filters .filter-section > form,
+html:root body #filters#filters .filter-section > .param-filter-top,
+html:root body #filters#filters .slider-wrapper > .price-filter {
     top: calc(100% + 6px) !important;
     background: #fff !important;
     border: 1px solid #D5ECEE !important;
@@ -13507,11 +13507,11 @@ html:root body #filters #category-filter-hover > .slider-wrapper > .price-filter
     padding: 10px !important;
     z-index: 30 !important;
 }
-html:root body #filters #category-filter-hover fieldset { margin: 0 !important; padding: 0 !important; border: 0 !important; }
-html:root body #filters #category-filter-hover .advanced-filters-wrapper:empty { display: none !important; }
+html:root body #filters#filters fieldset { margin: 0 !important; padding: 0 !important; border: 0 !important; }
+html:root body #filters#filters .advanced-filters-wrapper:empty { display: none !important; }
 
 /* Řádek volby se čtverečkem */
-html:root body #filters #category-filter-hover label.filter-label {
+html:root body #filters#filters label.filter-label {
     display: flex !important;
     align-items: center;
     gap: 10px;
@@ -13529,8 +13529,8 @@ html:root body #filters #category-filter-hover label.filter-label {
     text-transform: none !important;
     cursor: pointer;
 }
-html:root body #filters #category-filter-hover label.filter-label:hover { background: #F2FAFA !important; }
-html:root body #filters #category-filter-hover label.filter-label::before {
+html:root body #filters#filters label.filter-label:hover { background: #F2FAFA !important; }
+html:root body #filters#filters label.filter-label::before {
     content: "" !important;
     position: static !important;
     display: block !important;
@@ -13544,12 +13544,12 @@ html:root body #filters #category-filter-hover label.filter-label::before {
     box-shadow: none !important;
     transform: none !important;
 }
-html:root body #filters #category-filter-hover input:checked + label.filter-label::before {
+html:root body #filters#filters input:checked + label.filter-label::before {
     border-color: var(--pincl-petrol) !important;
     background: var(--pincl-petrol) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 13px no-repeat !important;
 }
-html:root body #filters #category-filter-hover label.filter-label::after { display: none !important; }
-html:root body #filters #category-filter-hover .filter-count {
+html:root body #filters#filters label.filter-label::after { display: none !important; }
+html:root body #filters#filters .filter-count {
     margin-left: auto !important;
     padding: 0 !important;
     background: none !important;
@@ -13558,17 +13558,17 @@ html:root body #filters #category-filter-hover .filter-count {
     font-weight: 400 !important;
     color: #8A8A8A !important;
 }
-html:root body #filters #category-filter-hover .filter-count::before,
-html:root body #filters #category-filter-hover .filter-count::after { content: none !important; display: none !important; }
+html:root body #filters#filters .filter-count::before,
+html:root body #filters#filters .filter-count::after { content: none !important; display: none !important; }
 
 /* Čísla (hráči, věk, doba hraní) jako dlaždice vedle sebe */
-html:root body #filters #category-filter-hover .pincl-f-num fieldset {
+html:root body #filters#filters .pincl-f-num fieldset {
     display: flex !important;
     flex-wrap: wrap;
     gap: 6px;
 }
-html:root body #filters #category-filter-hover .pincl-f-num fieldset > div { margin: 0 !important; }
-html:root body #filters #category-filter-hover .pincl-f-num label.filter-label {
+html:root body #filters#filters .pincl-f-num fieldset > div { margin: 0 !important; }
+html:root body #filters#filters .pincl-f-num label.filter-label {
     flex-direction: column;
     justify-content: center;
     gap: 2px;
@@ -13583,25 +13583,25 @@ html:root body #filters #category-filter-hover .pincl-f-num label.filter-label {
     line-height: 1.1;
     text-align: center;
 }
-html:root body #filters #category-filter-hover .pincl-f-num label.filter-label::before { display: none !important; }
-html:root body #filters #category-filter-hover .pincl-f-num .filter-count {
+html:root body #filters#filters .pincl-f-num label.filter-label::before { display: none !important; }
+html:root body #filters#filters .pincl-f-num .filter-count {
     margin: 0 !important;
     font-size: 10.5px !important;
 }
-html:root body #filters #category-filter-hover .pincl-f-num label.filter-label:hover { border-color: #A9D8DC !important; background: #fff !important; }
-html:root body #filters #category-filter-hover .pincl-f-num input:checked + label.filter-label {
+html:root body #filters#filters .pincl-f-num label.filter-label:hover { border-color: #A9D8DC !important; background: #fff !important; }
+html:root body #filters#filters .pincl-f-num input:checked + label.filter-label {
     border-color: var(--pincl-petrol) !important;
     background: #E6F4F5 !important;
     color: var(--pincl-petrol-dark) !important;
 }
 
 /* Náročnost: pajduláci místo čísel */
-html:root body #filters #category-filter-hover .filter-section-parametric-id-34 fieldset {
+html:root body #filters#filters .filter-section-parametric-id-34 fieldset {
     display: flex !important;
     flex-direction: column;
     gap: 2px;
 }
-html:root body #filters #category-filter-hover label.pincl-diff-label {
+html:root body #filters#filters label.pincl-diff-label {
     display: flex !important;
     width: 100% !important;
     height: auto !important;
@@ -13613,11 +13613,11 @@ html:root body #filters #category-filter-hover label.pincl-diff-label {
     box-shadow: none !important;
     cursor: pointer;
 }
-html:root body #filters #category-filter-hover label.pincl-diff-label:hover { background: #F2FAFA !important; }
-html:root body #filters #category-filter-hover label.pincl-diff-label > .advanced-parameter-inner { display: none !important; }
-html:root body #filters #category-filter-hover label.pincl-diff-label::before,
-html:root body #filters #category-filter-hover label.pincl-diff-label::after { display: none !important; }
-html:root body #filters #category-filter-hover .pincl-diff {
+html:root body #filters#filters label.pincl-diff-label:hover { background: #F2FAFA !important; }
+html:root body #filters#filters label.pincl-diff-label > .advanced-parameter-inner { display: none !important; }
+html:root body #filters#filters label.pincl-diff-label::before,
+html:root body #filters#filters label.pincl-diff-label::after { display: none !important; }
+html:root body #filters#filters .pincl-diff {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -13626,7 +13626,7 @@ html:root body #filters #category-filter-hover .pincl-diff {
     font-size: 13.5px;
     color: var(--pincl-text);
 }
-html:root body #filters #category-filter-hover .pincl-diff::before {
+html:root body #filters#filters .pincl-diff::before {
     content: "";
     flex: 0 0 17px;
     width: 17px;
@@ -13636,20 +13636,20 @@ html:root body #filters #category-filter-hover .pincl-diff::before {
     background: #fff;
     box-sizing: border-box;
 }
-html:root body #filters #category-filter-hover input:checked + label.pincl-diff-label .pincl-diff::before {
+html:root body #filters#filters input:checked + label.pincl-diff-label .pincl-diff::before {
     border-color: var(--pincl-petrol);
     background: var(--pincl-petrol) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 13px no-repeat;
 }
-html:root body #filters #category-filter-hover .pincl-diff-meeples { display: inline-flex; gap: 2px; }
-html:root body #filters #category-filter-hover .pincl-diff-meeples svg { width: 10px; height: 14px; }
-html:root body #filters #category-filter-hover .pincl-diff-meeples svg.on { fill: var(--pincl-petrol); }
-html:root body #filters #category-filter-hover .pincl-diff-meeples svg.off { fill: #DCEFF1; }
+html:root body #filters#filters .pincl-diff-meeples { display: inline-flex; gap: 2px; }
+html:root body #filters#filters .pincl-diff-meeples svg { width: 10px; height: 14px; }
+html:root body #filters#filters .pincl-diff-meeples svg.on { fill: var(--pincl-petrol); }
+html:root body #filters#filters .pincl-diff-meeples svg.off { fill: #DCEFF1; }
 
 /* Počet položek dole */
-html:root body #filters #category-filter-hover .filter-section-count {
+html:root body #filters#filters .filter-section-count {
     justify-content: flex-start !important;
 }
-html:root body #filters #category-filter-hover .filter-total-count {
+html:root body #filters#filters .filter-total-count {
     background: #F2FAFA !important;
     border: 0 !important;
     border-radius: 10px !important;
@@ -13659,40 +13659,40 @@ html:root body #filters #category-filter-hover .filter-total-count {
     color: var(--pincl-text) !important;
     text-transform: none !important;
 }
-html:root body #filters #category-filter-hover .pincl-f-num fieldset > div {
+html:root body #filters#filters .pincl-f-num fieldset > div {
     width: auto !important;
     flex: 0 0 auto !important;
     float: none !important;
 }
-html:root body #filters #category-filter-hover .pincl-f-num label.filter-label {
+html:root body #filters#filters .pincl-f-num label.filter-label {
     width: auto !important;
 }
 /* Náročnost: každá volba na vlastním řádku */
-html:root body #filters #category-filter-hover .filter-section-parametric-id-34 fieldset,
-html:root body #filters #category-filter-hover .filter-section-parametric-id-34 .advanced-filters-wrapper {
+html:root body #filters#filters .filter-section-parametric-id-34 fieldset,
+html:root body #filters#filters .filter-section-parametric-id-34 .advanced-filters-wrapper {
     display: flex !important;
     flex-direction: column !important;
     flex-wrap: nowrap !important;
     gap: 2px !important;
     grid-template-columns: none !important;
 }
-html:root body #filters #category-filter-hover .filter-section-parametric-id-34 .advanced-filters-wrapper > div,
-html:root body #filters #category-filter-hover .filter-section-parametric-id-34 fieldset > div {
+html:root body #filters#filters .filter-section-parametric-id-34 .advanced-filters-wrapper > div,
+html:root body #filters#filters .filter-section-parametric-id-34 fieldset > div {
     width: 100% !important;
     margin: 0 !important;
 }
 /* Cena: petrolejový posuvník */
-html:root body #filters #category-filter-hover .ui-slider {
+html:root body #filters#filters .ui-slider {
     height: 5px !important;
     border: 0 !important;
     border-radius: 3px !important;
     background: #DCEFF1 !important;
 }
-html:root body #filters #category-filter-hover .ui-slider .ui-slider-range {
+html:root body #filters#filters .ui-slider .ui-slider-range {
     background: var(--pincl-petrol) !important;
     border-radius: 3px !important;
 }
-html:root body #filters #category-filter-hover .ui-slider .ui-slider-handle {
+html:root body #filters#filters .ui-slider .ui-slider-handle {
     width: 20px !important;
     height: 20px !important;
     top: 50% !important;
@@ -13702,13 +13702,13 @@ html:root body #filters #category-filter-hover .ui-slider .ui-slider-handle {
     background: #fff !important;
     box-shadow: 0 2px 6px rgba(20, 60, 64, 0.15) !important;
 }
-html:root body #filters #category-filter-hover .slider-header span {
+html:root body #filters#filters .slider-header span {
     border-color: #DDE4E4 !important;
     border-radius: 10px !important;
     font-weight: 500 !important;
 }
-html:root body #filters #category-filter-hover .pincl-diff-meeples { gap: 3px !important; }
-html:root body #filters #category-filter-hover .pincl-diff-meeples svg { width: 13px !important; height: 18px !important; display: block; }
+html:root body #filters#filters .pincl-diff-meeples { gap: 3px !important; }
+html:root body #filters#filters .pincl-diff-meeples svg { width: 13px !important; height: 18px !important; display: block; }
 /* „Vymazat filtry“: petrolejový odkaz normálními písmeny */
 html:root body #filters a.close-after {
     font-family: 'Poppins', Arial, sans-serif !important;
@@ -13723,3 +13723,49 @@ html:root body #filters a.close-after {
 html:root body #filters a.close-after::after,
 html:root body #filters a.close-after::before { color: var(--pincl-petrol-dark) !important; }
 html:root body #filters a.close-after:hover { color: var(--pincl-petrol) !important; }
+
+/* Názvy v polích vždy vlevo */
+html:root body #filters#filters :is(.filter-section, .slider-wrapper) > h4 > span:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: left !important;
+}
+html:root body #filters#filters :is(.filter-section, .slider-wrapper) > h4 { justify-content: flex-start !important; }
+
+/* Telefon: tlačítko „Otevřít / Zavřít filtr“ jako naše pole, pole těsněji pod sebou */
+html:root body .filters-unveil-button-wrapper a.unveil-button {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between !important;
+    width: 100% !important;
+    height: 48px !important;
+    min-height: 0 !important;
+    padding: 0 18px !important;
+    background: #fff !important;
+    border: 1.5px solid #DDE4E4 !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+    color: var(--pincl-text) !important;
+    font-family: 'Poppins', Arial, sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+}
+html:root body .filters-unveil-button-wrapper a.unveil-button::after,
+html:root body .filters-unveil-button-wrapper a.unveil-button::before {
+    color: var(--pincl-petrol) !important;
+    border-color: var(--pincl-petrol) !important;
+}
+html:root body .filters-unveil-button-wrapper a.unveil-button:hover { border-color: #A9D8DC !important; }
+@media (max-width: 991.98px) {
+    html:root body #filters#filters :is(.filter-section, .slider-wrapper) {
+        margin: 0 0 8px !important;
+        padding: 0 !important;
+        border: 0 !important;
+        min-height: 0 !important;
+        height: auto !important;
+    }
+    html:root body #filters#filters #category-filter-hover { gap: 8px !important; }
+    html:root body #filters#filters #category-filter-hover > * { margin-bottom: 0 !important; }
+}

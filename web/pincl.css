@@ -14808,3 +14808,7 @@ html:root body #filters#filters > :is(.pincl-fsheet-head, .pincl-fsheet-foot) { 
     }
     html:root body.type-category .category-content-wrapper .pincl-active-filters-bar:not(.is-visible) { display: none !important; }
 }
+/* fsheet-6: otevřená sekce v panelu bez rámečku */
+@media (max-width: 991.98px) {
+    html:root body #filters#filters.visible :is(.filter-section, .slider-wrapper):is(.pincl-open, .is-active, .open) > h4 { border: 0 !important; box-shadow: none !important; background-color: transparent !important; }
+}

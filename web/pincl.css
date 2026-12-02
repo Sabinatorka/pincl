@@ -13781,3 +13781,7 @@ html:root body .filters-unveil-button-wrapper a.unveil-button:hover { border-col
         margin-top: 6px !important;
     }
 }
+html:root body #filters#filters :is(.filter-section, .slider-wrapper) > h4 > span:first-child {
+    display: block !important;
+    justify-content: flex-start !important;
+}

@@ -14784,3 +14784,14 @@ html:root body #filters#filters > :is(.pincl-fsheet-head, .pincl-fsheet-foot) { 
     html:root body.type-category #category-header .pincl-sort-btn .pincl-sort-lbl { display: none; }
     html:root body.type-category #category-header .pincl-sort-btn strong { font-size: 14px; }
 }
+/* fsheet-4: zápatí panelu vždy dole, bez dvojitých čar šablony */
+@media (max-width: 991.98px) {
+    html:root body #filters#filters.visible { display: flex !important; flex-direction: column !important; }
+    html:root body #filters#filters.visible > * { flex-shrink: 0; }
+    html:root body #filters#filters.visible > .pincl-fsheet-foot { margin-top: auto !important; }
+    html:root body #filters#filters.visible > .filter-sections { margin: 0 !important; padding: 0 !important; border: 0 !important; }
+    html:root body #filters#filters.visible > .pincl-fsheet-head + * { margin-top: 0 !important; }
+    html:root body #filters#filters.visible :is(.filter-section, .slider-wrapper)::before,
+    html:root body #filters#filters.visible :is(.filter-section, .slider-wrapper)::after { display: none !important; }
+    html:root body #filters#filters.visible > :last-child:not(.pincl-fsheet-foot) { margin-bottom: 0 !important; }
+}

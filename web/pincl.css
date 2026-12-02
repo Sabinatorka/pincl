@@ -14849,3 +14849,106 @@ html:root body #filters#filters .pincl-price-hist i {
 html:root body #filters#filters .pincl-price-hist i.on { background: #7CC4C9; }
 html:root body #filters#filters .pincl-price-hist i.empty { background: #EEF3F3; }
 html:root body #filters#filters .pincl-price-hist i.empty.on { background: #D5ECEE; }
+
+/* =====================================================================
+   PINČL – KARTY VE VÝPISU JAKO NA ÚVODCE                        [karty-1]
+   Stejný vzhled jako karty Novinek na úvodní stránce: rámeček, cena,
+   dostupnost, oblé tlačítko „Do košíku“ s košíkem vlevo.
+   (Kopie bloku „PRODUKTOVÉ SEKCE NA ÚVODNÍ STRÁNCE“ pro #products.)
+   ===================================================================== */
+/* ---------- Karta: ohraničení a najetí ---------- */
+/* Šablona kartě žádný viditelný rámeček nedává, proto si ho karta
+   dostává tady — jinak by nebylo co při najetí zbarvit. */
+html:root body #products.products-page .p.swap-images {
+    background: #ffffff !important;
+    border: 1.5px solid var(--pincl-line, #E2E8E8) !important;
+    border-radius: 18px !important;
+    overflow: hidden !important;
+    transition: border-color 0.18s ease, transform 0.18s ease;
+}
+html:root body #products.products-page .p.swap-images:hover {
+    border-color: var(--pincl-petrol) !important;
+    transform: translateY(-3px) !important;
+}
+
+/* ---------- Dostupnost ---------- */
+/* Jen velikost a tučnost. Text i barvu si řídí Shoptet sám. */
+html:root body #products.products-page .availability {
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+}
+
+/* ---------- Cena ---------- */
+html:root body #products.products-page .price-final {
+    font-family: 'Poppins', Arial, sans-serif !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    color: var(--pincl-text) !important;
+}
+html:root body #products.products-page .price-final .pr-list-unit {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    color: var(--pincl-text-soft, #5A5A52) !important;
+}
+
+/* ---------- Písmo v kartě: Poppins místo Roboto ze šablony ---------- */
+html:root body #products.products-page .p .name,
+html:root body #products.products-page .p .name span,
+html:root body #products.products-page .availability,
+html:root body #products.products-page .availability-amount {
+    font-family: 'Poppins', Arial, sans-serif !important;
+}
+
+/* ---------- Tlačítko do košíku ---------- */
+html:root body #products.products-page .btn.btn-cart.add-to-cart-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    min-height: 42px !important;
+    padding: 0 16px !important;
+    background: #ffffff !important;
+    background-image: none !important;
+    border: 2px solid var(--pincl-petrol) !important;
+    border-radius: 999px !important;
+    font-family: 'Poppins', Arial, sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    color: var(--pincl-petrol-dark) !important;
+    box-shadow: none !important;
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+html:root body #products.products-page .btn.btn-cart.add-to-cart-button:hover,
+html:root body #products.products-page .btn.btn-cart.add-to-cart-button:focus-visible {
+    background: var(--pincl-petrol) !important;
+    border-color: var(--pincl-petrol) !important;
+    color: #ffffff !important;
+}
+
+/* Ikonka košíku. V HTML tlačítka je jen <span>Do košíku</span>, ikonku
+   kreslí šablona znakem ze svého ikonového fontu. Znak přepisuju na
+   prázdný a vykresluju vlastní košík jako masku. */
+html:root body #products.products-page .btn.btn-cart.add-to-cart-button::before {
+    content: "" !important;
+    flex: 0 0 auto !important;
+    width: 15px !important;
+    height: 15px !important;
+    margin: 0 !important;
+    background-color: var(--pincl-petrol-dark) !important;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23000'%20stroke-width='2.1'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Ccircle%20cx='9'%20cy='20'%20r='1.4'/%3E%3Ccircle%20cx='18'%20cy='20'%20r='1.4'/%3E%3Cpath%20d='M2%203h3l2.6%2011.3a2%202%200%200%200%202%201.6h7.5a2%202%200%200%200%202-1.5L21%207H6'/%3E%3C/svg%3E") center / contain no-repeat !important;
+    mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23000'%20stroke-width='2.1'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Ccircle%20cx='9'%20cy='20'%20r='1.4'/%3E%3Ccircle%20cx='18'%20cy='20'%20r='1.4'/%3E%3Cpath%20d='M2%203h3l2.6%2011.3a2%202%200%200%200%202%201.6h7.5a2%202%200%200%200%202-1.5L21%207H6'/%3E%3C/svg%3E") center / contain no-repeat !important;
+    transition: background-color 0.18s ease;
+}
+/* Zbělání ikonky při najetí. Barvu píšu napevno, ne přes currentColor —
+   to se v kombinaci s maskou nechovalo spolehlivě. */
+html:root body #products.products-page .btn.btn-cart.add-to-cart-button:hover::before,
+html:root body #products.products-page .btn.btn-cart.add-to-cart-button:focus-visible::before {
+    background-color: #ffffff !important;
+}
+html:root body #products.products-page .btn.btn-cart.add-to-cart-button::after {
+    content: none !important;
+}
+

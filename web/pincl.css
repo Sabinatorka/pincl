@@ -14816,3 +14816,12 @@ html:root body #filters#filters > :is(.pincl-fsheet-head, .pincl-fsheet-foot) { 
 @media (min-width: 992px) and (max-width: 1439.98px) {
     html:root body.type-category:not(.mobile) #category-header .listItemsTotal { display: none !important; }
 }
+/* fsheet-8: skrytý nadpis pro čtečky nesmí dostat plnou šířku; řazení na 320 px */
+@media (max-width: 991.98px) {
+    html:root body.type-category .category-content-wrapper > .sr-only { flex: 0 0 auto !important; width: 1px !important; order: 9; }
+}
+@media (max-width: 374.98px) {
+    html:root body.type-category #category-header .pincl-sort-btn { padding: 0 24px 0 30px; background-position: left 9px center, right 8px center; }
+    html:root body.type-category #category-header .pincl-sort-btn strong { font-size: 13px; }
+    html:root body #filters-wrapper .filters-unveil-button-wrapper a.unveil-button.unveil-button { padding: 0 8px !important; }
+}

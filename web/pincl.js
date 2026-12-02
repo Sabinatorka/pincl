@@ -1514,6 +1514,25 @@
         });
     }
 
+    /* Shoptet staví filtry podle šířky jen při načtení (lišta od 992 px, jinak panel
+       s tlačítkem „Filtry“). Když se okno zúží/rozšíří přes 992 px (táhnutí okna,
+       otočení tabletu), stránku obnovíme, aby měla správnou stavbu. */
+    if (!window.pinclBreakpointBound) {
+        window.pinclBreakpointBound = true;
+        const wide = function () { return window.innerWidth >= 992; };
+        const startWide = wide();
+        let bpTimer;
+        window.addEventListener("resize", function () {
+            clearTimeout(bpTimer);
+            bpTimer = setTimeout(function () {
+                if (wide() === startWide || !document.querySelector("#filters")) return;
+                const a = document.activeElement;
+                if (a && a.matches && a.matches("input, textarea, select")) return;
+                location.reload();
+            }, 600);
+        });
+    }
+
     function runPinclScripts() {
         enhanceHeader();
         enhanceFilters();

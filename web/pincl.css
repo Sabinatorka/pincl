@@ -14622,16 +14622,16 @@ html:root body #filters#filters > :is(.pincl-fsheet-head, .pincl-fsheet-foot) { 
     }
 
     /* panel s filtrem */
-    html:has(#filters.visible),
-    html:has(#filters.visible) body { overflow: hidden !important; }
-    html:has(#filters.visible) body::after {
+    html:has(#filters-wrapper #filters.visible),
+    html:has(#filters-wrapper #filters.visible) body { overflow: hidden !important; }
+    html:has(#filters-wrapper #filters.visible) body::after {
         content: "";
         position: fixed;
         inset: 0;
         z-index: 99990;
         background: rgba(20, 45, 48, 0.45);
     }
-    html:root body #filters#filters.visible {
+    html:root body #filters-wrapper #filters#filters.visible {
         position: fixed !important;
         inset: 0 !important;
         z-index: 99995 !important;
@@ -14650,7 +14650,7 @@ html:root body #filters#filters > :is(.pincl-fsheet-head, .pincl-fsheet-foot) { 
         overscroll-behavior: contain;
         -webkit-overflow-scrolling: touch;
     }
-    html:root body #filters#filters.visible > .pincl-fsheet-head {
+    html:root body #filters-wrapper #filters#filters.visible > .pincl-fsheet-head {
         position: sticky;
         top: 0;
         z-index: 5;
@@ -14663,7 +14663,7 @@ html:root body #filters#filters > :is(.pincl-fsheet-head, .pincl-fsheet-foot) { 
         background: #fff;
         border-bottom: 1px solid #E6ECEC;
     }
-    html:root body #filters#filters.visible > .pincl-fsheet-head strong {
+    html:root body #filters-wrapper #filters#filters.visible > .pincl-fsheet-head strong {
         font-family: 'Poppins', Arial, sans-serif;
         font-size: 19px;
         font-weight: 700;
@@ -14684,7 +14684,7 @@ html:root body #filters#filters > :is(.pincl-fsheet-head, .pincl-fsheet-foot) { 
         line-height: 1;
         cursor: pointer;
     }
-    html:root body #filters#filters.visible > .pincl-fsheet-foot {
+    html:root body #filters-wrapper #filters#filters.visible > .pincl-fsheet-foot {
         position: sticky;
         bottom: 0;
         z-index: 5;
@@ -14725,9 +14725,9 @@ html:root body #filters#filters > :is(.pincl-fsheet-head, .pincl-fsheet-foot) { 
     }
 
     /* sekce jako řádky seznamu */
-    html:root body #filters#filters.visible #category-filter-hover { display: block !important; gap: 0 !important; }
-    html:root body #filters#filters.visible .pincl-f-more-panel { display: contents !important; }
-    html:root body #filters#filters.visible :is(.filter-section, .slider-wrapper) {
+    html:root body #filters-wrapper #filters#filters.visible #category-filter-hover { display: block !important; gap: 0 !important; }
+    html:root body #filters-wrapper #filters#filters.visible .pincl-f-more-panel { display: contents !important; }
+    html:root body #filters-wrapper #filters#filters.visible :is(.filter-section, .slider-wrapper) {
         margin: 0 !important;
         padding: 0 !important;
         border: 0 !important;
@@ -14736,7 +14736,7 @@ html:root body #filters#filters > :is(.pincl-fsheet-head, .pincl-fsheet-foot) { 
         background: transparent !important;
         box-shadow: none !important;
     }
-    html:root body #filters#filters.visible :is(.filter-section, .slider-wrapper) > h4 {
+    html:root body #filters-wrapper #filters#filters.visible :is(.filter-section, .slider-wrapper) > h4 {
         height: 56px !important;
         min-height: 0 !important;
         margin: 0 !important;
@@ -14749,20 +14749,20 @@ html:root body #filters#filters > :is(.pincl-fsheet-head, .pincl-fsheet-foot) { 
         font-weight: 600 !important;
         color: #1D3436 !important;
     }
-    html:root body #filters#filters.visible :is(.filter-section, .slider-wrapper) > h4 .pincl-fcount { display: inline-flex !important; margin-left: 8px !important; }
-    html:root body #filters#filters.visible :is(.filter-section, .slider-wrapper) > :is(form, .param-filter-top, .price-filter, .pincl-price-presets) {
+    html:root body #filters-wrapper #filters#filters.visible :is(.filter-section, .slider-wrapper) > h4 .pincl-fcount { display: inline-flex !important; margin-left: 8px !important; }
+    html:root body #filters-wrapper #filters#filters.visible :is(.filter-section, .slider-wrapper) > :is(form, .param-filter-top, .price-filter, .pincl-price-presets) {
         margin-top: 0 !important;
         border: 0 !important;
         box-shadow: none !important;
     }
-    html:root body #filters#filters.visible :is(.filter-section, .slider-wrapper):is(.is-active, .open, .pincl-open) { padding-bottom: 16px !important; }
-    html:root body #filters#filters.visible > :is(form#price-filter-form) { display: none !important; }
-    html:root body #filters#filters.visible .filter-section-count { display: none !important; }
-    html:root body #filters#filters.visible .param-filter-top:empty { display: none !important; }
+    html:root body #filters-wrapper #filters#filters.visible :is(.filter-section, .slider-wrapper):is(.is-active, .open, .pincl-open) { padding-bottom: 16px !important; }
+    html:root body #filters-wrapper #filters#filters.visible > :is(form#price-filter-form) { display: none !important; }
+    html:root body #filters-wrapper #filters#filters.visible .filter-section-count { display: none !important; }
+    html:root body #filters-wrapper #filters#filters.visible .param-filter-top:empty { display: none !important; }
 }
 /* tablet: panel zprava, ne přes celou šířku */
 @media (min-width: 640px) and (max-width: 991.98px) {
-    html:root body #filters#filters.visible {
+    html:root body #filters-wrapper #filters#filters.visible {
         left: auto !important;
         width: 440px !important;
         box-shadow: -12px 0 40px rgba(20, 60, 64, 0.18) !important;
@@ -14786,18 +14786,18 @@ html:root body #filters#filters > :is(.pincl-fsheet-head, .pincl-fsheet-foot) { 
 }
 /* fsheet-4: zápatí panelu vždy dole, bez dvojitých čar šablony */
 @media (max-width: 991.98px) {
-    html:root body #filters#filters.visible { display: flex !important; flex-direction: column !important; }
-    html:root body #filters#filters.visible > * { flex-shrink: 0; }
-    html:root body #filters#filters.visible > .pincl-fsheet-foot { margin-top: auto !important; }
-    html:root body #filters#filters.visible > .filter-sections { margin: 0 !important; padding: 0 !important; border: 0 !important; }
-    html:root body #filters#filters.visible > .pincl-fsheet-head + * { margin-top: 0 !important; }
-    html:root body #filters#filters.visible :is(.filter-section, .slider-wrapper)::before,
-    html:root body #filters#filters.visible :is(.filter-section, .slider-wrapper)::after { display: none !important; }
-    html:root body #filters#filters.visible > :last-child:not(.pincl-fsheet-foot) { margin-bottom: 0 !important; }
+    html:root body #filters-wrapper #filters#filters.visible { display: flex !important; flex-direction: column !important; }
+    html:root body #filters-wrapper #filters#filters.visible > * { flex-shrink: 0; }
+    html:root body #filters-wrapper #filters#filters.visible > .pincl-fsheet-foot { margin-top: auto !important; }
+    html:root body #filters-wrapper #filters#filters.visible > .filter-sections { margin: 0 !important; padding: 0 !important; border: 0 !important; }
+    html:root body #filters-wrapper #filters#filters.visible > .pincl-fsheet-head + * { margin-top: 0 !important; }
+    html:root body #filters-wrapper #filters#filters.visible :is(.filter-section, .slider-wrapper)::before,
+    html:root body #filters-wrapper #filters#filters.visible :is(.filter-section, .slider-wrapper)::after { display: none !important; }
+    html:root body #filters-wrapper #filters#filters.visible > :last-child:not(.pincl-fsheet-foot) { margin-bottom: 0 !important; }
 }
 /* fsheet-5: zavřené sekce v panelu nic nezabírají; vybrané filtry pod tlačítky */
 @media (max-width: 991.98px) {
-    html:root body #filters#filters.visible :is(.filter-section, .slider-wrapper):not(.is-active):not(.open):not(.pincl-open) > :is(form, .param-filter-top, .price-filter, .slider-header, .slider-content, .pincl-price-presets) {
+    html:root body #filters-wrapper #filters#filters.visible :is(.filter-section, .slider-wrapper):not(.is-active):not(.open):not(.pincl-open) > :is(form, .param-filter-top, .price-filter, .slider-header, .slider-content, .pincl-price-presets) {
         display: none !important;
     }
     html:root body.type-category .category-content-wrapper .pincl-active-filters-bar {
@@ -14810,7 +14810,7 @@ html:root body #filters#filters > :is(.pincl-fsheet-head, .pincl-fsheet-foot) { 
 }
 /* fsheet-6: otevřená sekce v panelu bez rámečku */
 @media (max-width: 991.98px) {
-    html:root body #filters#filters.visible :is(.filter-section, .slider-wrapper):is(.pincl-open, .is-active, .open) > h4 { border: 0 !important; box-shadow: none !important; background-color: transparent !important; }
+    html:root body #filters-wrapper #filters#filters.visible :is(.filter-section, .slider-wrapper):is(.pincl-open, .is-active, .open) > h4 { border: 0 !important; box-shadow: none !important; background-color: transparent !important; }
 }
 /* fsheet-7: s plnými názvy z administrace se lišta vejde na řádek až od 1440 px – počet položek skrýt do té doby */
 @media (min-width: 992px) and (max-width: 1439.98px) {
@@ -15522,3 +15522,4 @@ html:root body.type-category .pincl-top-carousel > .button-wrapper { display: no
     html:root body.type-category .category-content-wrapper .filters-unveil-button-wrapper,
     html:root body.type-category .category-content-wrapper > #category-header { margin-top: 22px !important; margin-bottom: 14px !important; }
 }
+/* fsheet-scope-1 */

@@ -13825,3 +13825,184 @@ html:root body #filters#filters :is(.filter-section, .slider-wrapper) > h4 > spa
         padding: 0 12px 12px !important;
     }
 }
+
+/* =========================================================
+   PINČL – FILTR VARIANTA C: jedna zaoblená lišta s oddíly (barva 1: bílá s obrysem)
+   Od 992 px. Hlavní filtry v liště, ostatní pod „Další“ jako malé pilulky.
+   Třídy pincl-f-main / pincl-f-more / pincl-f-first a tlačítko .pincl-f-more-btn vkládá enhanceFilters().
+   ========================================================= */
+/* Vybraná hodnota u názvu: petrolejový text místo žlutého kolečka (všechny šířky) */
+html:root body #filters#filters .pincl-fcount {
+    min-width: 0 !important;
+    height: auto !important;
+    padding: 0 !important;
+    background: none !important;
+    color: var(--pincl-petrol-dark) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    white-space: nowrap;
+}
+html:root body #filters#filters .pincl-fcount::before { content: "· "; color: #9AB5B7; font-weight: 400; }
+html:root body #filters#filters .pincl-fcount[hidden] { display: none !important; }
+
+/* Náročnost jako na stránce hry: číslo + 4 tečky + název */
+html:root body #filters#filters .pincl-diff { gap: 10px !important; }
+html:root body #filters#filters .pincl-diff-num {
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 1;
+    color: #C85A2E;
+    width: 12px;
+    text-align: center;
+}
+html:root body #filters#filters .pincl-diff-dots {
+    position: relative;
+    display: inline-block;
+    width: 47px;
+    height: 8px;
+    flex: 0 0 47px;
+}
+html:root body #filters#filters .pincl-diff-dots::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #DD6A3A;
+    box-shadow: 13px 0 0 #E9E1DD, 26px 0 0 #E9E1DD, 39px 0 0 #E9E1DD;
+}
+html:root body #filters#filters .pincl-diff-dots-2::before { box-shadow: 13px 0 0 #DD6A3A, 26px 0 0 #E9E1DD, 39px 0 0 #E9E1DD; }
+html:root body #filters#filters .pincl-diff-dots-3::before { box-shadow: 13px 0 0 #DD6A3A, 26px 0 0 #DD6A3A, 39px 0 0 #E9E1DD; }
+html:root body #filters#filters .pincl-diff-dots-4::before { box-shadow: 13px 0 0 #DD6A3A, 26px 0 0 #DD6A3A, 39px 0 0 #DD6A3A; }
+html:root body #filters#filters .pincl-diff-name { font-weight: 500; }
+html:root body #filters#filters .filter-section-parametric-id-34 > form { min-width: 300px; }
+
+/* Tlačítko „Další“ – pod 992 px schované (tam je seznam/rozbalování) */
+html:root body #filters#filters .pincl-f-more-btn { display: none; }
+
+@media (min-width: 992px) {
+    html:root body:not(.mobile) #filters#filters .filter-headline { display: none !important; }
+    html:root body:not(.mobile) #filters#filters #category-filter-hover {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: stretch;
+        gap: 0 !important;
+        grid-template-columns: none !important;
+    }
+    html:root body:not(.mobile) #filters#filters #category-filter-hover::before { display: none !important; }
+    html:root body:not(.mobile) #filters#filters #category-filter-hover::after {
+        content: "" !important;
+        display: block !important;
+        order: 3;
+        flex: 0 0 100%;
+        height: 0;
+    }
+    html:root body:not(.mobile) #filters#filters #category-filter-hover > .filter-section-count { display: none !important; }
+
+    /* Oddíly lišty */
+    html:root body:not(.mobile) #filters#filters #category-filter-hover > .pincl-f-main {
+        order: 1;
+        flex: 1 1 0;
+        min-width: 0;
+        position: relative;
+        margin: 0 !important;
+    }
+    html:root body:not(.mobile) #filters#filters :is(.filter-section, .slider-wrapper).pincl-f-main > h4 {
+        height: 52px !important;
+        padding: 0 36px 0 20px !important;
+        border: 1px solid #DDE4E4 !important;
+        border-left: 0 !important;
+        border-right: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        background: #fff !important;
+        transition: background-color .15s ease;
+    }
+    html:root body:not(.mobile) #filters#filters :is(.filter-section, .slider-wrapper).pincl-f-first > h4 {
+        border-left: 1px solid #DDE4E4 !important;
+        border-radius: 26px 0 0 26px !important;
+        padding-left: 24px !important;
+    }
+    /* tenká čárka mezi oddíly */
+    html:root body:not(.mobile) #filters#filters :is(.filter-section, .slider-wrapper).pincl-f-main:not(.pincl-f-first) > h4::before {
+        content: "" !important;
+        display: block !important;
+        position: absolute !important;
+        left: 0 !important;
+        top: 14px !important;
+        bottom: 14px !important;
+        width: 1px !important;
+        height: auto !important;
+        background: #E3E9E9 !important;
+        border: 0 !important;
+    }
+    html:root body:not(.mobile) #filters#filters :is(.filter-section, .slider-wrapper).pincl-f-main > h4:hover,
+    html:root body:not(.mobile) #filters#filters :is(.filter-section, .slider-wrapper).pincl-f-main.open > h4 {
+        background: #F7FBFB !important;
+        border-color: #DDE4E4 !important;
+        box-shadow: none !important;
+    }
+    html:root body:not(.mobile) #filters#filters :is(.filter-section, .slider-wrapper).pincl-f-main.pincl-f-active > h4 {
+        background: #E6F4F5 !important;
+    }
+    html:root body:not(.mobile) #filters#filters :is(.filter-section, .slider-wrapper).pincl-f-main > h4::after { right: 18px !important; }
+
+    /* „Další“ – konec lišty */
+    html:root body:not(.mobile) #filters#filters .pincl-f-more-btn {
+        order: 2;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        height: 52px;
+        padding: 0 24px 0 20px;
+        background: #fff;
+        border: 1px solid #DDE4E4;
+        border-radius: 0 26px 26px 0;
+        color: var(--pincl-petrol-dark);
+        font-family: 'Poppins', Arial, sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        position: relative;
+        transition: background-color .15s ease;
+    }
+    html:root body:not(.mobile) #filters#filters .pincl-f-more-btn:hover,
+    html:root body:not(.mobile) #filters#filters .pincl-f-more-btn[aria-expanded="true"] { background: #F7FBFB; }
+
+    /* Další filtry: malé pilulky pod lištou */
+    html:root body:not(.mobile) #filters#filters #category-filter-hover > .pincl-f-more {
+        order: 4;
+        display: none !important;
+        position: relative;
+        flex: 0 0 auto;
+        margin: 12px 8px 0 0 !important;
+    }
+    html:root body:not(.mobile) #filters#filters #category-filter-hover.pincl-more-open > .pincl-f-more { display: block !important; }
+    html:root body:not(.mobile) #filters#filters .filter-section.pincl-f-more > h4 {
+        height: 38px !important;
+        padding: 0 34px 0 16px !important;
+        border: 1px solid #DDE4E4 !important;
+        border-radius: 19px !important;
+        box-shadow: none !important;
+    }
+    html:root body:not(.mobile) #filters#filters .filter-section.pincl-f-more > h4 > span:first-child { font-size: 13px !important; }
+    html:root body:not(.mobile) #filters#filters .filter-section.pincl-f-more.pincl-f-active > h4 {
+        background: #E6F4F5 !important;
+        border-color: var(--pincl-petrol) !important;
+    }
+    html:root body:not(.mobile) #filters#filters .filter-section.pincl-f-more.open > h4 { border-color: var(--pincl-petrol) !important; box-shadow: none !important; }
+    html:root body:not(.mobile) #filters#filters .filter-section.pincl-f-more > h4::after { right: 15px !important; }
+
+    /* Rozbalené nabídky: karta pod oddílem */
+    html:root body:not(.mobile) #filters#filters :is(.pincl-f-main, .pincl-f-more) > :is(form, .param-filter-top, .price-filter) {
+        left: 0 !important;
+        right: auto !important;
+        top: calc(100% + 8px) !important;
+        width: auto !important;
+        min-width: 280px !important;
+        max-width: 360px !important;
+    }
+}

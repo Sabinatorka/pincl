@@ -1067,18 +1067,20 @@
     const PINCL_FILTER_NAMES = {
         "Podle dostupnosti": "Dostupnost",
         "Značky": "Značka",
-        "Doba hraní (v minutách)": "Doba hraní (min)",
-        "Maximální počet hráčů": "Max. počet hráčů",
-        "Minimální počet hráčů": "Min. počet hráčů",
-        "Minimální věk hráčů": "Min. věk"
+        "Doba hraní (v minutách)": "Doba hraní",
+        "Maximální počet hráčů": "Max. hráčů",
+        "Minimální počet hráčů": "Min. hráčů",
+        "Minimální věk hráčů": "Věk od"
     };
-    const PINCL_DIFF_NAMES = { "1": "Pohodička", "2": "Lehká", "3": "Na přemýšlení", "4": "Pro zkušené" };
-    function pinclMeeples(n) {
-        let out = '<span class="pincl-diff-meeples" aria-hidden="true">';
-        for (let i = 1; i <= 4; i++) {
-            out += '<svg viewBox="0 0 10 14" class="' + (i <= n ? "on" : "off") + '"><circle cx="5" cy="3.6" r="3.2"/><path d="M2.6 6.4C2 9 1.6 11 1.2 12.2Q1 13.4 2.4 13.4H7.6Q9 13.4 8.8 12.2C8.4 11 8 9 7.4 6.4Z"/></svg>';
-        }
-        return out + "</span>";
+    /* Stejné názvy a vzhled jako karta náročnosti na stránce hry */
+    const PINCL_DIFF_NAMES = { "1": "Brnkačka", "2": "Pohodová výzva", "3": "Strategická jízda", "4": "Herní výprava" };
+    /* Hlavní filtry v liště (varianta C); ostatní jsou pod „Další“ */
+    const PINCL_FILTER_MAIN = [".slider-wrapper", ".filter-section-parametric-id-40", ".filter-section-parametric-id-22", ".filter-section-parametric-id-25", ".filter-section-parametric-id-34"];
+    const PINCL_SLIDERS_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>';
+    function pinclLabelValue(label) {
+        const diff = label.querySelector(".pincl-diff-name");
+        if (diff) return diff.textContent;
+        return [...label.childNodes].filter(function (n) { return n.nodeType === 3; }).map(function (n) { return n.textContent; }).join("").trim();
     }
     function enhanceFilters() {
         const host = document.querySelector("#category-filter-hover");
@@ -1087,27 +1089,7 @@
             const t = span.textContent.trim();
             if (PINCL_FILTER_NAMES[t]) { span.setAttribute("title", t); span.textContent = PINCL_FILTER_NAMES[t]; }
         });
-        document.querySelectorAll("#filters .filter-section").forEach(function (sec) {
-            const h4 = sec.querySelector(":scope > h4");
-            if (!h4) return;
-            /* žlutý počet zaškrtnutých */
-            const n = sec.querySelectorAll('input[type="checkbox"]:checked').length;
-            let badge = h4.querySelector(".pincl-fcount");
-            if (n) {
-                if (!badge) { badge = document.createElement("span"); badge.className = "pincl-fcount"; h4.appendChild(badge); }
-                if (badge.textContent !== String(n)) badge.textContent = n;
-            } else if (badge) { badge.remove(); }
-            /* čísla jako dlaždice */
-            const labels = sec.querySelectorAll("label.filter-label");
-            if (labels.length && !sec.classList.contains("pincl-f-num")) {
-                const numeric = [...labels].every(function (l) {
-                    const txt = [...l.childNodes].filter(function (n) { return n.nodeType === 3; }).map(function (n) { return n.textContent; }).join("").trim();
-                    return /^\d+\+?$/.test(txt);
-                });
-                if (numeric) sec.classList.add("pincl-f-num");
-            }
-        });
-        /* náročnost: pajduláci + název + počet */
+        /* náročnost: číslo + 4 tečky + název, počet her vpravo */
         host.querySelectorAll(".filter-section-parametric-id-34 label.advanced-parameter").forEach(function (label) {
             if (label.querySelector(".pincl-diff")) return;
             const input = document.getElementById(label.getAttribute("for"));
@@ -1117,10 +1099,70 @@
             const m = sr ? sr.textContent.match(/\((\d+)\)/) : null;
             label.classList.add("pincl-diff-label");
             label.insertAdjacentHTML("beforeend",
-                '<span class="pincl-diff">' + pinclMeeples(parseInt(v, 10)) +
+                '<span class="pincl-diff"><strong class="pincl-diff-num">' + v + '</strong>' +
+                '<span class="pincl-diff-dots pincl-diff-dots-' + v + '" aria-hidden="true"></span>' +
                 '<span class="pincl-diff-name">' + PINCL_DIFF_NAMES[v] + "</span>" +
                 (m ? '<span class="filter-count">' + m[1] + "</span>" : "") + "</span>");
         });
+        /* hlavní / další filtry */
+        let first = true;
+        host.querySelectorAll(":scope > .filter-section, :scope > .slider-wrapper").forEach(function (sec) {
+            if (sec.classList.contains("filter-section-button") || sec.classList.contains("filter-section-count")) return;
+            const main = PINCL_FILTER_MAIN.some(function (sel) { return sec.matches(sel); });
+            sec.classList.toggle("pincl-f-main", main);
+            sec.classList.toggle("pincl-f-more", !main);
+            sec.classList.toggle("pincl-f-first", main && first);
+            if (main) first = false;
+        });
+        /* vybrané hodnoty u názvu filtru */
+        let moreChecked = 0;
+        document.querySelectorAll("#filters .filter-section").forEach(function (sec) {
+            const h4 = sec.querySelector(":scope > h4");
+            if (!h4) return;
+            const checked = [...sec.querySelectorAll('input[type="checkbox"]:checked')];
+            if (sec.classList.contains("pincl-f-more")) moreChecked += checked.length;
+            let text = "";
+            if (checked.length) {
+                const vals = checked.map(function (i) { const l = sec.querySelector('label[for="' + CSS.escape(i.id) + '"]'); return l ? pinclLabelValue(l) : ""; }).filter(Boolean);
+                text = vals.length && vals.length <= 2 && vals.join(", ").length <= 20 ? vals.join(", ") : String(checked.length);
+            }
+            let badge = h4.querySelector(".pincl-fcount");
+            if (text) {
+                if (!badge) { badge = document.createElement("span"); badge.className = "pincl-fcount"; h4.appendChild(badge); }
+                if (badge.textContent !== text) badge.textContent = text;
+            } else if (badge) { badge.remove(); }
+            sec.classList.toggle("pincl-f-active", checked.length > 0);
+            /* čísla jako dlaždice */
+            const labels = sec.querySelectorAll("label.filter-label");
+            if (labels.length && !sec.classList.contains("pincl-f-num")) {
+                const numeric = [...labels].every(function (l) { return /^\d+\+?$/.test(pinclLabelValue(l)); });
+                if (numeric) sec.classList.add("pincl-f-num");
+            }
+        });
+        /* tlačítko „Další“ */
+        let more = host.querySelector(":scope > .pincl-f-more-btn");
+        if (!more) {
+            more = document.createElement("button");
+            more.type = "button";
+            more.className = "pincl-f-more-btn";
+            more.addEventListener("click", function () {
+                const open = !host.classList.contains("pincl-more-open");
+                host.classList.toggle("pincl-more-open", open);
+                try { sessionStorage.setItem("pinclFilterMore", open ? "1" : ""); } catch (e) {}
+                more.setAttribute("aria-expanded", open ? "true" : "false");
+            });
+            more.innerHTML = PINCL_SLIDERS_SVG + '<span>Další</span><span class="pincl-fcount" hidden></span>';
+            host.appendChild(more);
+            try { if (sessionStorage.getItem("pinclFilterMore")) host.classList.add("pincl-more-open"); } catch (e) {}
+        }
+        const moreCount = more.querySelector(".pincl-fcount");
+        if (moreCount) {
+            const t = moreChecked ? String(moreChecked) : "";
+            if (moreCount.textContent !== t) moreCount.textContent = t;
+            if (moreCount.hidden !== !moreChecked) moreCount.hidden = !moreChecked;
+        }
+        const exp = host.classList.contains("pincl-more-open") ? "true" : "false";
+        if (more.getAttribute("aria-expanded") !== exp) more.setAttribute("aria-expanded", exp);
     }
 
     /* Filtr na tabletu (768–991 px, počítačový prohlížeč): šablona tu rozbalí všechny sekce naráz

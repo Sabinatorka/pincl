@@ -1139,6 +1139,15 @@
                 if (numeric) sec.classList.add("pincl-f-num");
             }
         });
+        /* Od 992 px: ostatní filtry do vysouvacího panelu pod „Další“ (místo řádku bublinek) */
+        let panel = host.querySelector(":scope > .pincl-f-more-panel");
+        if (!panel) {
+            panel = document.createElement("div");
+            panel.className = "pincl-f-more-panel";
+            host.appendChild(panel);
+        }
+        host.querySelectorAll(":scope > .pincl-f-more").forEach(function (sec) { panel.appendChild(sec); });
+
         /* tlačítko „Další“ */
         let more = host.querySelector(":scope > .pincl-f-more-btn");
         if (!more) {
@@ -1148,12 +1157,18 @@
             more.addEventListener("click", function () {
                 const open = !host.classList.contains("pincl-more-open");
                 host.classList.toggle("pincl-more-open", open);
-                try { sessionStorage.setItem("pinclFilterMore", open ? "1" : ""); } catch (e) {}
                 more.setAttribute("aria-expanded", open ? "true" : "false");
             });
             more.innerHTML = PINCL_SLIDERS_SVG + '<span>Další</span><span class="pincl-fcount" hidden></span>';
-            host.appendChild(more);
-            try { if (sessionStorage.getItem("pinclFilterMore")) host.classList.add("pincl-more-open"); } catch (e) {}
+            host.insertBefore(more, panel);
+            document.addEventListener("click", function (e) {
+                const h = document.querySelector("#category-filter-hover");
+                if (!h || !h.classList.contains("pincl-more-open")) return;
+                if (e.target.closest(".pincl-f-more-panel, .pincl-f-more-btn")) return;
+                h.classList.remove("pincl-more-open");
+                const b = h.querySelector(".pincl-f-more-btn");
+                if (b) b.setAttribute("aria-expanded", "false");
+            });
         }
         const moreCount = more.querySelector(".pincl-fcount");
         if (moreCount) {

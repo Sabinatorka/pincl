@@ -14019,3 +14019,62 @@ html:root body #filters#filters .pincl-f-more-btn { display: none; }
     html:root body:not(.mobile) #filters#filters .pincl-diff-name { white-space: nowrap; }
 }
 html:root body #filters#filters .pincl-fcount { text-transform: none !important; letter-spacing: 0 !important; font-family: 'Poppins', Arial, sans-serif !important; }
+
+/* Filtr C: ostatní filtry ve vysouvacím panelu pod „Další“ (místo řádku bublinek) */
+html:root body #filters#filters .pincl-f-more-panel { display: contents; }
+@media (min-width: 992px) {
+    html:root body:not(.mobile) #filters#filters #category-filter-hover { position: relative !important; }
+    html:root body:not(.mobile) #filters#filters #category-filter-hover::after { display: none !important; }
+    html:root body:not(.mobile) #filters#filters .pincl-f-more-panel {
+        display: none;
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 0;
+        z-index: 40;
+        width: 340px;
+        max-height: min(70vh, 560px);
+        overflow-y: auto;
+        padding: 6px 0;
+        background: #fff;
+        border: 1px solid #D5ECEE;
+        border-radius: 16px;
+        box-shadow: 0 12px 30px rgba(20, 60, 64, 0.14);
+    }
+    html:root body:not(.mobile) #filters#filters #category-filter-hover.pincl-more-open > .pincl-f-more-panel { display: block; }
+    html:root body:not(.mobile) #filters#filters .pincl-f-more-panel > .pincl-f-more {
+        display: block !important;
+        position: relative;
+        width: auto !important;
+        margin: 0 !important;
+    }
+    html:root body:not(.mobile) #filters#filters .pincl-f-more-panel > .pincl-f-more > h4 {
+        height: 44px !important;
+        padding: 0 40px 0 18px !important;
+        background: transparent !important;
+        border: 0 !important;
+        border-bottom: 1px solid #EEF2F2 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+    html:root body:not(.mobile) #filters#filters .pincl-f-more-panel > .pincl-f-more:last-child > h4 { border-bottom: 0 !important; }
+    html:root body:not(.mobile) #filters#filters .pincl-f-more-panel > .pincl-f-more > h4:hover { background: #F7FBFB !important; }
+    html:root body:not(.mobile) #filters#filters .pincl-f-more-panel > .pincl-f-more.pincl-f-active > h4 { background: #E6F4F5 !important; }
+    html:root body:not(.mobile) #filters#filters .pincl-f-more-panel > .pincl-f-more > h4 > span:first-child { font-size: 13.5px !important; }
+    html:root body:not(.mobile) #filters#filters .pincl-f-more-panel > .pincl-f-more > h4::after { right: 20px !important; }
+    /* rozbalená sekce uvnitř panelu: přímo pod názvem, bez další karty */
+    html:root body:not(.mobile) #filters#filters .pincl-f-more-panel > .pincl-f-more > :is(form, .param-filter-top) {
+        position: static !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        max-height: 260px !important;
+        overflow-y: auto !important;
+        margin: 0 !important;
+        padding: 6px 12px 10px !important;
+        border: 0 !important;
+        border-bottom: 1px solid #EEF2F2 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        background: #FBFDFD !important;
+    }
+}

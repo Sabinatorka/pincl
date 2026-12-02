@@ -1083,11 +1083,11 @@
     function enhanceFilters() {
         const host = document.querySelector("#category-filter-hover");
         if (!host) return;
-        host.querySelectorAll(":scope > * > h4 > span:first-child").forEach(function (span) {
+        document.querySelectorAll("#filters .filter-section > h4 > span:first-child, #filters .slider-wrapper > h4 > span:first-child").forEach(function (span) {
             const t = span.textContent.trim();
             if (PINCL_FILTER_NAMES[t]) { span.setAttribute("title", t); span.textContent = PINCL_FILTER_NAMES[t]; }
         });
-        host.querySelectorAll(":scope > .filter-section").forEach(function (sec) {
+        document.querySelectorAll("#filters .filter-section").forEach(function (sec) {
             const h4 = sec.querySelector(":scope > h4");
             if (!h4) return;
             /* žlutý počet zaškrtnutých */

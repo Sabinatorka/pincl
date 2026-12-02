@@ -13769,3 +13769,15 @@ html:root body .filters-unveil-button-wrapper a.unveil-button:hover { border-col
     html:root body #filters#filters #category-filter-hover { gap: 8px !important; }
     html:root body #filters#filters #category-filter-hover > * { margin-bottom: 0 !important; }
 }
+/* Telefon/tablet: zavřená sekce bez prázdné karty (šablona ji sbaluje na nulovou výšku) */
+@media (max-width: 991.98px) {
+    html:root body #filters#filters :is(.filter-section, .slider-wrapper):not(.open) > :is(form, .param-filter-top, .price-filter) {
+        padding: 0 !important;
+        margin: 0 !important;
+        border: 0 !important;
+        box-shadow: none !important;
+    }
+    html:root body #filters#filters :is(.filter-section, .slider-wrapper).open > :is(form, .param-filter-top, .price-filter) {
+        margin-top: 6px !important;
+    }
+}

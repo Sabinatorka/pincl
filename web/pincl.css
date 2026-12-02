@@ -14445,3 +14445,7 @@ html:root body #filters#filters .pincl-price-presets > button.is-current {
     html:root body.type-category:not(.mobile) .category-content-wrapper > #category-header { margin-top: 34px !important; }
     /* cena-kostky */
 }
+html:root body #filters#filters .slider-wrapper .price-filter { height: auto !important; min-height: 0 !important; flex-direction: column !important; flex-wrap: nowrap !important; align-items: stretch !important; }
+html:root body #filters#filters .slider-wrapper .slider-header { width: auto !important; }
+html:root body #filters#filters .pincl-price-presets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* cena-kostky-2 */

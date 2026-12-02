@@ -15369,3 +15369,103 @@ html:root body #content .listingControls .goToTop__button.goToTop__button:hover:
     html:root body #content .listingControls .goToTop { justify-content: center; }
     html:root body #content .listingControls .loadMore__button.loadMore__button { width: 100% !important; max-width: 340px; }
 }
+
+/* =====================================================================
+   PINČL – PODKATEGORIE: NÍZKÉ DLAŽDICE                         [podkat-1]
+   Ikonka vlevo, název vedle, bez šipky. Všechny podkategorie zůstávají
+   vidět, jen zaberou zhruba třetinu původní výšky.
+   ===================================================================== */
+html:root body.type-category #content ul.subcategories.with-image {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(178px, 1fr));
+    gap: 8px !important;
+    margin: 0 0 8px !important;
+    padding: 0 !important;
+    list-style: none !important;
+}
+html:root body.type-category #content ul.subcategories.with-image::before,
+html:root body.type-category #content ul.subcategories.with-image::after { content: none !important; display: none !important; }
+html:root body.type-category #content ul.subcategories.with-image > li {
+    float: none !important;
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+}
+html:root body.type-category #content ul.subcategories.with-image > li:hover { transform: none !important; }
+html:root body.type-category #content ul.subcategories.with-image > li > a {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 10px;
+    width: 100% !important;
+    height: 52px !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 12px !important;
+    background: #fff !important;
+    border: 1.5px solid var(--pincl-line, #E2E8E8) !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+    text-align: left !important;
+    text-decoration: none !important;
+    transition: border-color .18s ease, transform .18s ease, background-color .18s ease;
+}
+html:root body.type-category #content ul.subcategories.with-image > li > a:hover {
+    border-color: var(--pincl-petrol) !important;
+    background: #F7FBFB !important;
+    transform: translateY(-2px);
+}
+html:root body.type-category #content ul.subcategories.with-image > li > a::before,
+html:root body.type-category #content ul.subcategories.with-image > li > a::after { content: none !important; display: none !important; }
+html:root body.type-category #content ul.subcategories.with-image > li > a .image {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 32px !important;
+    width: 32px !important;
+    height: 32px !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+}
+html:root body.type-category #content ul.subcategories.with-image > li > a .image img {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: contain;
+    transform: none !important;
+}
+html:root body.type-category #content ul.subcategories.with-image > li > a .text {
+    display: block !important;
+    flex: 1 1 auto;
+    width: auto !important;
+    min-width: 0;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #1D3436 !important;
+    font-family: 'Poppins', Arial, sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1.25 !important;
+    letter-spacing: 0 !important;
+    text-align: left !important;
+    text-transform: none !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+html:root body.type-category #content ul.subcategories.with-image > li > a:hover .text { color: var(--pincl-petrol-dark) !important; }
+@media (max-width: 575.98px) {
+    html:root body.type-category #content ul.subcategories.with-image { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px !important; }
+    html:root body.type-category #content ul.subcategories.with-image > li > a { height: 48px !important; padding: 0 9px !important; gap: 8px; }
+    html:root body.type-category #content ul.subcategories.with-image > li > a .image { flex-basis: 26px !important; width: 26px !important; height: 26px !important; }
+    html:root body.type-category #content ul.subcategories.with-image > li > a .text { font-size: 12px !important; }
+}

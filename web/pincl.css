@@ -15539,3 +15539,10 @@ html:root body #content .pincl-empty-btn--main:hover { background: var(--pincl-p
 /* prazdno-2: bez ikonky šablony před nadpisem */
 html:root body #content .pincl-empty h2::before,
 html:root body #content .pincl-empty h2::after { content: none !important; display: none !important; }
+/* podkat-3: text vždy vedle ikonky (i u dlouhých názvů) */
+html:root body.type-category #content ul.subcategories.with-image > li > a { flex-wrap: nowrap !important; }
+html:root body.type-category #content ul.subcategories.with-image > li > a .image { flex-shrink: 0 !important; }
+@media (max-width: 575.98px) {
+    html:root body.type-category #content ul.subcategories.with-image > li > a { height: 46px !important; }
+    html:root body.type-category #content ul.subcategories.with-image > li > a .text { font-size: 11.5px !important; line-height: 1.2 !important; hyphens: manual; }
+}

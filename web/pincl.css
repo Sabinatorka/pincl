@@ -13811,3 +13811,17 @@ html:root body #filters#filters :is(.filter-section, .slider-wrapper) > h4 > spa
         margin: 0 0 10px !important;
     }
 }
+@media (min-width: 768px) and (max-width: 991.98px) {
+    html:root body:not(.mobile) #filters#filters .slider-wrapper:not(.pincl-open) > :is(.slider-header, .slider-content) {
+        display: none !important;
+    }
+    html:root body:not(.mobile) #filters#filters .slider-wrapper.pincl-open > .slider-header {
+        display: flex !important;
+        justify-content: space-between;
+        margin: 10px 4px 12px !important;
+    }
+    html:root body:not(.mobile) #filters#filters .slider-wrapper.pincl-open > .slider-content {
+        display: block !important;
+        padding: 0 12px 12px !important;
+    }
+}

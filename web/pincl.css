@@ -14952,3 +14952,11 @@ html:root body #products.products-page .btn.btn-cart.add-to-cart-button::after {
     content: none !important;
 }
 
+/* karty-2: na telefonu (dva sloupce) cena a „/ ks“ na jednom řádku */
+@media (max-width: 575.98px) {
+    html:root body #products.products-page .price-final { font-size: 17px !important; white-space: nowrap !important; }
+    html:root body #products.products-page .price-final .pr-list-unit { font-size: 11px !important; }
+}
+@media (max-width: 359.98px) {
+    html:root body #products.products-page .price-final { font-size: 15px !important; }
+}

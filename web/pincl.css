@@ -13709,3 +13709,17 @@ html:root body #filters #category-filter-hover .slider-header span {
 }
 html:root body #filters #category-filter-hover .pincl-diff-meeples { gap: 3px !important; }
 html:root body #filters #category-filter-hover .pincl-diff-meeples svg { width: 13px !important; height: 18px !important; display: block; }
+/* „Vymazat filtry“: petrolejový odkaz normálními písmeny */
+html:root body #filters a.close-after {
+    font-family: 'Poppins', Arial, sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: var(--pincl-petrol-dark) !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+}
+html:root body #filters a.close-after::after,
+html:root body #filters a.close-after::before { color: var(--pincl-petrol-dark) !important; }
+html:root body #filters a.close-after:hover { color: var(--pincl-petrol) !important; }

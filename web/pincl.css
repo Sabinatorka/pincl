@@ -15469,3 +15469,7 @@ html:root body.type-category #content ul.subcategories.with-image > li > a:hover
     html:root body.type-category #content ul.subcategories.with-image > li > a .image { flex-basis: 26px !important; width: 26px !important; height: 26px !important; }
     html:root body.type-category #content ul.subcategories.with-image > li > a .text { font-size: 12px !important; }
 }
+/* podkat-2: od 1200 px osm dlaždic v řádku */
+@media (min-width: 1200px) {
+    html:root body.type-category #content ul.subcategories.with-image { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+}

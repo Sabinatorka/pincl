@@ -1171,6 +1171,41 @@
                 if (numeric) sec.classList.add("pincl-f-num");
             }
         });
+        /* Cena: rychlé volby pod posuvníkem a zvýraznění tlačítka, když je cena omezená */
+        const sw = host.querySelector(".slider-wrapper");
+        if (sw) {
+            const q = new URLSearchParams(location.search);
+            const pMin = q.get("priceMin"), pMax = q.get("priceMax");
+            sw.classList.toggle("pincl-f-active", !!(pMin || pMax));
+            const pf = sw.querySelector(".price-filter") || sw;
+            if (!pf.querySelector(".pincl-price-presets")) {
+                const cMin = parseFloat((document.getElementById("categoryMinValue") || {}).textContent) || 0;
+                const cMax = parseFloat((document.getElementById("categoryMaxValue") || {}).textContent) || 0;
+                const fmt = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0"); };
+                const ranges = [[0, 300, "do 300 Kč"], [300, 600, "300–600 Kč"], [600, 1000, "600–" + fmt(1000) + " Kč"], [1000, Infinity, "nad " + fmt(1000) + " Kč"]];
+                const box = document.createElement("div");
+                box.className = "pincl-price-presets";
+                ranges.forEach(function (r) {
+                    if (!cMax || r[0] >= cMax || r[1] <= cMin) return;
+                    const a = Math.max(r[0], Math.floor(cMin)), b = Math.min(r[1], Math.ceil(cMax));
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.textContent = r[2];
+                    if (pMin && pMax && +pMin === a && +pMax === b) btn.classList.add("is-current");
+                    btn.addEventListener("click", function (e) {
+                        e.preventDefault();
+                        const $ = window.jQuery;
+                        const $s = $ && $("#slider");
+                        const stop = $s && $s.length && $s.slider("option", "stop");
+                        if (stop) { $s.slider("values", [a, b]); stop.call($s[0], null, { values: [a, b] }); }
+                        else { q.set("priceMin", a); q.set("priceMax", b); location.search = q.toString(); }
+                    });
+                    box.appendChild(btn);
+                });
+                if (box.children.length > 1) pf.appendChild(box);
+            }
+        }
+
         /* Od 992 px: ostatní filtry do vysouvacího panelu pod „Další“ (místo řádku bublinek) */
         let panel = host.querySelector(":scope > .pincl-f-more-panel");
         if (!panel) {

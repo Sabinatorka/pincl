@@ -14006,3 +14006,15 @@ html:root body #filters#filters .pincl-f-more-btn { display: none; }
         max-width: 360px !important;
     }
 }
+@media (min-width: 992px) {
+    html:root body:not(.mobile) #filters#filters #category-filter-hover > .pincl-f-more { width: auto !important; max-width: none !important; }
+    html:root body:not(.mobile) #filters#filters #category-filter-hover > .pincl-f-main { width: auto !important; max-width: none !important; }
+    html:root body:not(.mobile) #filters#filters .filter-section-parametric-id-34.pincl-f-main > form {
+        left: auto !important;
+        right: 0 !important;
+        width: 320px !important;
+        min-width: 320px !important;
+        max-width: 320px !important;
+    }
+    html:root body:not(.mobile) #filters#filters .pincl-diff-name { white-space: nowrap; }
+}

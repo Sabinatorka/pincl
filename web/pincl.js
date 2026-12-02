@@ -1194,11 +1194,17 @@
                     if (pMin && pMax && +pMin === a && +pMax === b) btn.classList.add("is-current");
                     btn.addEventListener("click", function (e) {
                         e.preventDefault();
-                        const $ = window.jQuery;
-                        const $s = $ && $("#slider");
-                        const stop = $s && $s.length && $s.slider("option", "stop");
-                        if (stop) { $s.slider("values", [a, b]); stop.call($s[0], null, { values: [a, b] }); }
-                        else { q.set("priceMin", a); q.set("priceMax", b); location.search = q.toString(); }
+                        /* stejně jako posuvník Shoptetu: adresa s priceMin/priceMax a načtení bez obnovení stránky */
+                        let base = location.href.split("?")[0];
+                        if (window.shoptet && shoptet.content && shoptet.content.regexp) base = base.replace(shoptet.content.regexp, "");
+                        const p = new URLSearchParams(location.search);
+                        p.delete("priceMin"); p.delete("priceMax");
+                        p.set("priceMin", a); p.set("priceMax", b);
+                        const url = base + "?" + p.toString();
+                        if (typeof window.makeFilterAjaxRequest === "function") {
+                            try { window.jQuery && jQuery("#slider").slider("values", [a, b]); } catch (err) { /* nic */ }
+                            window.makeFilterAjaxRequest(url, true, false, btn, "ShoptetPagePriceFilterChange");
+                        } else { location.href = url; }
                     });
                     box.appendChild(btn);
                 });

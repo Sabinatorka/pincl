@@ -13370,3 +13370,22 @@ html:root body .popup-widget.cart-widget .cart-widget-product-delete .remove-ite
 html:root body .popup-widget.cart-widget .cart-widget-product-delete .remove-item:hover {
     background: #FDECEA !important;
 }
+
+/* =========================================================
+   PINČL – PÍSMO: všude Poppins (Caveat jen u psaných textů)
+   Šablona píše tlačítka, pole, dlaždice produktů, ceny a řazení písmem Roboto.
+   Ikony šablony jsou v ::before/::after s vlastním písmem, těch se to netýká.
+   ========================================================= */
+html body,
+html body :where(button, input, select, textarea, optgroup, .btn, .name, .name span, .price, .price strong, .prices, .price-final, .price-save, .p-price, .p-total, .listSorting__control, .flag, .flag span, .amount, .chevron-after, .sr-only) {
+    font-family: 'Poppins', Arial, sans-serif !important;
+}
+
+/* Mini košík: najetí na položku bez šedého podbarvení */
+html:root body .popup-widget.cart-widget .cart-widget-product,
+html:root body .popup-widget.cart-widget .cart-widget-product:hover,
+html:root body .popup-widget.cart-widget .cart-widget-product:focus-within {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}

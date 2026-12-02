@@ -15536,3 +15536,6 @@ html:root body #content .pincl-empty-btn--main:hover { background: var(--pincl-p
     html:root body #content .pincl-empty h2 { font-size: 19px !important; }
     html:root body #content .pincl-empty-btn { width: 100%; }
 }
+/* prazdno-2: bez ikonky šablony před nadpisem */
+html:root body #content .pincl-empty h2::before,
+html:root body #content .pincl-empty h2::after { content: none !important; display: none !important; }

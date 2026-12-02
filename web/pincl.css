@@ -14449,3 +14449,12 @@ html:root body #filters#filters .slider-wrapper .price-filter { height: auto !im
 html:root body #filters#filters .slider-wrapper .slider-header { width: auto !important; }
 html:root body #filters#filters .pincl-price-presets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 /* cena-kostky-3 */
+/* telefon: cena stojí mimo kartu, rychlé volby pod posuvníkem */
+@media (max-width: 991.98px) {
+    html:root body #filters#filters .slider-wrapper > .pincl-price-presets { margin: 18px 0 6px; padding-top: 0; border-top: 0; }
+    html:root body #filters#filters .slider-wrapper > .slider-header { margin-top: 10px !important; }
+}
+@media (min-width: 768px) and (max-width: 991.98px) {
+    html:root body:not(.mobile) #filters#filters .slider-wrapper:not(.pincl-open) > .pincl-price-presets { display: none !important; }
+}
+/* cena-kostky-4 */

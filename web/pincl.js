@@ -1172,7 +1172,7 @@
             }
         });
         /* Cena: rychlé volby pod posuvníkem a zvýraznění tlačítka, když je cena omezená */
-        const sw = host.querySelector(".slider-wrapper");
+        const sw = document.querySelector("#filters .slider-wrapper");
         if (sw) {
             const q = new URLSearchParams(location.search);
             const pMin = q.get("priceMin"), pMax = q.get("priceMax");

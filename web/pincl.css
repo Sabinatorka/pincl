@@ -15153,3 +15153,13 @@ html:root body .pincl-top-carousel #productsTop > .product.inactive {
     top: auto !important;
     pointer-events: auto !important;
 }
+/* top-car-3: šířky karet platí i pro dříve schované hry */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    html:root body .pincl-top-carousel #productsTop > .product.product { flex-basis: calc((100% - 3 * 14px) / 4) !important; }
+}
+@media (max-width: 991.98px) {
+    html:root body .pincl-top-carousel #productsTop > .product.product { flex-basis: calc((100% - 2 * 14px) / 3.3) !important; }
+}
+@media (max-width: 575.98px) {
+    html:root body .pincl-top-carousel #productsTop > .product.product { flex-basis: 44% !important; }
+}

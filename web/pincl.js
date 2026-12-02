@@ -1447,7 +1447,9 @@
             if (lm) lm.insertAdjacentElement("afterend", prog); else lc.insertBefore(prog, lc.firstChild);
         }
         const page = (location.pathname.match(/strana-(\d+)/) || [0, 1])[1];
-        const from = (parseInt(page, 10) - 1) * 20;
+        /* „Načíst další“ přidává hry a mění adresu na další stranu – první načtená strana = aktuální − načtené + 1 */
+        const startPage = Math.max(1, parseInt(page, 10) - Math.ceil(shown / 20) + 1);
+        const from = (startPage - 1) * 20;
         const upto = Math.min(total, from + shown);
         const t = (from ? "Zobrazeno " + (from + 1) + "–" + upto : "Zobrazeno " + upto) + " z " + total + "\u00a0" + pinclHerWordGen(total);
         const txt = prog.querySelector(".pincl-list-progress-text");

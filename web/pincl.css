@@ -13667,3 +13667,43 @@ html:root body #filters #category-filter-hover .pincl-f-num fieldset > div {
 html:root body #filters #category-filter-hover .pincl-f-num label.filter-label {
     width: auto !important;
 }
+/* Náročnost: každá volba na vlastním řádku */
+html:root body #filters #category-filter-hover .filter-section-parametric-id-34 fieldset,
+html:root body #filters #category-filter-hover .filter-section-parametric-id-34 .advanced-filters-wrapper {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    gap: 2px !important;
+    grid-template-columns: none !important;
+}
+html:root body #filters #category-filter-hover .filter-section-parametric-id-34 .advanced-filters-wrapper > div,
+html:root body #filters #category-filter-hover .filter-section-parametric-id-34 fieldset > div {
+    width: 100% !important;
+    margin: 0 !important;
+}
+/* Cena: petrolejový posuvník */
+html:root body #filters #category-filter-hover .ui-slider {
+    height: 5px !important;
+    border: 0 !important;
+    border-radius: 3px !important;
+    background: #DCEFF1 !important;
+}
+html:root body #filters #category-filter-hover .ui-slider .ui-slider-range {
+    background: var(--pincl-petrol) !important;
+    border-radius: 3px !important;
+}
+html:root body #filters #category-filter-hover .ui-slider .ui-slider-handle {
+    width: 20px !important;
+    height: 20px !important;
+    top: 50% !important;
+    margin: -10px 0 0 -10px !important;
+    border: 2px solid var(--pincl-petrol) !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+    box-shadow: 0 2px 6px rgba(20, 60, 64, 0.15) !important;
+}
+html:root body #filters #category-filter-hover .slider-header span {
+    border-color: #DDE4E4 !important;
+    border-radius: 10px !important;
+    font-weight: 500 !important;
+}

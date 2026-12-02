@@ -14473,7 +14473,7 @@ html:root body #filters#filters .pincl-price-presets { display: grid; grid-templ
 /* cena-kostky-7 */
 
 /* =====================================================================
-   PINČL – FILTR NA TELEFONU A TABLETU (do 991 px)            [fsheet-2]
+   PINČL – FILTR NA TELEFONU A TABLETU (do 991 px)            [fsheet-3]
    Nahoře dvě tlačítka vedle sebe: „Filtry“ a „Řadit: …“.
    Filtr se otevře jako panel přes obrazovku (na tabletu zprava),
    s hlavičkou a tlačítkem „Zobrazit N her“ dole.
@@ -14501,7 +14501,7 @@ html:root body #filters#filters > :is(.pincl-fsheet-head, .pincl-fsheet-foot) { 
     html:root body.type-category .category-content-wrapper #filters-default-position { display: none !important; }
 
     /* „Filtry“ */
-    html:root body .filters-unveil-button-wrapper a.unveil-button.unveil-button {
+    html:root body #filters-wrapper .filters-unveil-button-wrapper a.unveil-button.unveil-button {
         position: relative;
         justify-content: center !important;
         height: 44px !important;
@@ -14511,7 +14511,7 @@ html:root body #filters#filters > :is(.pincl-fsheet-head, .pincl-fsheet-foot) { 
         font-size: 0 !important;
         color: transparent !important;
     }
-    html:root body .filters-unveil-button-wrapper a.unveil-button.unveil-button::before {
+    html:root body #filters-wrapper .filters-unveil-button-wrapper a.unveil-button.unveil-button::before {
         content: "Filtry" !important;
         position: static !important;
         display: block !important;
@@ -14528,8 +14528,8 @@ html:root body #filters#filters > :is(.pincl-fsheet-head, .pincl-fsheet-foot) { 
         font-weight: 600 !important;
         line-height: 1.2 !important;
     }
-    html:root body .filters-unveil-button-wrapper a.unveil-button.unveil-button::after { display: none !important; content: none !important; }
-    html:root body .filters-unveil-button-wrapper a.unveil-button.unveil-button[data-pincl-count]::after {
+    html:root body #filters-wrapper .filters-unveil-button-wrapper a.unveil-button.unveil-button::after { display: none !important; content: none !important; }
+    html:root body #filters-wrapper .filters-unveil-button-wrapper a.unveil-button.unveil-button[data-pincl-count]::after {
         content: attr(data-pincl-count) !important;
         display: inline-flex !important;
         align-items: center;
@@ -14550,7 +14550,7 @@ html:root body #filters#filters > :is(.pincl-fsheet-head, .pincl-fsheet-foot) { 
         font-weight: 700 !important;
         line-height: 1 !important;
     }
-    html:root body .filters-unveil-button-wrapper a.unveil-button.unveil-button[data-pincl-count] { border-color: #9FD3D7 !important; background: #E6F4F5 !important; }
+    html:root body #filters-wrapper .filters-unveil-button-wrapper a.unveil-button.unveil-button[data-pincl-count] { border-color: #9FD3D7 !important; background: #E6F4F5 !important; }
 
     /* „Řadit: …“ */
     html:root body.type-category #category-header .listItemsTotal { display: none !important; }
@@ -14767,4 +14767,20 @@ html:root body #filters#filters > :is(.pincl-fsheet-head, .pincl-fsheet-foot) { 
         width: 440px !important;
         box-shadow: -12px 0 40px rgba(20, 60, 64, 0.18) !important;
     }
+}
+
+/* fsheet-3: odstup od „Zobrazit více“, řazení na úzkém telefonu jen s ikonou */
+@media (max-width: 991.98px) {
+    html:root body.type-category .category-content-wrapper .filters-unveil-button-wrapper,
+    html:root body.type-category .category-content-wrapper > #category-header { margin-top: 26px !important; }
+}
+@media (max-width: 575.98px) {
+    html:root body.type-category #category-header .pincl-sort-btn {
+        padding: 0 28px 0 34px;
+        background:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E6B72' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4'/%3E%3C/svg%3E") left 12px center / 17px 17px no-repeat,
+            #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E6B72' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 11px center / 14px 14px no-repeat;
+    }
+    html:root body.type-category #category-header .pincl-sort-btn .pincl-sort-lbl { display: none; }
+    html:root body.type-category #category-header .pincl-sort-btn strong { font-size: 14px; }
 }

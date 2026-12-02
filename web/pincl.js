@@ -272,6 +272,38 @@
     }
 
 
+    /* Štítky pro zaškrtnuté parametry (Doba hraní, Max. hráčů, Náročnost…).
+       Křížek odškrtne políčko ve filtru, zbytek obstará Shoptet. */
+    function getParamChipsHtml() {
+        const out = [];
+        document.querySelectorAll("#filters .filter-section input[type='checkbox']:checked").forEach(function (input) {
+            if (input.closest("#manufacturer-filter")) return;
+            const sec = input.closest(".filter-section");
+            const title = sec ? sec.querySelector(":scope > h4 > span:first-child") : null;
+            const label = input.id ? document.querySelector('#filters label[for="' + CSS.escape(input.id) + '"]') : null;
+            if (!title || !label) return;
+            const diff = label.querySelector(".pincl-diff-name");
+            const value = diff ? diff.textContent : [...label.childNodes].filter(function (n) { return n.nodeType === 3; }).map(function (n) { return n.textContent; }).join("").trim();
+            if (!value) return;
+            out.push(
+                '<button type="button" class="pincl-active-filter-chip" data-pincl-uncheck="' + escapeHtml(input.id) + '">' +
+                    '<span class="pincl-filter-prefix">' + escapeHtml(title.textContent.trim()) + ":</span>" +
+                    '<span class="pincl-filter-value">' + escapeHtml(value) + "</span>" +
+                    '<span class="pincl-filter-remove" aria-label="Zrušit">×</span>' +
+                "</button>");
+        });
+        return out;
+    }
+    if (!window.pinclUncheckBound) {
+        window.pinclUncheckBound = true;
+        document.addEventListener("click", function (e) {
+            const chip = e.target.closest && e.target.closest("[data-pincl-uncheck]");
+            if (!chip) return;
+            const input = document.getElementById(chip.getAttribute("data-pincl-uncheck"));
+            if (input && input.checked) input.click();
+        });
+    }
+
     /* PINČL – AKTIVNÍ FILTRY: VLASTNÍ ŘÁDEK */
     function renderActiveFilters() {
         const originalSelectedFilters = document.querySelector(".vybrane-filtry");
@@ -297,7 +329,7 @@
         const chips = [
             getPriceChipHtml(),
             getManufacturerChipHtml()
-        ].filter(Boolean);
+        ].concat(getParamChipsHtml()).filter(Boolean);
 
         if (!chips.length) {
             activeFiltersBar.classList.remove("is-visible");
@@ -1180,6 +1212,42 @@
         if (more.getAttribute("aria-expanded") !== exp) more.setAttribute("aria-expanded", exp);
     }
 
+    /* Řazení jako malá rozbalovací nabídka „Řadit: …“ vpravo vedle filtrů (od 992 px) */
+    function enhanceSorting() {
+        document.querySelectorAll("#category-header .listSorting").forEach(function (box) {
+            let btn = box.querySelector(":scope > .pincl-sort-btn");
+            if (!btn) {
+                btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "pincl-sort-btn";
+                btn.setAttribute("aria-haspopup", "true");
+                btn.setAttribute("aria-expanded", "false");
+                btn.innerHTML = '<span class="pincl-sort-lbl">Řadit:</span> <strong></strong>';
+                btn.addEventListener("click", function () {
+                    const open = !box.classList.contains("pincl-sort-open");
+                    box.classList.toggle("pincl-sort-open", open);
+                    btn.setAttribute("aria-expanded", open ? "true" : "false");
+                });
+                box.insertBefore(btn, box.firstChild);
+            }
+            const cur = box.querySelector(".listSorting__control--current");
+            const t = cur ? cur.textContent.trim() : "";
+            const strong = btn.querySelector("strong");
+            if (strong.textContent !== t) strong.textContent = t;
+        });
+    }
+    if (!window.pinclSortBound) {
+        window.pinclSortBound = true;
+        document.addEventListener("click", function (e) {
+            document.querySelectorAll(".listSorting.pincl-sort-open").forEach(function (box) {
+                if (box.contains(e.target) && !e.target.closest(".listSorting__control")) return;
+                box.classList.remove("pincl-sort-open");
+                const b = box.querySelector(".pincl-sort-btn");
+                if (b) b.setAttribute("aria-expanded", "false");
+            });
+        });
+    }
+
     /* Filtr na tabletu (768–991 px, počítačový prohlížeč): šablona tu rozbalí všechny sekce naráz
        a kliknutí na sekci nic nedělá. Doplňujeme vlastní rozbalování po jedné. */
     if (!window.pinclFilterTabletBound) {
@@ -1198,6 +1266,7 @@
     function runPinclScripts() {
         enhanceHeader();
         enhanceFilters();
+        enhanceSorting();
         pinclPlacePopups();
         enhanceFooter();
         addNewsletterBanner();

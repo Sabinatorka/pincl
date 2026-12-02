@@ -14078,3 +14078,223 @@ html:root body #filters#filters .pincl-f-more-panel { display: contents; }
         background: #FBFDFD !important;
     }
 }
+
+/* =========================================================
+   PINČL – FILTR VARIANTA B: řádek malých tlačítek, „Filtry“ na začátku,
+   řazení vpravo na stejném řádku, vybrané hodnoty jako štítky pod tím.
+   Přebíjí lištu varianty C (od 992 px, počítač). Mobil a tablet beze změny.
+   ========================================================= */
+html:root body .pincl-sort-btn { display: none; }
+
+/* Štítky vybraných filtrů (všechny šířky) */
+html:root body.type-category .pincl-active-filters-bar { gap: 6px; margin: 0 0 18px; }
+html:root body.type-category .pincl-active-filters-label { font-size: 12px; font-weight: 600; color: #5B6B6C; }
+html:root body.type-category .pincl-active-filter-chip {
+    min-height: 28px;
+    padding: 0 8px 0 10px;
+    gap: 4px;
+    border: 0;
+    border-radius: 8px;
+    background: #E6F4F5;
+    box-shadow: none;
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+}
+html:root body.type-category .pincl-active-filter-chip:hover { background: #D5ECEE; box-shadow: none; color: var(--pincl-petrol-dark) !important; }
+html:root body.type-category .pincl-filter-prefix { font-weight: 500; color: #3E5556 !important; }
+html:root body.type-category .pincl-filter-value { font-weight: 600; }
+html:root body.type-category .pincl-filter-remove { font-size: 15px; font-weight: 500; color: var(--pincl-petrol-dark); }
+html:root body.type-category .pincl-active-filter-chip:hover .pincl-filter-remove { color: var(--pincl-red); transform: translateY(-1px); }
+html:root body.type-category .pincl-clear-filters-link {
+    min-height: 28px;
+    margin-left: 4px;
+    color: var(--pincl-petrol-dark) !important;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+}
+html:root body.type-category .pincl-clear-filters-link:hover { color: var(--pincl-red) !important; transform: none; }
+html:root body.type-category .pincl-clear-filters-icon { display: none; }
+
+@media (min-width: 992px) {
+    /* rozložení: filtry vlevo, řazení vpravo, štítky pod tím */
+    html:root body.type-category:not(.mobile) .category-content-wrapper {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        column-gap: 20px;
+    }
+    html:root body.type-category:not(.mobile) .category-content-wrapper > * { flex: 0 0 100%; order: 5; min-width: 0; }
+    html:root body.type-category:not(.mobile) .category-content-wrapper > .filters-wrapper:has(#filters) {
+        order: 1;
+        flex: 1 1 0;
+        margin: 0 0 14px !important;
+        padding: 0 !important;
+        border: 0 !important;
+    }
+    html:root body.type-category:not(.mobile) .category-content-wrapper > .filters-wrapper:not(:has(#filters)) { order: 0; margin: 0 !important; }
+    html:root body.type-category:not(.mobile) .category-content-wrapper > #category-header {
+        order: 2;
+        flex: 0 0 auto;
+        display: flex !important;
+        align-items: center;
+        gap: 14px;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 0 14px !important;
+        padding: 0 !important;
+        border: 0 !important;
+        background: none !important;
+    }
+    html:root body.type-category:not(.mobile) .category-content-wrapper > .pincl-active-filters-bar { order: 3; }
+    html:root body.type-category:not(.mobile) .category-content-wrapper > #products { order: 6; }
+    html:root body.type-category:not(.mobile) .category-content-wrapper > .listingControls { order: 7; }
+    html:root body.type-category:not(.mobile) #filters,
+    html:root body.type-category:not(.mobile) #filters .filter-sections { margin: 0 !important; padding: 0 !important; border: 0 !important; }
+
+    /* řádek tlačítek */
+    html:root body:not(.mobile) #filters#filters #category-filter-hover {
+        flex-wrap: wrap !important;
+        align-items: center;
+        gap: 8px !important;
+        width: fit-content;
+        max-width: 100%;
+    }
+    html:root body:not(.mobile) #filters#filters #category-filter-hover::before {
+        content: "Filtry" !important;
+        display: inline-flex !important;
+        align-items: center;
+        order: 0;
+        position: static !important;
+        width: auto !important;
+        height: 36px !important;
+        margin: 0 4px 0 0 !important;
+        padding: 0 0 0 24px !important;
+        border: 0 !important;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E6B72' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h10M18 7h2M4 17h4M12 17h8'/%3E%3Ccircle cx='16' cy='7' r='2'/%3E%3Ccircle cx='10' cy='17' r='2'/%3E%3C/svg%3E") left center / 18px 18px no-repeat !important;
+        color: var(--pincl-petrol-dark) !important;
+        font-family: 'Poppins', Arial, sans-serif;
+        font-size: 14px !important;
+        font-weight: 600 !important;
+        line-height: 1 !important;
+    }
+    html:root body:not(.mobile) #filters#filters #category-filter-hover > .pincl-f-main { flex: 0 0 auto !important; }
+    html:root body:not(.mobile) #filters#filters :is(.filter-section, .slider-wrapper).pincl-f-main > h4,
+    html:root body:not(.mobile) #filters#filters :is(.filter-section, .slider-wrapper).pincl-f-first > h4 {
+        height: 36px !important;
+        min-height: 0 !important;
+        padding: 0 30px 0 13px !important;
+        border: 1px solid #D5DEDE !important;
+        border-radius: 10px !important;
+        background: #fff !important;
+        box-shadow: none !important;
+        gap: 4px !important;
+    }
+    html:root body:not(.mobile) #filters#filters :is(.filter-section, .slider-wrapper).pincl-f-main > h4 > span:first-child {
+        font-size: 13px !important;
+        font-weight: 500 !important;
+    }
+    html:root body:not(.mobile) #filters#filters :is(.filter-section, .slider-wrapper).pincl-f-main:not(.pincl-f-first) > h4::before { display: none !important; }
+    html:root body:not(.mobile) #filters#filters :is(.filter-section, .slider-wrapper).pincl-f-main > h4::after { right: 12px !important; }
+    html:root body:not(.mobile) #filters#filters :is(.filter-section, .slider-wrapper).pincl-f-main > h4:hover { border-color: #9FD3D7 !important; background: #fff !important; }
+    html:root body:not(.mobile) #filters#filters :is(.filter-section, .slider-wrapper).pincl-f-main.open > h4 { border-color: var(--pincl-petrol) !important; background: #fff !important; }
+    html:root body:not(.mobile) #filters#filters :is(.filter-section, .slider-wrapper).pincl-f-main.pincl-f-active > h4 {
+        background: #E6F4F5 !important;
+        border-color: #9FD3D7 !important;
+    }
+    html:root body:not(.mobile) #filters#filters :is(.filter-section, .slider-wrapper).pincl-f-main.pincl-f-active > h4 > span:first-child { color: var(--pincl-petrol-dark) !important; }
+    html:root body:not(.mobile) #filters#filters .pincl-f-main .pincl-fcount { font-size: 12px !important; }
+
+    /* „Další“ */
+    html:root body:not(.mobile) #filters#filters .pincl-f-more-btn {
+        height: 36px;
+        padding: 0 13px;
+        gap: 6px;
+        border: 1px solid #D5DEDE;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+    html:root body:not(.mobile) #filters#filters .pincl-f-more-btn:hover { border-color: #9FD3D7; background: #fff; }
+    html:root body:not(.mobile) #filters#filters .pincl-f-more-btn[aria-expanded="true"] { border-color: var(--pincl-petrol); background: #fff; }
+    html:root body:not(.mobile) #filters#filters .pincl-f-more-btn svg { display: none; }
+    html:root body:not(.mobile) #filters#filters .pincl-f-more-btn > span:first-of-type::before { content: "+ "; }
+    html:root body:not(.mobile) #filters#filters .pincl-f-more-panel { top: calc(100% + 6px); }
+
+    /* nabídky pod tlačítkem */
+    html:root body:not(.mobile) #filters#filters :is(.pincl-f-main) > :is(form, .param-filter-top, .price-filter) { top: calc(100% + 6px) !important; }
+    html:root body:not(.mobile) #filters#filters .filter-section-parametric-id-34.pincl-f-main > form { left: 0 !important; right: auto !important; }
+
+    /* řazení: „Řadit: Nejlevnější ▾“ */
+    html:root body.type-category:not(.mobile) #category-header .listSorting { position: relative; margin: 0 !important; }
+    html:root body.type-category:not(.mobile) #category-header .pincl-sort-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        height: 36px;
+        padding: 0 30px 0 13px;
+        border: 1px solid #D5DEDE;
+        border-radius: 10px;
+        background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E6B72' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 11px center / 14px 14px no-repeat;
+        color: #5B6B6C;
+        font-family: 'Poppins', Arial, sans-serif;
+        font-size: 13px;
+        font-weight: 400;
+        white-space: nowrap;
+        cursor: pointer;
+    }
+    html:root body.type-category:not(.mobile) #category-header .pincl-sort-btn strong { color: #1D3436; font-weight: 600; }
+    html:root body.type-category:not(.mobile) #category-header .pincl-sort-btn:hover { border-color: #9FD3D7; }
+    html:root body.type-category:not(.mobile) #category-header .pincl-sort-open > .pincl-sort-btn { border-color: var(--pincl-petrol); }
+    html:root body.type-category:not(.mobile) #category-header .listSorting__controls {
+        display: none !important;
+        position: absolute;
+        top: calc(100% + 6px);
+        right: 0;
+        z-index: 45;
+        flex-direction: column !important;
+        gap: 0 !important;
+        min-width: 210px;
+        margin: 0 !important;
+        padding: 6px !important;
+        background: #fff;
+        border: 1px solid #D5ECEE;
+        border-radius: 14px;
+        box-shadow: 0 12px 30px rgba(20, 60, 64, 0.14);
+    }
+    html:root body.type-category:not(.mobile) #category-header .pincl-sort-open > .listSorting__controls { display: flex !important; }
+    html:root body.type-category:not(.mobile) #category-header .listSorting__controls > li { margin: 0 !important; width: 100%; }
+    html:root body.type-category:not(.mobile) #category-header .listSorting__controls .listSorting__control {
+        display: flex !important;
+        width: 100% !important;
+        height: 38px !important;
+        min-height: 0 !important;
+        padding: 0 12px !important;
+        justify-content: flex-start !important;
+        border: 0 !important;
+        border-radius: 9px !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        color: #1D3436 !important;
+        font-size: 13px !important;
+        font-weight: 500 !important;
+        text-transform: none !important;
+        letter-spacing: 0 !important;
+    }
+    html:root body.type-category:not(.mobile) #category-header .listSorting__controls .listSorting__control:hover { background: #F7FBFB !important; }
+    html:root body.type-category:not(.mobile) #category-header .listSorting__controls .listSorting__control--current {
+        background: #E6F4F5 !important;
+        color: var(--pincl-petrol-dark) !important;
+        font-weight: 600 !important;
+    }
+    html:root body.type-category:not(.mobile) #category-header .listItemsTotal {
+        order: -1;
+        margin: 0 !important;
+        color: #5B6B6C !important;
+        font-size: 13px !important;
+        white-space: nowrap;
+    }
+}

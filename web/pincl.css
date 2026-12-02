@@ -15165,9 +15165,9 @@ html:root body .pincl-top-carousel #productsTop > .product.inactive {
 }
 
 /* =====================================================================
-   PINČL – SPODEK VÝPISU: Načíst další, stránky, Nahoru         [spodek-1]
+   PINČL – SPODEK VÝPISU: Načíst další, stránky, Nahoru         [spodek-2]
    ===================================================================== */
-html:root body .listingControls.listingControls {
+html:root body #content .listingControls.listingControls {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     grid-template-areas: "more more more" "prog prog prog" ". pages top";
@@ -15180,9 +15180,9 @@ html:root body .listingControls.listingControls {
     background: transparent !important;
     font-family: 'Poppins', Arial, sans-serif;
 }
-html:root body .listingControls .itemsTotal { display: none !important; }
-html:root body .listingControls .loadMore { grid-area: more; display: flex !important; justify-content: center; margin: 0 !important; padding: 0 !important; }
-html:root body .listingControls .loadMore__button.loadMore__button {
+html:root body #content .listingControls .itemsTotal { display: none !important; }
+html:root body #content .listingControls .loadMore { grid-area: more; display: flex !important; justify-content: center; margin: 0 !important; padding: 0 !important; }
+html:root body #content .listingControls .loadMore__button.loadMore__button {
     display: inline-flex !important;
     align-items: center;
     justify-content: center;
@@ -15204,7 +15204,7 @@ html:root body .listingControls .loadMore__button.loadMore__button {
     text-transform: uppercase !important;
     transition: background-color .18s ease, color .18s ease, transform .18s ease;
 }
-html:root body .listingControls .loadMore__button.loadMore__button::before {
+html:root body #content .listingControls .loadMore__button.loadMore__button::before {
     content: "+" !important;
     display: inline-flex !important;
     align-items: center;
@@ -15222,14 +15222,14 @@ html:root body .listingControls .loadMore__button.loadMore__button::before {
     letter-spacing: 0;
     transform: none !important;
 }
-html:root body .listingControls .loadMore__button.loadMore__button::after { content: none !important; display: none !important; }
-html:root body .listingControls .loadMore__button.loadMore__button:hover {
+html:root body #content .listingControls .loadMore__button.loadMore__button::after { content: none !important; display: none !important; }
+html:root body #content .listingControls .loadMore__button.loadMore__button:hover {
     background: var(--pincl-petrol) !important;
     color: #fff !important;
     transform: translateY(-2px);
 }
 /* ukazatel */
-html:root body .listingControls .pincl-list-progress {
+html:root body #content .listingControls .pincl-list-progress {
     grid-area: prog;
     display: flex;
     flex-direction: column;
@@ -15237,8 +15237,8 @@ html:root body .listingControls .pincl-list-progress {
     gap: 7px;
     margin: -2px 0 6px;
 }
-html:root body .listingControls .pincl-list-progress-text { color: #5B6B6C; font-size: 13px; }
-html:root body .listingControls .pincl-list-progress-bar {
+html:root body #content .listingControls .pincl-list-progress-text { color: #5B6B6C; font-size: 13px; }
+html:root body #content .listingControls .pincl-list-progress-bar {
     display: block;
     width: 200px;
     max-width: 70%;
@@ -15247,9 +15247,9 @@ html:root body .listingControls .pincl-list-progress-bar {
     background: #E3ECEC;
     overflow: hidden;
 }
-html:root body .listingControls .pincl-list-progress-bar i { display: block; height: 100%; border-radius: 3px; background: var(--pincl-petrol); }
+html:root body #content .listingControls .pincl-list-progress-bar i { display: block; height: 100%; border-radius: 3px; background: var(--pincl-petrol); }
 /* stránky */
-html:root body .listingControls .pagination {
+html:root body #content .listingControls .pagination {
     grid-area: pages;
     display: flex !important;
     justify-content: center;
@@ -15257,7 +15257,7 @@ html:root body .listingControls .pagination {
     padding: 0 !important;
     float: none !important;
 }
-html:root body .listingControls .pagination__list {
+html:root body #content .listingControls .pagination__list {
     display: flex !important;
     flex-wrap: wrap;
     align-items: center;
@@ -15267,8 +15267,8 @@ html:root body .listingControls .pagination__list {
     padding: 0 !important;
     list-style: none !important;
 }
-html:root body .listingControls .pagination__list > li { margin: 0 !important; padding: 0 !important; display: flex; }
-html:root body .listingControls .pagination__list :is(a, strong, span) {
+html:root body #content .listingControls .pagination__list > li { margin: 0 !important; padding: 0 !important; display: flex; }
+html:root body #content .listingControls .pagination__list :is(a, strong, span) {
     display: inline-flex !important;
     align-items: center;
     justify-content: center;
@@ -15291,19 +15291,19 @@ html:root body .listingControls .pagination__list :is(a, strong, span) {
     letter-spacing: 0 !important;
     transition: border-color .18s ease, color .18s ease;
 }
-html:root body .listingControls .pagination__list a:hover { border-color: var(--pincl-petrol) !important; color: var(--pincl-petrol-dark) !important; }
-html:root body .listingControls .pagination__list .pagination__currentPage {
+html:root body #content .listingControls .pagination__list a:hover { border-color: var(--pincl-petrol) !important; color: var(--pincl-petrol-dark) !important; }
+html:root body #content .listingControls .pagination__list .pagination__currentPage {
     background: var(--pincl-petrol) !important;
     border-color: var(--pincl-petrol) !important;
     color: #fff !important;
 }
 /* šipky předchozí/další */
-html:root body .listingControls .pagination__list :is(.pagination__link--next, .pagination__link--prev) {
+html:root body #content .listingControls .pagination__list :is(.pagination__link--next, .pagination__link--prev) {
     font-size: 0 !important;
     padding: 0 !important;
     width: 40px !important;
 }
-html:root body .listingControls .pagination__list :is(.pagination__link--next, .pagination__link--prev)::before {
+html:root body #content .listingControls .pagination__list :is(.pagination__link--next, .pagination__link--prev)::before {
     content: "" !important;
     display: block !important;
     position: static !important;
@@ -15314,10 +15314,10 @@ html:root body .listingControls .pagination__list :is(.pagination__link--next, .
     transform: none !important;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E6B72' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat !important;
 }
-html:root body .listingControls .pagination__list .pagination__link--prev::before { transform: rotate(180deg) !important; }
-html:root body .listingControls .pagination__list :is(.pagination__link--next, .pagination__link--prev)::after { content: none !important; display: none !important; }
+html:root body #content .listingControls .pagination__list .pagination__link--prev::before { transform: rotate(180deg) !important; }
+html:root body #content .listingControls .pagination__list :is(.pagination__link--next, .pagination__link--prev)::after { content: none !important; display: none !important; }
 /* Nahoru */
-html:root body .listingControls .goToTop {
+html:root body #content .listingControls .goToTop {
     grid-area: top;
     display: flex !important;
     justify-content: flex-end;
@@ -15325,7 +15325,7 @@ html:root body .listingControls .goToTop {
     padding: 0 !important;
     position: static !important;
 }
-html:root body .listingControls .goToTop__button.goToTop__button {
+html:root body #content .listingControls .goToTop__button.goToTop__button {
     display: inline-flex !important;
     align-items: center;
     gap: 7px;
@@ -15345,7 +15345,7 @@ html:root body .listingControls .goToTop__button.goToTop__button {
     letter-spacing: 0 !important;
     text-decoration: none !important;
 }
-html:root body .listingControls .goToTop__button.goToTop__button::before {
+html:root body #content .listingControls .goToTop__button.goToTop__button::before {
     content: "" !important;
     display: block !important;
     position: static !important;
@@ -15358,14 +15358,14 @@ html:root body .listingControls .goToTop__button.goToTop__button::before {
     background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E6B72' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 15l6-6 6 6'/%3E%3C/svg%3E") center / 15px no-repeat !important;
     transition: border-color .18s ease, transform .18s ease;
 }
-html:root body .listingControls .goToTop__button.goToTop__button::after { content: none !important; display: none !important; }
-html:root body .listingControls .goToTop__button.goToTop__button:hover::before { border-color: var(--pincl-petrol) !important; transform: translateY(-2px) !important; }
+html:root body #content .listingControls .goToTop__button.goToTop__button::after { content: none !important; display: none !important; }
+html:root body #content .listingControls .goToTop__button.goToTop__button:hover::before { border-color: var(--pincl-petrol) !important; transform: translateY(-2px) !important; }
 @media (max-width: 767.98px) {
-    html:root body .listingControls.listingControls {
+    html:root body #content .listingControls.listingControls {
         grid-template-columns: minmax(0, 1fr);
         grid-template-areas: "more" "prog" "pages" "top";
         margin-top: 24px !important;
     }
-    html:root body .listingControls .goToTop { justify-content: center; }
-    html:root body .listingControls .loadMore__button.loadMore__button { width: 100% !important; max-width: 340px; }
+    html:root body #content .listingControls .goToTop { justify-content: center; }
+    html:root body #content .listingControls .loadMore__button.loadMore__button { width: 100% !important; max-width: 340px; }
 }

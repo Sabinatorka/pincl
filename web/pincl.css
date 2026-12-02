@@ -14960,3 +14960,186 @@ html:root body #products.products-page .btn.btn-cart.add-to-cart-button::after {
 @media (max-width: 359.98px) {
     html:root body #products.products-page .price-final { font-size: 15px !important; }
 }
+
+/* =====================================================================
+   PINČL – KATEGORIE: „NEJPRODÁVANĚJŠÍ“ JAKO CAROUSEL            [top-car-1]
+   Všech 10 her v jednom vodorovném pásu, bez „Zobrazit více deskovek“.
+   ===================================================================== */
+html:root body .pincl-top-carousel .pincl-show-more-products,
+html:root body .pincl-top-carousel :is(.products-top-more, .show-more, .btn-show-more, [data-testid="buttonShowMore"]) { display: none !important; }
+html:root body .pincl-top-carousel .pincl-top-view { position: relative; }
+html:root body .pincl-top-carousel #productsTop#productsTop {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 14px !important;
+    margin: 0 -4px !important;
+    padding: 8px 4px 14px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    max-height: none !important;
+    height: auto !important;
+}
+html:root body .pincl-top-carousel #productsTop::-webkit-scrollbar { display: none; }
+html:root body .pincl-top-carousel #productsTop > .product,
+html:root body .pincl-top-carousel #productsTop > .product.inactive {
+    display: flex !important;
+    flex: 0 0 calc((100% - 4 * 14px) / 5) !important;
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    scroll-snap-align: start;
+}
+html:root body .pincl-top-carousel #productsTop .p {
+    position: relative;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 14px 14px 16px !important;
+    border: 1.5px solid var(--pincl-line, #E2E8E8) !important;
+    border-radius: 16px !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    transition: border-color .18s ease, transform .18s ease;
+}
+html:root body .pincl-top-carousel #productsTop .p:hover { border-color: var(--pincl-petrol) !important; transform: translateY(-3px); }
+html:root body .pincl-top-carousel #productsTop .p .image {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 100% !important;
+    max-width: none !important;
+    height: 130px !important;
+    flex: 0 0 auto !important;
+    margin: 0 0 12px !important;
+    padding: 0 !important;
+}
+html:root body .pincl-top-carousel #productsTop .p .image img {
+    width: auto !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    object-fit: contain;
+}
+html:root body .pincl-top-carousel #productsTop .p-in {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    text-align: left !important;
+}
+html:root body .pincl-top-carousel #productsTop .p-in-in { display: flex; flex-direction: column; flex: 1 1 auto; padding: 0 !important; }
+html:root body .pincl-top-carousel #productsTop .p .name {
+    display: block !important;
+    margin: 0 0 8px !important;
+    padding: 0 !important;
+    font-family: 'Poppins', Arial, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    text-align: left !important;
+    white-space: normal !important;
+}
+html:root body .pincl-top-carousel #productsTop .ratings-wrapper { margin: auto 0 0 !important; padding: 0 !important; display: block !important; }
+html:root body .pincl-top-carousel #productsTop .availability {
+    margin: 0 !important;
+    font-family: 'Poppins', Arial, sans-serif !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.02em;
+    text-align: left !important;
+}
+html:root body .pincl-top-carousel #productsTop .availability-amount { font-weight: 500 !important; text-transform: none !important; }
+html:root body .pincl-top-carousel #productsTop .p-bottom { display: block !important; width: 100% !important; margin: 6px 0 0 !important; padding: 0 !important; }
+html:root body .pincl-top-carousel #productsTop .price-standard-wrapper { display: none !important; }
+html:root body .pincl-top-carousel #productsTop .price-final {
+    margin: 0 !important;
+    font-family: 'Poppins', Arial, sans-serif !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    color: var(--pincl-text) !important;
+    text-align: left !important;
+    white-space: nowrap;
+}
+html:root body .pincl-top-carousel #productsTop .price-final strong { font-weight: 700 !important; }
+/* pořadí 1–10 */
+html:root body .pincl-top-carousel .pincl-top-rank {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 6px;
+    border-radius: 8px;
+    background: var(--pincl-petrol);
+    color: #fff;
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+}
+html:root body .pincl-top-carousel #productsTop > .product:nth-child(-n+3) .pincl-top-rank { background: #FFC629; color: #1D3436; }
+/* šipky */
+html:root body .pincl-top-carousel .pincl-top-arrow {
+    position: absolute;
+    top: calc(50% - 22px);
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1.5px solid #CFE3E5;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--pincl-petrol);
+    box-shadow: 0 6px 16px rgba(20, 60, 64, 0.12);
+    cursor: pointer;
+    transition: opacity .18s ease, transform .18s ease, border-color .18s ease;
+}
+html:root body .pincl-top-carousel .pincl-top-arrow:hover { border-color: var(--pincl-petrol); transform: translateY(-2px); }
+html:root body .pincl-top-carousel .pincl-top-arrow--prev { left: -16px; }
+html:root body .pincl-top-carousel .pincl-top-arrow--next { right: -16px; }
+html:root body .pincl-top-carousel .pincl-top-arrow--next svg { transform: rotate(180deg); }
+html:root body .pincl-top-carousel .pincl-top-view.is-start .pincl-top-arrow--prev,
+html:root body .pincl-top-carousel .pincl-top-view.is-end .pincl-top-arrow--next,
+html:root body .pincl-top-carousel .pincl-top-view.no-scroll .pincl-top-arrow { opacity: 0; pointer-events: none; }
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    html:root body .pincl-top-carousel #productsTop > .product { flex-basis: calc((100% - 3 * 14px) / 4) !important; }
+}
+@media (max-width: 991.98px) {
+    html:root body .pincl-top-carousel .pincl-top-arrow { display: none !important; }
+    html:root body .pincl-top-carousel #productsTop > .product { flex-basis: calc((100% - 2 * 14px) / 3.3) !important; }
+}
+@media (max-width: 575.98px) {
+    html:root body .pincl-top-carousel #productsTop#productsTop { gap: 10px !important; }
+    html:root body .pincl-top-carousel #productsTop > .product { flex-basis: 44% !important; }
+    html:root body .pincl-top-carousel #productsTop .p { padding: 12px 12px 14px !important; }
+    html:root body .pincl-top-carousel #productsTop .p .image { height: 110px !important; }
+    html:root body .pincl-top-carousel #productsTop .p .name { font-size: 13px !important; }
+    html:root body .pincl-top-carousel #productsTop .price-final { font-size: 16px !important; }
+}
+/* šipky u okraje okna nesmí vytvořit posuvník */
+@media (min-width: 992px) and (max-width: 1480px) {
+    html:root body .pincl-top-carousel .pincl-top-arrow--prev { left: -6px; }
+    html:root body .pincl-top-carousel .pincl-top-arrow--next { right: -6px; }
+}

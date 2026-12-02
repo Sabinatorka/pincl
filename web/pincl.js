@@ -1376,6 +1376,60 @@
         });
     }
 
+    /* Kategorie: „Nejprodávanější“ jako vodorovný pás karet (carousel)
+       místo seznamu se skrytými položkami a tlačítkem „Zobrazit více“.
+       Na telefonu se posouvá prstem, od 992 px šipkami. */
+    const PINCL_ARROW_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
+    function enhanceTopCarousel() {
+        const w = document.querySelector(".category-top .products-top-wrapper");
+        const track = w && w.querySelector("#productsTop");
+        if (!track) return;
+        w.classList.add("pincl-top-carousel");
+        track.querySelectorAll(":scope > .product").forEach(function (prod, i) {
+            if (prod.getAttribute("aria-hidden") === "true") prod.setAttribute("aria-hidden", "false");
+            const pp = prod.querySelector(".p");
+            if (pp && !pp.querySelector(".pincl-top-rank")) {
+                const r = document.createElement("span");
+                r.className = "pincl-top-rank";
+                r.setAttribute("aria-hidden", "true");
+                r.textContent = String(i + 1);
+                pp.insertBefore(r, pp.firstChild);
+            }
+        });
+        let view = track.parentElement.classList.contains("pincl-top-view") ? track.parentElement : null;
+        if (!view) {
+            view = document.createElement("div");
+            view.className = "pincl-top-view";
+            track.parentElement.insertBefore(view, track);
+            view.appendChild(track);
+            ["prev", "next"].forEach(function (dir) {
+                const b = document.createElement("button");
+                b.type = "button";
+                b.className = "pincl-top-arrow pincl-top-arrow--" + dir;
+                b.setAttribute("aria-label", dir === "prev" ? "Předchozí hry" : "Další hry");
+                b.innerHTML = PINCL_ARROW_SVG;
+                b.addEventListener("click", function () {
+                    const t = view.querySelector("#productsTop");
+                    const step = Math.max(200, t.clientWidth - 80);
+                    t.scrollBy({ left: dir === "prev" ? -step : step, behavior: "smooth" });
+                });
+                view.appendChild(b);
+            });
+            const upd = function () {
+                const t = view.querySelector("#productsTop");
+                if (!t) return;
+                const max = t.scrollWidth - t.clientWidth - 2;
+                view.classList.toggle("is-start", t.scrollLeft <= 2);
+                view.classList.toggle("is-end", t.scrollLeft >= max);
+                view.classList.toggle("no-scroll", max <= 0);
+            };
+            track.addEventListener("scroll", upd, { passive: true });
+            window.addEventListener("resize", upd);
+            setTimeout(upd, 50);
+            upd();
+        }
+    }
+
     /* Telefon a tablet (do 991 px): filtr jako panel přes obrazovku
        s hlavičkou „Filtry ×“ a tlačítkem „Zobrazit N her“ dole.
        Otevírá a zavírá ho dál tlačítko šablony (.unveil-button). */
@@ -1455,6 +1509,7 @@
         renderActiveFilters();
         enhanceFilterSheet();
         enhancePriceHist();
+        enhanceTopCarousel();
     }
 
 

@@ -14812,3 +14812,7 @@ html:root body #filters#filters > :is(.pincl-fsheet-head, .pincl-fsheet-foot) { 
 @media (max-width: 991.98px) {
     html:root body #filters#filters.visible :is(.filter-section, .slider-wrapper):is(.pincl-open, .is-active, .open) > h4 { border: 0 !important; box-shadow: none !important; background-color: transparent !important; }
 }
+/* fsheet-7: s plnými názvy z administrace se lišta vejde na řádek až od 1440 px – počet položek skrýt do té doby */
+@media (min-width: 992px) and (max-width: 1439.98px) {
+    html:root body.type-category:not(.mobile) #category-header .listItemsTotal { display: none !important; }
+}

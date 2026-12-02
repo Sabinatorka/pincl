@@ -1101,8 +1101,7 @@
             const labels = sec.querySelectorAll("label.filter-label");
             if (labels.length && !sec.classList.contains("pincl-f-num")) {
                 const numeric = [...labels].every(function (l) {
-                    const c = l.querySelector(".filter-count");
-                    const txt = l.textContent.replace(c ? c.textContent : "", "").trim();
+                    const txt = [...l.childNodes].filter(function (n) { return n.nodeType === 3; }).map(function (n) { return n.textContent; }).join("").trim();
                     return /^\d+\+?$/.test(txt);
                 });
                 if (numeric) sec.classList.add("pincl-f-num");

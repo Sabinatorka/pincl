@@ -14308,3 +14308,9 @@ html:root body.type-category .pincl-clear-filters-icon { display: none; }
     html:root body:not(.mobile) #filters#filters .pincl-f-more-panel { left: var(--pincl-more-left, auto); right: auto; }
     /* filtr-b-3 */
 }
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    /* ať se tlačítka i řazení vejdou na jeden řádek */
+    html:root body.type-category:not(.mobile) #category-header .listItemsTotal { display: none !important; }
+    html:root body:not(.mobile) #filters#filters #category-filter-hover { gap: 6px !important; }
+    /* filtr-b-4 */
+}

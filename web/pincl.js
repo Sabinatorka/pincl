@@ -1098,11 +1098,7 @@
        náročnost s pajduláky. Funkce filtru zůstávají Shoptetu. */
     const PINCL_FILTER_NAMES = {
         "Podle dostupnosti": "Dostupnost",
-        "Značky": "Značka",
-        "Doba hraní (v minutách)": "Doba hraní",
-        "Maximální počet hráčů": "Max. hráčů",
-        "Minimální počet hráčů": "Min. hráčů",
-        "Minimální věk hráčů": "Věk od"
+        "Značky": "Značka"
     };
     /* Stejné názvy a vzhled jako karta náročnosti na stránce hry */
     const PINCL_DIFF_NAMES = { "1": "Brnkačka", "2": "Pohodová výzva", "3": "Strategická jízda", "4": "Herní výprava" };
@@ -1305,6 +1301,62 @@
         });
     }
 
+    /* Telefon a tablet (do 991 px): filtr jako panel přes obrazovku
+       s hlavičkou „Filtry ×“ a tlačítkem „Zobrazit N her“ dole.
+       Otevírá a zavírá ho dál tlačítko šablony (.unveil-button). */
+    function pinclHerWord(n) { return n === 1 ? "hru" : (n >= 2 && n <= 4 ? "hry" : "her"); }
+    function enhanceFilterSheet() {
+        const filters = document.querySelector("#filters");
+        const unveil = document.querySelector(".filters-unveil-button-wrapper .unveil-button");
+        if (!filters || !unveil) return;
+        const wrap = unveil;
+        const bar = document.querySelector(".pincl-active-filters-bar");
+        const active = bar ? bar.querySelectorAll(".pincl-active-filter-chip").length : 0;
+        const cnt = active ? String(active) : "";
+        if ((wrap.getAttribute("data-pincl-count") || "") !== cnt) {
+            if (cnt) wrap.setAttribute("data-pincl-count", cnt); else wrap.removeAttribute("data-pincl-count");
+        }
+        let head = filters.querySelector(":scope > .pincl-fsheet-head");
+        if (!head) {
+            head = document.createElement("div");
+            head.className = "pincl-fsheet-head";
+            head.innerHTML = '<strong>Filtry</strong><button type="button" class="pincl-fsheet-close" aria-label="Zavřít filtr"><span aria-hidden="true">×</span></button>';
+        }
+        if (filters.firstElementChild !== head) filters.insertBefore(head, filters.firstChild);
+        let foot = filters.querySelector(":scope > .pincl-fsheet-foot");
+        if (!foot) {
+            foot = document.createElement("div");
+            foot.className = "pincl-fsheet-foot";
+            foot.innerHTML = '<a class="pincl-fsheet-clear" href="#">Vymazat vše</a><button type="button" class="pincl-fsheet-show"></button>';
+        }
+        if (filters.lastElementChild !== foot) filters.appendChild(foot);
+        const strong = filters.querySelector(".filter-total-count strong");
+        const n = strong ? parseInt(strong.textContent.replace(/\s/g, ""), 10) : NaN;
+        const label = isNaN(n) ? "Zobrazit výsledky" : "Zobrazit " + n + "\u00a0" + pinclHerWord(n);
+        const show = foot.querySelector(".pincl-fsheet-show");
+        if (show.textContent !== label) show.textContent = label;
+        const clear = foot.querySelector(".pincl-fsheet-clear");
+        const clearLink = bar ? bar.querySelector(".pincl-clear-filters-link") : null;
+        const href = clearLink ? clearLink.getAttribute("href") : "";
+        if (clear.getAttribute("href") !== (href || "#")) clear.setAttribute("href", href || "#");
+        if (clear.hidden !== !href) clear.hidden = !href;
+    }
+    if (!window.pinclFilterSheetBound) {
+        window.pinclFilterSheetBound = true;
+        document.addEventListener("click", function (e) {
+            const btn = e.target.closest && e.target.closest(".pincl-fsheet-close, .pincl-fsheet-show");
+            if (!btn) return;
+            e.preventDefault();
+            const f = document.querySelector("#filters");
+            const u = document.querySelector(".filters-unveil-button-wrapper .unveil-button");
+            if (f && u && f.classList.contains("visible")) u.click();
+            if (btn.classList.contains("pincl-fsheet-show")) {
+                const target = document.querySelector(".category-content-wrapper") || document.querySelector("#products");
+                if (target) window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 90, behavior: "instant" });
+            }
+        });
+    }
+
     function runPinclScripts() {
         enhanceHeader();
         enhanceFilters();
@@ -1326,6 +1378,7 @@
         addBestsellerSubtitle();
         renameShowMoreProductsCta();
         renderActiveFilters();
+        enhanceFilterSheet();
     }
 
 

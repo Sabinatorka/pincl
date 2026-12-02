@@ -14458,3 +14458,8 @@ html:root body #filters#filters .pincl-price-presets { display: grid; grid-templ
     html:root body:not(.mobile) #filters#filters .slider-wrapper:not(.pincl-open) > .pincl-price-presets { display: none !important; }
 }
 /* cena-kostky-4 */
+@media (max-width: 991.98px) {
+    html:root body.mobile #filters#filters .slider-wrapper:not(.is-active):not(.open) > .pincl-price-presets { display: none !important; }
+    html:root body.mobile #filters#filters .slider-wrapper > .slider-content { padding: 0 14px !important; }
+}
+/* cena-kostky-5 */

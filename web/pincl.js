@@ -1301,6 +1301,81 @@
         });
     }
 
+    /* Cena: sloupečky nad posuvníkem – kolik her v kategorii stojí kolik.
+       Ceny se načtou ze stránek výpisu kategorie (bez filtrů) jednou za návštěvu
+       a uloží do sessionStorage. Vybraný rozsah se zvýrazní. */
+    const PINCL_HIST_BINS = 24;
+    function pinclHistPrices(cb) {
+        const path = location.pathname.replace(/strana-\d+\/?$/, "");
+        const key = "pinclPrices:" + path;
+        try { const c = sessionStorage.getItem(key); if (c) { cb(JSON.parse(c)); return; } } catch (e) { /* nic */ }
+        if (window.pinclHistLoading === path) return;
+        window.pinclHistLoading = path;
+        const grab = function (html) {
+            const a = html.indexOf('id="products"'), b = html.indexOf("listingControls", a);
+            const part = a >= 0 ? html.slice(a, b > a ? b : undefined) : "";
+            const out = [];
+            part.replace(/data-micro-price="([\d.]+)"/g, function (m, v) { out.push(parseFloat(v)); return m; });
+            return out;
+        };
+        fetch(path, { credentials: "same-origin" }).then(function (r) { return r.text(); }).then(function (html) {
+            const m = html.match(/strany? \d+ z (\d+)/) || html.match(/straně \d+ z (\d+)/);
+            const pages = Math.min(m ? parseInt(m[1], 10) : 1, 15);
+            const reqs = [];
+            for (let i = 2; i <= pages; i++) reqs.push(fetch(path + "strana-" + i + "/", { credentials: "same-origin" }).then(function (r) { return r.text(); }).then(grab).catch(function () { return []; }));
+            return Promise.all(reqs).then(function (rest) { return rest.reduce(function (acc, x) { return acc.concat(x); }, grab(html)); });
+        }).then(function (prices) {
+            window.pinclHistLoading = "";
+            if (!prices.length) return;
+            try { sessionStorage.setItem(key, JSON.stringify(prices)); } catch (e) { /* nic */ }
+            cb(prices);
+        }).catch(function () { window.pinclHistLoading = ""; });
+    }
+    function pinclHistHighlight(a, b) {
+        document.querySelectorAll("#filters .pincl-price-hist").forEach(function (h) {
+            const lo0 = +h.dataset.min, hi0 = +h.dataset.max, step = (hi0 - lo0) / PINCL_HIST_BINS;
+            h.querySelectorAll("i").forEach(function (bar, i) {
+                const lo = lo0 + step * i, hi = lo + step;
+                const on = hi >= a && lo <= b;
+                if (bar.classList.contains("on") !== on) bar.classList.toggle("on", on);
+            });
+        });
+    }
+    function enhancePriceHist() {
+        const content = document.querySelector("#filters .slider-wrapper .slider-content");
+        if (!content || content.querySelector(".pincl-price-hist")) return;
+        const cMin = parseFloat((document.getElementById("categoryMinValue") || {}).textContent) || 0;
+        const cMax = parseFloat((document.getElementById("categoryMaxValue") || {}).textContent) || 0;
+        if (!(cMax > cMin)) return;
+        pinclHistPrices(function (prices) {
+            const c = document.querySelector("#filters .slider-wrapper .slider-content");
+            if (!c || c.querySelector(".pincl-price-hist")) return;
+            const bins = new Array(PINCL_HIST_BINS).fill(0), step = (cMax - cMin) / PINCL_HIST_BINS;
+            prices.forEach(function (v) {
+                if (v < cMin || v > cMax) return;
+                bins[Math.min(PINCL_HIST_BINS - 1, Math.floor((v - cMin) / step))]++;
+            });
+            const top = Math.max.apply(null, bins) || 1;
+            const h = document.createElement("div");
+            h.className = "pincl-price-hist";
+            h.setAttribute("aria-hidden", "true");
+            h.dataset.min = cMin; h.dataset.max = cMax;
+            h.innerHTML = bins.map(function (n) {
+                return '<i style="height:' + (n ? Math.max(8, Math.round(n / top * 100)) : 4) + '%"' + (n ? "" : ' class="empty"') + "></i>";
+            }).join("");
+            c.insertBefore(h, c.firstChild);
+            const q = new URLSearchParams(location.search);
+            pinclHistHighlight(parseFloat(q.get("priceMin")) || cMin, parseFloat(q.get("priceMax")) || cMax);
+            if (window.jQuery) {
+                const sl = jQuery("#slider");
+                if (sl.length && !sl.data("pinclHist")) {
+                    sl.data("pinclHist", true);
+                    sl.on("slide slidechange", function (e, ui) { if (ui && ui.values) pinclHistHighlight(ui.values[0], ui.values[1]); });
+                }
+            }
+        });
+    }
+
     /* Telefon a tablet (do 991 px): filtr jako panel přes obrazovku
        s hlavičkou „Filtry ×“ a tlačítkem „Zobrazit N her“ dole.
        Otevírá a zavírá ho dál tlačítko šablony (.unveil-button). */
@@ -1379,6 +1454,7 @@
         renameShowMoreProductsCta();
         renderActiveFilters();
         enhanceFilterSheet();
+        enhancePriceHist();
     }
 
 

@@ -14825,3 +14825,27 @@ html:root body #filters#filters > :is(.pincl-fsheet-head, .pincl-fsheet-foot) { 
     html:root body.type-category #category-header .pincl-sort-btn strong { font-size: 13px; }
     html:root body #filters-wrapper .filters-unveil-button-wrapper a.unveil-button.unveil-button { padding: 0 8px !important; }
 }
+
+/* =====================================================================
+   PINČL – CENA: sloupečky nad posuvníkem (kolik her stojí kolik)  [hist-1]
+   ===================================================================== */
+html:root body #filters#filters .slider-wrapper .slider-content { height: auto !important; }
+html:root body #filters#filters .pincl-price-hist {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 54px;
+    margin: 0 0 -3px;
+    padding: 0;
+    pointer-events: none;
+}
+html:root body #filters#filters .pincl-price-hist i {
+    flex: 1 1 0;
+    min-width: 0;
+    border-radius: 3px 3px 0 0;
+    background: #DCE5E5;
+    transition: background-color .15s;
+}
+html:root body #filters#filters .pincl-price-hist i.on { background: #7CC4C9; }
+html:root body #filters#filters .pincl-price-hist i.empty { background: #EEF3F3; }
+html:root body #filters#filters .pincl-price-hist i.empty.on { background: #D5ECEE; }

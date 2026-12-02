@@ -1061,8 +1061,72 @@
         }, true);
     }
 
+    /* PINČL – FILTR V KATEGORIÍCH (varianta 1 „jemná mřížka“)
+       Kratší názvy sekcí, žlutý počet zaškrtnutých voleb, čísla jako dlaždice,
+       náročnost s pajduláky. Funkce filtru zůstávají Shoptetu. */
+    const PINCL_FILTER_NAMES = {
+        "Podle dostupnosti": "Dostupnost",
+        "Značky": "Značka",
+        "Doba hraní (v minutách)": "Doba hraní (min)",
+        "Maximální počet hráčů": "Max. počet hráčů",
+        "Minimální počet hráčů": "Min. počet hráčů",
+        "Minimální věk hráčů": "Min. věk"
+    };
+    const PINCL_DIFF_NAMES = { "1": "Pohodička", "2": "Lehká", "3": "Na přemýšlení", "4": "Pro zkušené" };
+    function pinclMeeples(n) {
+        let out = '<span class="pincl-diff-meeples" aria-hidden="true">';
+        for (let i = 1; i <= 4; i++) {
+            out += '<svg viewBox="0 0 10 14" class="' + (i <= n ? "on" : "off") + '"><circle cx="5" cy="3.6" r="3.2"/><path d="M2.6 6.4C2 9 1.6 11 1.2 12.2Q1 13.4 2.4 13.4H7.6Q9 13.4 8.8 12.2C8.4 11 8 9 7.4 6.4Z"/></svg>';
+        }
+        return out + "</span>";
+    }
+    function enhanceFilters() {
+        const host = document.querySelector("#category-filter-hover");
+        if (!host) return;
+        host.querySelectorAll(":scope > * > h4 > span:first-child").forEach(function (span) {
+            const t = span.textContent.trim();
+            if (PINCL_FILTER_NAMES[t]) { span.setAttribute("title", t); span.textContent = PINCL_FILTER_NAMES[t]; }
+        });
+        host.querySelectorAll(":scope > .filter-section").forEach(function (sec) {
+            const h4 = sec.querySelector(":scope > h4");
+            if (!h4) return;
+            /* žlutý počet zaškrtnutých */
+            const n = sec.querySelectorAll('input[type="checkbox"]:checked').length;
+            let badge = h4.querySelector(".pincl-fcount");
+            if (n) {
+                if (!badge) { badge = document.createElement("span"); badge.className = "pincl-fcount"; h4.appendChild(badge); }
+                if (badge.textContent !== String(n)) badge.textContent = n;
+            } else if (badge) { badge.remove(); }
+            /* čísla jako dlaždice */
+            const labels = sec.querySelectorAll("label.filter-label");
+            if (labels.length && !sec.classList.contains("pincl-f-num")) {
+                const numeric = [...labels].every(function (l) {
+                    const c = l.querySelector(".filter-count");
+                    const txt = l.textContent.replace(c ? c.textContent : "", "").trim();
+                    return /^\d+\+?$/.test(txt);
+                });
+                if (numeric) sec.classList.add("pincl-f-num");
+            }
+        });
+        /* náročnost: pajduláci + název + počet */
+        host.querySelectorAll(".filter-section-parametric-id-34 label.advanced-parameter").forEach(function (label) {
+            if (label.querySelector(".pincl-diff")) return;
+            const input = document.getElementById(label.getAttribute("for"));
+            const v = input ? input.value : "";
+            if (!PINCL_DIFF_NAMES[v]) return;
+            const sr = label.querySelector(".sr-only");
+            const m = sr ? sr.textContent.match(/\((\d+)\)/) : null;
+            label.classList.add("pincl-diff-label");
+            label.insertAdjacentHTML("beforeend",
+                '<span class="pincl-diff">' + pinclMeeples(parseInt(v, 10)) +
+                '<span class="pincl-diff-name">' + PINCL_DIFF_NAMES[v] + "</span>" +
+                (m ? '<span class="filter-count">' + m[1] + "</span>" : "") + "</span>");
+        });
+    }
+
     function runPinclScripts() {
         enhanceHeader();
+        enhanceFilters();
         pinclPlacePopups();
         enhanceFooter();
         addNewsletterBanner();

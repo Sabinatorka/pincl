@@ -13389,3 +13389,273 @@ html:root body .popup-widget.cart-widget .cart-widget-product:focus-within {
     background-color: transparent !important;
     box-shadow: none !important;
 }
+
+/* =========================================================
+   PINČL – FILTR V KATEGORIÍCH: varianta 1 „jemná mřížka“
+   Doplňky (kratší názvy, počty, dlaždice, pajduláci) vkládá enhanceFilters() v pincl.js.
+   ========================================================= */
+html:root body #filters .filter-sections {
+    display: block !important;
+}
+html:root body #filters .filter-headline {
+    display: block !important;
+    width: auto !important;
+    margin: 0 0 12px !important;
+    padding: 0 !important;
+    font-size: 0 !important;
+    line-height: 1 !important;
+}
+html:root body #filters .filter-headline::before {
+    content: "Filtrovat hry";
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--pincl-text);
+    text-transform: none;
+    letter-spacing: 0;
+}
+html:root body #category-filter-hover {
+    gap: 10px !important;
+}
+
+/* Pole (zavřená sekce) */
+html:root body #category-filter-hover > * > h4 {
+    position: relative;
+    display: flex !important;
+    align-items: center;
+    gap: 6px;
+    height: 46px !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 40px 0 16px !important;
+    background: #fff !important;
+    border: 1.5px solid #DDE4E4 !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+    cursor: pointer;
+    transition: border-color .18s ease, box-shadow .18s ease;
+}
+html:root body #category-filter-hover > * > h4 > span:first-child {
+    font-family: 'Poppins', Arial, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: var(--pincl-text) !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+html:root body #category-filter-hover > * > h4:hover { border-color: #A9D8DC !important; }
+html:root body #category-filter-hover > .open > h4,
+html:root body #category-filter-hover > * > h4[aria-expanded="true"] {
+    border-color: var(--pincl-petrol) !important;
+    box-shadow: 0 0 0 3px #E6F4F5 !important;
+}
+/* Šipka: petrolejová, bez žlutého kolečka */
+html:root body #category-filter-hover > * > h4::after {
+    content: "" !important;
+    position: absolute !important;
+    right: 18px !important;
+    top: 50% !important;
+    left: auto !important;
+    width: 8px !important;
+    height: 8px !important;
+    margin: -6px 0 0 !important;
+    padding: 0 !important;
+    border: solid var(--pincl-petrol) !important;
+    border-width: 0 2px 2px 0 !important;
+    border-radius: 1px !important;
+    background: none !important;
+    box-shadow: none !important;
+    transform: rotate(45deg) !important;
+    transition: transform .2s ease, margin .2s ease !important;
+    font-size: 0 !important;
+}
+html:root body #category-filter-hover > .open > h4::after {
+    transform: rotate(-135deg) !important;
+    margin-top: -2px !important;
+}
+html:root body #category-filter-hover > * > h4::before { display: none !important; content: none !important; }
+/* Žlutý počet zaškrtnutých */
+html:root body #category-filter-hover .pincl-fcount {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    border-radius: 10px;
+    background: var(--pincl-yellow);
+    color: var(--pincl-text);
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+    flex: 0 0 auto;
+}
+
+/* Rozbalená nabídka jako karta */
+html:root body #category-filter-hover > .filter-section > form,
+html:root body #category-filter-hover > .filter-section > .param-filter-top,
+html:root body #category-filter-hover > .slider-wrapper > .price-filter {
+    top: calc(100% + 6px) !important;
+    background: #fff !important;
+    border: 1px solid #D5ECEE !important;
+    border-radius: 14px !important;
+    box-shadow: 0 10px 24px rgba(20, 60, 64, 0.12) !important;
+    padding: 10px !important;
+    z-index: 30 !important;
+}
+html:root body #category-filter-hover fieldset { margin: 0 !important; padding: 0 !important; border: 0 !important; }
+html:root body #category-filter-hover .advanced-filters-wrapper:empty { display: none !important; }
+
+/* Řádek volby se čtverečkem */
+html:root body #category-filter-hover label.filter-label {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    min-height: 36px;
+    margin: 0 !important;
+    padding: 6px 8px !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    font-family: 'Poppins', Arial, sans-serif !important;
+    font-size: 13.5px !important;
+    font-weight: 400 !important;
+    color: var(--pincl-text) !important;
+    text-transform: none !important;
+    cursor: pointer;
+}
+html:root body #category-filter-hover label.filter-label:hover { background: #F2FAFA !important; }
+html:root body #category-filter-hover label.filter-label::before {
+    content: "" !important;
+    position: static !important;
+    display: block !important;
+    flex: 0 0 17px;
+    width: 17px !important;
+    height: 17px !important;
+    margin: 0 !important;
+    border: 1.5px solid #C3CFCF !important;
+    border-radius: 5px !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+html:root body #category-filter-hover input:checked + label.filter-label::before {
+    border-color: var(--pincl-petrol) !important;
+    background: var(--pincl-petrol) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 13px no-repeat !important;
+}
+html:root body #category-filter-hover label.filter-label::after { display: none !important; }
+html:root body #category-filter-hover .filter-count {
+    margin-left: auto !important;
+    padding: 0 !important;
+    background: none !important;
+    border: 0 !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    color: #8A8A8A !important;
+}
+html:root body #category-filter-hover .filter-count::before,
+html:root body #category-filter-hover .filter-count::after { content: none !important; display: none !important; }
+
+/* Čísla (hráči, věk, doba hraní) jako dlaždice vedle sebe */
+html:root body #category-filter-hover .pincl-f-num fieldset {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+html:root body #category-filter-hover .pincl-f-num fieldset > div { margin: 0 !important; }
+html:root body #category-filter-hover .pincl-f-num label.filter-label {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    min-width: 48px;
+    height: 48px;
+    min-height: 0;
+    padding: 4px 8px !important;
+    border: 1.5px solid #DDE4E4 !important;
+    border-radius: 10px !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    line-height: 1.1;
+    text-align: center;
+}
+html:root body #category-filter-hover .pincl-f-num label.filter-label::before { display: none !important; }
+html:root body #category-filter-hover .pincl-f-num .filter-count {
+    margin: 0 !important;
+    font-size: 10.5px !important;
+}
+html:root body #category-filter-hover .pincl-f-num label.filter-label:hover { border-color: #A9D8DC !important; background: #fff !important; }
+html:root body #category-filter-hover .pincl-f-num input:checked + label.filter-label {
+    border-color: var(--pincl-petrol) !important;
+    background: #E6F4F5 !important;
+    color: var(--pincl-petrol-dark) !important;
+}
+
+/* Náročnost: pajduláci místo čísel */
+html:root body #category-filter-hover .filter-section-parametric-id-34 fieldset {
+    display: flex !important;
+    flex-direction: column;
+    gap: 2px;
+}
+html:root body #category-filter-hover label.pincl-diff-label {
+    display: flex !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 7px 8px !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    cursor: pointer;
+}
+html:root body #category-filter-hover label.pincl-diff-label:hover { background: #F2FAFA !important; }
+html:root body #category-filter-hover label.pincl-diff-label > .advanced-parameter-inner { display: none !important; }
+html:root body #category-filter-hover label.pincl-diff-label::before,
+html:root body #category-filter-hover label.pincl-diff-label::after { display: none !important; }
+html:root body #category-filter-hover .pincl-diff {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 13.5px;
+    color: var(--pincl-text);
+}
+html:root body #category-filter-hover .pincl-diff::before {
+    content: "";
+    flex: 0 0 17px;
+    width: 17px;
+    height: 17px;
+    border: 1.5px solid #C3CFCF;
+    border-radius: 5px;
+    background: #fff;
+    box-sizing: border-box;
+}
+html:root body #category-filter-hover input:checked + label.pincl-diff-label .pincl-diff::before {
+    border-color: var(--pincl-petrol);
+    background: var(--pincl-petrol) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 13px no-repeat;
+}
+html:root body #category-filter-hover .pincl-diff-meeples { display: inline-flex; gap: 2px; }
+html:root body #category-filter-hover .pincl-diff-meeples svg { width: 10px; height: 14px; }
+html:root body #category-filter-hover .pincl-diff-meeples svg.on { fill: var(--pincl-petrol); }
+html:root body #category-filter-hover .pincl-diff-meeples svg.off { fill: #DCEFF1; }
+
+/* Počet položek dole */
+html:root body #category-filter-hover .filter-section-count {
+    justify-content: flex-start !important;
+}
+html:root body #category-filter-hover .filter-total-count {
+    background: #F2FAFA !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+    font-family: 'Poppins', Arial, sans-serif !important;
+    font-size: 13px !important;
+    color: var(--pincl-text) !important;
+    text-transform: none !important;
+}

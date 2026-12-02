@@ -13758,7 +13758,7 @@ html:root body .filters-unveil-button-wrapper a.unveil-button::before {
     border-color: var(--pincl-petrol) !important;
 }
 html:root body .filters-unveil-button-wrapper a.unveil-button:hover { border-color: #A9D8DC !important; }
-@media (max-width: 991.98px) {
+@media (max-width: 768.98px) {
     html:root body #filters#filters :is(.filter-section, .slider-wrapper) {
         margin: 0 0 8px !important;
         padding: 0 !important;
@@ -13770,7 +13770,7 @@ html:root body .filters-unveil-button-wrapper a.unveil-button:hover { border-col
     html:root body #filters#filters #category-filter-hover > * { margin-bottom: 0 !important; }
 }
 /* Telefon/tablet: zavřená sekce bez prázdné karty (šablona ji sbaluje na nulovou výšku) */
-@media (max-width: 991.98px) {
+@media (max-width: 768.98px) {
     html:root body #filters#filters :is(.filter-section, .slider-wrapper):not(.open) > :is(form, .param-filter-top, .price-filter) {
         padding: 0 !important;
         margin: 0 !important;
@@ -13786,7 +13786,7 @@ html:root body #filters#filters :is(.filter-section, .slider-wrapper) > h4 > spa
     justify-content: flex-start !important;
 }
 /* Tablet s počítačovým prohlížečem: sekce zavřené, rozbalí se po kliknutí (pincl.js) */
-@media (min-width: 768px) and (max-width: 991.98px) {
+@media (min-width: 768px) and (max-width: 768.98px) {
     html:root body:not(.mobile) #filters#filters :is(.filter-section, .slider-wrapper):not(.pincl-open) > :is(form, .param-filter-top, .price-filter) {
         display: none !important;
     }
@@ -13811,7 +13811,7 @@ html:root body #filters#filters :is(.filter-section, .slider-wrapper) > h4 > spa
         margin: 0 0 10px !important;
     }
 }
-@media (min-width: 768px) and (max-width: 991.98px) {
+@media (min-width: 768px) and (max-width: 768.98px) {
     html:root body:not(.mobile) #filters#filters .slider-wrapper:not(.pincl-open) > :is(.slider-header, .slider-content) {
         display: none !important;
     }
@@ -13883,7 +13883,7 @@ html:root body #filters#filters .filter-section-parametric-id-34 > form { min-wi
 /* Tlačítko „Další“ – pod 992 px schované (tam je seznam/rozbalování) */
 html:root body #filters#filters .pincl-f-more-btn { display: none; }
 
-@media (min-width: 992px) {
+@media (min-width: 769px) {
     html:root body:not(.mobile) #filters#filters .filter-headline { display: none !important; }
     html:root body:not(.mobile) #filters#filters #category-filter-hover {
         display: flex !important;
@@ -14006,7 +14006,7 @@ html:root body #filters#filters .pincl-f-more-btn { display: none; }
         max-width: 360px !important;
     }
 }
-@media (min-width: 992px) {
+@media (min-width: 769px) {
     html:root body:not(.mobile) #filters#filters #category-filter-hover > .pincl-f-more { width: auto !important; max-width: none !important; }
     html:root body:not(.mobile) #filters#filters #category-filter-hover > .pincl-f-main { width: auto !important; max-width: none !important; }
     html:root body:not(.mobile) #filters#filters .filter-section-parametric-id-34.pincl-f-main > form {
@@ -14022,7 +14022,7 @@ html:root body #filters#filters .pincl-fcount { text-transform: none !important;
 
 /* Filtr C: ostatní filtry ve vysouvacím panelu pod „Další“ (místo řádku bublinek) */
 html:root body #filters#filters .pincl-f-more-panel { display: contents; }
-@media (min-width: 992px) {
+@media (min-width: 769px) {
     html:root body:not(.mobile) #filters#filters #category-filter-hover { position: relative !important; }
     html:root body:not(.mobile) #filters#filters #category-filter-hover::after { display: none !important; }
     html:root body:not(.mobile) #filters#filters .pincl-f-more-panel {
@@ -14119,7 +14119,7 @@ html:root body.type-category .pincl-clear-filters-link {
 html:root body.type-category .pincl-clear-filters-link:hover { color: var(--pincl-red) !important; transform: none; }
 html:root body.type-category .pincl-clear-filters-icon { display: none; }
 
-@media (min-width: 992px) {
+@media (min-width: 769px) {
     /* rozložení: filtry vlevo, řazení vpravo, štítky pod tím */
     html:root body.type-category:not(.mobile) .category-content-wrapper {
         display: flex;
@@ -14298,17 +14298,17 @@ html:root body.type-category .pincl-clear-filters-icon { display: none; }
         white-space: nowrap;
     }
 }
-@media (min-width: 992px) {
+@media (min-width: 769px) {
     /* hodnoty jsou ve štítcích pod lištou, v tlačítku stačí barva */
     html:root body:not(.mobile) #filters#filters .pincl-f-main > h4 .pincl-fcount { display: none !important; }
     /* filtr-b-2 */
 }
-@media (min-width: 992px) {
+@media (min-width: 769px) {
     /* panel „Další“ začíná pod tlačítkem (pozici dopočítá skript) */
     html:root body:not(.mobile) #filters#filters .pincl-f-more-panel { left: var(--pincl-more-left, auto); right: auto; }
     /* filtr-b-3 */
 }
-@media (min-width: 992px) and (max-width: 1199.98px) {
+@media (min-width: 769px) and (max-width: 1199.98px) {
     /* ať se tlačítka i řazení vejdou na jeden řádek */
     html:root body.type-category:not(.mobile) #category-header .listItemsTotal { display: none !important; }
     html:root body:not(.mobile) #filters#filters #category-filter-hover { gap: 6px !important; }
@@ -14427,7 +14427,7 @@ html:root body #filters#filters .pincl-price-presets > button.is-current {
     font-weight: 600;
 }
 
-@media (min-width: 992px) {
+@media (min-width: 769px) {
     /* karta ceny se otevírá přes stránku, tlačítko „Cena“ zůstává malé */
     html:root body:not(.mobile) #filters#filters .slider-wrapper.pincl-f-main > .price-filter {
         position: absolute !important;
@@ -14450,24 +14450,24 @@ html:root body #filters#filters .slider-wrapper .slider-header { width: auto !im
 html:root body #filters#filters .pincl-price-presets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 /* cena-kostky-3 */
 /* telefon: cena stojí mimo kartu, rychlé volby pod posuvníkem */
-@media (max-width: 991.98px) {
+@media (max-width: 768.98px) {
     html:root body #filters#filters .slider-wrapper > .pincl-price-presets { margin: 18px 0 6px; padding-top: 0; border-top: 0; }
     html:root body #filters#filters .slider-wrapper > .slider-header { margin-top: 10px !important; }
 }
-@media (min-width: 768px) and (max-width: 991.98px) {
+@media (min-width: 768px) and (max-width: 768.98px) {
     html:root body:not(.mobile) #filters#filters .slider-wrapper:not(.pincl-open) > .pincl-price-presets { display: none !important; }
 }
 /* cena-kostky-4 */
-@media (max-width: 991.98px) {
+@media (max-width: 768.98px) {
     html:root body.mobile #filters#filters .slider-wrapper:not(.is-active):not(.open) > .pincl-price-presets { display: none !important; }
     html:root body.mobile #filters#filters .slider-wrapper > .slider-content { padding: 0 14px !important; }
 }
 /* cena-kostky-5 */
-@media (max-width: 991.98px) {
+@media (max-width: 768.98px) {
     html:root body.mobile #filters#filters .slider-wrapper:not(.is-active):not(.open) > :is(.slider-header, .slider-content) { display: none !important; }
 }
 /* cena-kostky-6 */
-@media (min-width: 768px) and (max-width: 991.98px) {
+@media (min-width: 768px) and (max-width: 768.98px) {
     html:root body:not(.mobile) #filters#filters .slider-wrapper.pincl-open > .slider-content { padding: 0 18px 4px !important; }
 }
 /* cena-kostky-7 */
@@ -14479,7 +14479,7 @@ html:root body #filters#filters .pincl-price-presets { display: grid; grid-templ
    s hlavičkou a tlačítkem „Zobrazit N her“ dole.
    ===================================================================== */
 html:root body #filters#filters > :is(.pincl-fsheet-head, .pincl-fsheet-foot) { display: none !important; }
-@media (max-width: 991.98px) {
+@media (max-width: 768.98px) {
     /* řádek tlačítek */
     html:root body.type-category .category-content-wrapper {
         display: flex !important;
@@ -14761,7 +14761,7 @@ html:root body #filters#filters > :is(.pincl-fsheet-head, .pincl-fsheet-foot) { 
     html:root body #filters-wrapper #filters#filters.visible .param-filter-top:empty { display: none !important; }
 }
 /* tablet: panel zprava, ne přes celou šířku */
-@media (min-width: 640px) and (max-width: 991.98px) {
+@media (min-width: 640px) and (max-width: 768.98px) {
     html:root body #filters-wrapper #filters#filters.visible {
         left: auto !important;
         width: 440px !important;
@@ -14770,7 +14770,7 @@ html:root body #filters#filters > :is(.pincl-fsheet-head, .pincl-fsheet-foot) { 
 }
 
 /* fsheet-3: odstup od „Zobrazit více“, řazení na úzkém telefonu jen s ikonou */
-@media (max-width: 991.98px) {
+@media (max-width: 768.98px) {
     html:root body.type-category .category-content-wrapper .filters-unveil-button-wrapper,
     html:root body.type-category .category-content-wrapper > #category-header { margin-top: 26px !important; }
 }
@@ -14785,7 +14785,7 @@ html:root body #filters#filters > :is(.pincl-fsheet-head, .pincl-fsheet-foot) { 
     html:root body.type-category #category-header .pincl-sort-btn strong { font-size: 14px; }
 }
 /* fsheet-4: zápatí panelu vždy dole, bez dvojitých čar šablony */
-@media (max-width: 991.98px) {
+@media (max-width: 768.98px) {
     html:root body #filters-wrapper #filters#filters.visible { display: flex !important; flex-direction: column !important; }
     html:root body #filters-wrapper #filters#filters.visible > * { flex-shrink: 0; }
     html:root body #filters-wrapper #filters#filters.visible > .pincl-fsheet-foot { margin-top: auto !important; }
@@ -14796,7 +14796,7 @@ html:root body #filters#filters > :is(.pincl-fsheet-head, .pincl-fsheet-foot) { 
     html:root body #filters-wrapper #filters#filters.visible > :last-child:not(.pincl-fsheet-foot) { margin-bottom: 0 !important; }
 }
 /* fsheet-5: zavřené sekce v panelu nic nezabírají; vybrané filtry pod tlačítky */
-@media (max-width: 991.98px) {
+@media (max-width: 768.98px) {
     html:root body #filters-wrapper #filters#filters.visible :is(.filter-section, .slider-wrapper):not(.is-active):not(.open):not(.pincl-open) > :is(form, .param-filter-top, .price-filter, .slider-header, .slider-content, .pincl-price-presets) {
         display: none !important;
     }
@@ -14809,15 +14809,15 @@ html:root body #filters#filters > :is(.pincl-fsheet-head, .pincl-fsheet-foot) { 
     html:root body.type-category .category-content-wrapper .pincl-active-filters-bar:not(.is-visible) { display: none !important; }
 }
 /* fsheet-6: otevřená sekce v panelu bez rámečku */
-@media (max-width: 991.98px) {
+@media (max-width: 768.98px) {
     html:root body #filters-wrapper #filters#filters.visible :is(.filter-section, .slider-wrapper):is(.pincl-open, .is-active, .open) > h4 { border: 0 !important; box-shadow: none !important; background-color: transparent !important; }
 }
 /* fsheet-7: s plnými názvy z administrace se lišta vejde na řádek až od 1440 px – počet položek skrýt do té doby */
-@media (min-width: 992px) and (max-width: 1439.98px) {
+@media (min-width: 769px) and (max-width: 1439.98px) {
     html:root body.type-category:not(.mobile) #category-header .listItemsTotal { display: none !important; }
 }
 /* fsheet-8: skrytý nadpis pro čtečky nesmí dostat plnou šířku; řazení na 320 px */
-@media (max-width: 991.98px) {
+@media (max-width: 768.98px) {
     html:root body.type-category .category-content-wrapper > .sr-only { flex: 0 0 auto !important; width: 1px !important; order: 9; }
 }
 @media (max-width: 374.98px) {
@@ -15123,10 +15123,10 @@ html:root body .pincl-top-carousel .pincl-top-arrow--next svg { transform: rotat
 html:root body .pincl-top-carousel .pincl-top-view.is-start .pincl-top-arrow--prev,
 html:root body .pincl-top-carousel .pincl-top-view.is-end .pincl-top-arrow--next,
 html:root body .pincl-top-carousel .pincl-top-view.no-scroll .pincl-top-arrow { opacity: 0; pointer-events: none; }
-@media (min-width: 992px) and (max-width: 1199.98px) {
+@media (min-width: 769px) and (max-width: 1199.98px) {
     html:root body .pincl-top-carousel #productsTop > .product { flex-basis: calc((100% - 3 * 14px) / 4) !important; }
 }
-@media (max-width: 991.98px) {
+@media (max-width: 768.98px) {
     html:root body .pincl-top-carousel .pincl-top-arrow { display: none !important; }
     html:root body .pincl-top-carousel #productsTop > .product { flex-basis: calc((100% - 2 * 14px) / 3.3) !important; }
 }
@@ -15154,10 +15154,10 @@ html:root body .pincl-top-carousel #productsTop > .product.inactive {
     pointer-events: auto !important;
 }
 /* top-car-3: šířky karet platí i pro dříve schované hry */
-@media (min-width: 992px) and (max-width: 1199.98px) {
+@media (min-width: 769px) and (max-width: 1199.98px) {
     html:root body .pincl-top-carousel #productsTop > .product.product { flex-basis: calc((100% - 3 * 14px) / 4) !important; }
 }
-@media (max-width: 991.98px) {
+@media (max-width: 768.98px) {
     html:root body .pincl-top-carousel #productsTop > .product.product { flex-basis: calc((100% - 2 * 14px) / 3.3) !important; }
 }
 @media (max-width: 575.98px) {
@@ -15500,11 +15500,11 @@ html:root body.type-category #content ul.subcategories.with-image { margin-botto
 html:root body.type-category .category-top .products-top-wrapper { margin: 0 !important; padding: 0 !important; }
 html:root body.type-category .category-top #productsTopHeading { margin: 48px 0 14px !important; padding: 0 !important; }
 html:root body.type-category .category-top .pincl-bestseller-subtitle { margin: 0 auto 20px !important; }
-@media (min-width: 992px) {
+@media (min-width: 769px) {
     html:root body.type-category:not(.mobile) #filters#filters #category-filter-hover { margin-bottom: 0 !important; }
     html:root body.type-category .category-content-wrapper > .filters-wrapper:has(#filters) { margin-bottom: 14px !important; }
 }
-@media (max-width: 991.98px) {
+@media (max-width: 768.98px) {
     html:root body.type-category .category-top #productsTopHeading { margin-top: 36px !important; }
     html:root body.type-category .category-content-wrapper .filters-unveil-button-wrapper,
     html:root body.type-category .category-content-wrapper > #category-header { margin-bottom: 20px !important; }
@@ -15518,8 +15518,9 @@ html:root body #content .listingControls .loadMore__button.loadMore__button::bef
 }
 /* mezery-2: prázdný obal schovaného tlačítka „Zobrazit více“ přidával místo */
 html:root body.type-category .pincl-top-carousel > .button-wrapper { display: none !important; }
-@media (max-width: 991.98px) {
+@media (max-width: 768.98px) {
     html:root body.type-category .category-content-wrapper .filters-unveil-button-wrapper,
     html:root body.type-category .category-content-wrapper > #category-header { margin-top: 22px !important; margin-bottom: 14px !important; }
 }
 /* fsheet-scope-1 */
+/* hranice-769 */

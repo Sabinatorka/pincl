@@ -1291,7 +1291,7 @@
     if (!window.pinclFilterTabletBound) {
         window.pinclFilterTabletBound = true;
         document.addEventListener("click", function (e) {
-            if (window.innerWidth < 768 || window.innerWidth >= 992 || document.body.classList.contains("mobile")) return;
+            if (window.innerWidth < 768 || window.innerWidth >= 769 || document.body.classList.contains("mobile")) return;
             const h4 = e.target.closest && e.target.closest("#filters .filter-section > h4, #filters .slider-wrapper > h4");
             if (!h4) return;
             const sec = h4.parentElement;
@@ -1514,12 +1514,12 @@
         });
     }
 
-    /* Shoptet staví filtry podle šířky jen při načtení (lišta od 992 px, jinak panel
-       s tlačítkem „Filtry“). Když se okno zúží/rozšíří přes 992 px (táhnutí okna,
+    /* Shoptet staví filtry podle šířky jen při načtení (lišta od 769 px, jinak panel
+       s tlačítkem „Filtry“). Když se okno zúží/rozšíří přes 768/769 px (táhnutí okna,
        otočení tabletu), stránku obnovíme, aby měla správnou stavbu. */
     if (!window.pinclBreakpointBound) {
         window.pinclBreakpointBound = true;
-        const wide = function () { return window.innerWidth >= 992; };
+        const wide = function () { return window.innerWidth >= 769; };
         const startWide = wide();
         let bpTimer;
         window.addEventListener("resize", function () {

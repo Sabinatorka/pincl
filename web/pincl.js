@@ -1123,6 +1123,21 @@
         });
     }
 
+    /* Filtr na tabletu (768–991 px, počítačový prohlížeč): šablona tu rozbalí všechny sekce naráz
+       a kliknutí na sekci nic nedělá. Doplňujeme vlastní rozbalování po jedné. */
+    if (!window.pinclFilterTabletBound) {
+        window.pinclFilterTabletBound = true;
+        document.addEventListener("click", function (e) {
+            if (window.innerWidth < 768 || window.innerWidth >= 992 || document.body.classList.contains("mobile")) return;
+            const h4 = e.target.closest && e.target.closest("#filters .filter-section > h4, #filters .slider-wrapper > h4");
+            if (!h4) return;
+            const sec = h4.parentElement;
+            const willOpen = !sec.classList.contains("pincl-open");
+            document.querySelectorAll("#filters .pincl-open").forEach(function (o) { o.classList.remove("pincl-open"); });
+            if (willOpen) sec.classList.add("pincl-open");
+        });
+    }
+
     function runPinclScripts() {
         enhanceHeader();
         enhanceFilters();

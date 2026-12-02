@@ -13785,3 +13785,29 @@ html:root body #filters#filters :is(.filter-section, .slider-wrapper) > h4 > spa
     display: block !important;
     justify-content: flex-start !important;
 }
+/* Tablet s počítačovým prohlížečem: sekce zavřené, rozbalí se po kliknutí (pincl.js) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    html:root body:not(.mobile) #filters#filters :is(.filter-section, .slider-wrapper):not(.pincl-open) > :is(form, .param-filter-top, .price-filter) {
+        display: none !important;
+    }
+    html:root body:not(.mobile) #filters#filters :is(.filter-section, .slider-wrapper).pincl-open > :is(form, .param-filter-top, .price-filter) {
+        display: block !important;
+        position: static !important;
+        top: auto !important;
+        margin-top: 6px !important;
+    }
+    html:root body:not(.mobile) #filters#filters :is(.filter-section, .slider-wrapper).pincl-open > h4 {
+        border-color: var(--pincl-petrol) !important;
+        box-shadow: 0 0 0 3px #E6F4F5 !important;
+    }
+    html:root body:not(.mobile) #filters#filters :is(.filter-section, .slider-wrapper).pincl-open > h4::after {
+        transform: rotate(-135deg) !important;
+        margin-top: -2px !important;
+    }
+    html:root body:not(.mobile) #filters#filters .slider-wrapper .slider-header {
+        position: static !important;
+        display: flex !important;
+        justify-content: space-between;
+        margin: 0 0 10px !important;
+    }
+}

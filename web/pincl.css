@@ -15516,3 +15516,9 @@ html:root body #content .listingControls .loadMore__button.loadMore__button::bef
     font-size: 0 !important;
     flex: 0 0 22px;
 }
+/* mezery-2: prázdný obal schovaného tlačítka „Zobrazit více“ přidával místo */
+html:root body.type-category .pincl-top-carousel > .button-wrapper { display: none !important; }
+@media (max-width: 991.98px) {
+    html:root body.type-category .category-content-wrapper .filters-unveil-button-wrapper,
+    html:root body.type-category .category-content-wrapper > #category-header { margin-top: 22px !important; margin-bottom: 14px !important; }
+}

@@ -13707,3 +13707,5 @@ html:root body #filters #category-filter-hover .slider-header span {
     border-radius: 10px !important;
     font-weight: 500 !important;
 }
+html:root body #filters #category-filter-hover .pincl-diff-meeples { gap: 3px !important; }
+html:root body #filters #category-filter-hover .pincl-diff-meeples svg { width: 13px !important; height: 18px !important; display: block; }

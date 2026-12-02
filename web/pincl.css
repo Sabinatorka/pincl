@@ -14018,3 +14018,4 @@ html:root body #filters#filters .pincl-f-more-btn { display: none; }
     }
     html:root body:not(.mobile) #filters#filters .pincl-diff-name { white-space: nowrap; }
 }
+html:root body #filters#filters .pincl-fcount { text-transform: none !important; letter-spacing: 0 !important; font-family: 'Poppins', Arial, sans-serif !important; }

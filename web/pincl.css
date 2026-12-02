@@ -14298,3 +14298,8 @@ html:root body.type-category .pincl-clear-filters-icon { display: none; }
         white-space: nowrap;
     }
 }
+@media (min-width: 992px) {
+    /* hodnoty jsou ve štítcích pod lištou, v tlačítku stačí barva */
+    html:root body:not(.mobile) #filters#filters .pincl-f-main > h4 .pincl-fcount { display: none !important; }
+    /* filtr-b-2 */
+}

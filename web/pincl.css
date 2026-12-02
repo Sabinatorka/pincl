@@ -14303,3 +14303,8 @@ html:root body.type-category .pincl-clear-filters-icon { display: none; }
     html:root body:not(.mobile) #filters#filters .pincl-f-main > h4 .pincl-fcount { display: none !important; }
     /* filtr-b-2 */
 }
+@media (min-width: 992px) {
+    /* panel „Další“ začíná pod tlačítkem (pozici dopočítá skript) */
+    html:root body:not(.mobile) #filters#filters .pincl-f-more-panel { left: var(--pincl-more-left, auto); right: auto; }
+    /* filtr-b-3 */
+}

@@ -1188,6 +1188,7 @@
             more.className = "pincl-f-more-btn";
             more.addEventListener("click", function () {
                 const open = !host.classList.contains("pincl-more-open");
+                host.style.setProperty("--pincl-more-left", more.offsetLeft + "px");
                 host.classList.toggle("pincl-more-open", open);
                 more.setAttribute("aria-expanded", open ? "true" : "false");
             });

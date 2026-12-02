@@ -1430,6 +1430,32 @@
         }
     }
 
+    /* Spodek výpisu: pod „Načíst další“ ukazatel „Zobrazeno 20 z 94 her“ */
+    function enhanceListingControls() {
+        const lc = document.querySelector(".listingControls");
+        if (!lc) return;
+        const totalEl = lc.querySelector(".itemsTotal strong");
+        const total = totalEl ? parseInt(totalEl.textContent.replace(/\s/g, ""), 10) : NaN;
+        const shown = document.querySelectorAll("#products > .product").length;
+        let prog = lc.querySelector(".pincl-list-progress");
+        if (isNaN(total) || !shown || total <= 0) { if (prog) prog.remove(); return; }
+        if (!prog) {
+            prog = document.createElement("div");
+            prog.className = "pincl-list-progress";
+            prog.innerHTML = '<span class="pincl-list-progress-text"></span><span class="pincl-list-progress-bar"><i></i></span>';
+            const lm = lc.querySelector(".loadMore");
+            if (lm) lm.insertAdjacentElement("afterend", prog); else lc.insertBefore(prog, lc.firstChild);
+        }
+        const page = (location.pathname.match(/strana-(\d+)/) || [0, 1])[1];
+        const from = (parseInt(page, 10) - 1) * 20;
+        const upto = Math.min(total, from + shown);
+        const t = (from ? "Zobrazeno " + (from + 1) + "–" + upto : "Zobrazeno " + upto) + " z " + total + "\u00a0" + pinclHerWordGen(total);
+        const txt = prog.querySelector(".pincl-list-progress-text");
+        if (txt.textContent !== t) txt.textContent = t;
+        prog.querySelector("i").style.width = Math.round(upto / total * 100) + "%";
+    }
+    function pinclHerWordGen(n) { return n === 1 ? "hry" : "her"; }
+
     /* Telefon a tablet (do 991 px): filtr jako panel přes obrazovku
        s hlavičkou „Filtry ×“ a tlačítkem „Zobrazit N her“ dole.
        Otevírá a zavírá ho dál tlačítko šablony (.unveil-button). */
@@ -1510,6 +1536,7 @@
         enhanceFilterSheet();
         enhancePriceHist();
         enhanceTopCarousel();
+        enhanceListingControls();
     }
 
 

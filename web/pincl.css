@@ -15473,3 +15473,66 @@ html:root body.type-category #content ul.subcategories.with-image > li > a:hover
 @media (min-width: 1200px) {
     html:root body.type-category #content ul.subcategories.with-image { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 }
+
+/* =====================================================================
+   PINČL – FILTR NIC NENAŠEL                                    [prazdno-1]
+   ===================================================================== */
+html:root body #content .empty-content-category.pincl-empty-filter {
+    margin: 24px 0 40px !important;
+    padding: 0 !important;
+    background: none !important;
+    border: 0 !important;
+}
+html:root body #content .empty-content-category.pincl-empty-filter::before,
+html:root body #content .empty-content-category.pincl-empty-filter::after { content: none !important; display: none !important; }
+html:root body #content .pincl-empty {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 36px 28px 34px;
+    border: 1.5px dashed #CFE3E5;
+    border-radius: 22px;
+    background: #F7FBFB;
+    text-align: center;
+    font-family: 'Poppins', Arial, sans-serif;
+}
+html:root body #content .pincl-empty-figs { display: flex; justify-content: center; align-items: flex-end; gap: 6px; margin-bottom: 16px; }
+html:root body #content .pincl-empty-figs svg { width: 34px; height: 34px; fill: var(--pincl-petrol); }
+html:root body #content .pincl-empty-figs svg:nth-child(2) { width: 42px; height: 42px; fill: #FFC629; transform: rotate(-14deg) translateY(-4px); }
+html:root body #content .pincl-empty-figs svg:nth-child(3) { fill: #E2156B; transform: rotate(90deg) translate(6px, -2px); }
+html:root body #content .pincl-empty h2 {
+    margin: 0 0 8px !important;
+    color: #1D3436 !important;
+    font-family: 'Poppins', Arial, sans-serif !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.01em;
+    text-transform: none !important;
+}
+html:root body #content .pincl-empty p { margin: 0 auto 20px !important; max-width: 420px; color: #5B6B6C; font-size: 14px; line-height: 1.6; }
+html:root body #content .pincl-empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+html:root body #content .pincl-empty-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 46px;
+    padding: 0 22px;
+    border: 2px solid var(--pincl-petrol);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--pincl-petrol-dark) !important;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none !important;
+    transition: background-color .18s ease, color .18s ease, transform .18s ease;
+}
+html:root body #content .pincl-empty-btn:hover { transform: translateY(-2px); }
+html:root body #content .pincl-empty-btn--main { background: var(--pincl-petrol); color: #fff !important; }
+html:root body #content .pincl-empty-btn--main:hover { background: var(--pincl-petrol-dark); }
+@media (max-width: 575.98px) {
+    html:root body #content .pincl-empty { padding: 28px 18px; }
+    html:root body #content .pincl-empty h2 { font-size: 19px !important; }
+    html:root body #content .pincl-empty-btn { width: 100%; }
+}

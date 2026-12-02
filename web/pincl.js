@@ -1458,6 +1458,31 @@
     }
     function pinclHerWordGen(n) { return n === 1 ? "hry" : "her"; }
 
+    /* Filtr nic nenašel: Shoptet píše „Produkty v této kategorii teprve připravujeme“,
+       i když hry jen schovává filtr. Nahrazujeme vlastním hlášením s figurkou. */
+    const PINCL_EMPTY_MEEPLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a4 4 0 0 1 4 4c0 1.2-.5 2.2-1.3 2.9 2.6.6 6.3 1.8 6.3 3.6 0 1.2-1.6 1.6-3.3 1.6l2.3 6.9c.2.6-.2 1-.8 1h-4.7L12 17.6 9.5 22H4.8c-.6 0-1-.4-.8-1l2.3-6.9C4.6 14.1 3 13.7 3 12.5c0-1.8 3.7-3 6.3-3.6A4 4 0 0 1 12 2z"/></svg>';
+    function enhanceEmptyFilter() {
+        const box = document.querySelector(".empty-content-category");
+        if (!box || box.querySelector(".pincl-empty")) return;
+        const q = new URLSearchParams(location.search);
+        const filtered = [...q.keys()].some(function (k) { return /^(pv|priceMin|priceMax|dd|stock|manufacturerId|pr)/.test(k); }) ||
+            !!document.querySelector(".pincl-active-filters-bar.is-visible");
+        if (!filtered) return;
+        const clear = document.querySelector(".pincl-clear-filters-link");
+        const href = clear ? clear.getAttribute("href") : location.pathname;
+        box.classList.add("pincl-empty-filter");
+        box.innerHTML =
+            '<div class="pincl-empty">' +
+                '<div class="pincl-empty-figs">' + PINCL_EMPTY_MEEPLE + PINCL_EMPTY_MEEPLE + PINCL_EMPTY_MEEPLE + "</div>" +
+                "<h2>Takovou hru tu zatím nemáme</h2>" +
+                "<p>Zkus ubrat některý filtr nebo rozšířit cenu. Nebo nám napiš, co hledáš, a vybereme spolu.</p>" +
+                '<div class="pincl-empty-actions">' +
+                    '<a class="pincl-empty-btn pincl-empty-btn--main" href="' + escapeHtml(href) + '">Zrušit všechny filtry</a>' +
+                    '<a class="pincl-empty-btn" href="/kontakty/">Napsat nám</a>' +
+                "</div>" +
+            "</div>";
+    }
+
     /* Telefon a tablet (do 991 px): filtr jako panel přes obrazovku
        s hlavičkou „Filtry ×“ a tlačítkem „Zobrazit N her“ dole.
        Otevírá a zavírá ho dál tlačítko šablony (.unveil-button). */
@@ -1539,6 +1564,7 @@
         enhancePriceHist();
         enhanceTopCarousel();
         enhanceListingControls();
+        enhanceEmptyFilter();
     }
 
 

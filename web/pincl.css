@@ -13659,3 +13659,11 @@ html:root body #filters #category-filter-hover .filter-total-count {
     color: var(--pincl-text) !important;
     text-transform: none !important;
 }
+html:root body #filters #category-filter-hover .pincl-f-num fieldset > div {
+    width: auto !important;
+    flex: 0 0 auto !important;
+    float: none !important;
+}
+html:root body #filters #category-filter-hover .pincl-f-num label.filter-label {
+    width: auto !important;
+}

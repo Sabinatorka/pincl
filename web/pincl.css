@@ -15143,3 +15143,13 @@ html:root body .pincl-top-carousel .pincl-top-view.no-scroll .pincl-top-arrow { 
     html:root body .pincl-top-carousel .pincl-top-arrow--prev { left: -6px; }
     html:root body .pincl-top-carousel .pincl-top-arrow--next { right: -6px; }
 }
+/* top-car-2: šablona schované hry zmenšuje na nulu a vyjímá z řádku */
+html:root body .pincl-top-carousel #productsTop > .product,
+html:root body .pincl-top-carousel #productsTop > .product.inactive {
+    position: relative !important;
+    transform: none !important;
+    overflow: visible !important;
+    left: auto !important;
+    top: auto !important;
+    pointer-events: auto !important;
+}

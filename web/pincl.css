@@ -14795,3 +14795,16 @@ html:root body #filters#filters > :is(.pincl-fsheet-head, .pincl-fsheet-foot) { 
     html:root body #filters#filters.visible :is(.filter-section, .slider-wrapper)::after { display: none !important; }
     html:root body #filters#filters.visible > :last-child:not(.pincl-fsheet-foot) { margin-bottom: 0 !important; }
 }
+/* fsheet-5: zavřené sekce v panelu nic nezabírají; vybrané filtry pod tlačítky */
+@media (max-width: 991.98px) {
+    html:root body #filters#filters.visible :is(.filter-section, .slider-wrapper):not(.is-active):not(.open):not(.pincl-open) > :is(form, .param-filter-top, .price-filter, .slider-header, .slider-content, .pincl-price-presets) {
+        display: none !important;
+    }
+    html:root body.type-category .category-content-wrapper .pincl-active-filters-bar {
+        order: 3 !important;
+        flex: 0 0 100% !important;
+        width: 100% !important;
+        margin: -4px 0 14px !important;
+    }
+    html:root body.type-category .category-content-wrapper .pincl-active-filters-bar:not(.is-visible) { display: none !important; }
+}

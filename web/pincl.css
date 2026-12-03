@@ -15504,3 +15504,16 @@ html:root body.type-category .pincl-top-carousel > .button-wrapper { display: no
 /* hranice-769 */
 
 /* uvod-kat-1 */
+
+/* =====================================================================
+   PINČL – SCHOVANÁ HLAVIČKA BEZ PRÁZDNÉHO MÍSTA                 [hlavicka-1]
+   Šablona hlavičku při posouvání dolů schovává posunem nahoru (transform).
+   Naše hlavička je lepivá (sticky), takže po posunu zůstalo její místo
+   prázdné. Místo posunu jí dáváme záporné „top“ – odjede se stránkou
+   a při posouvání nahoru se zase vrátí.
+   ===================================================================== */
+#header { transition: top .25s ease; }
+html:root body.is-header-hidden #header {
+    transform: none !important;
+    top: -320px !important;
+}

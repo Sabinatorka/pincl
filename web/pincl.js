@@ -1484,16 +1484,16 @@
             '<div class="pincl-empty__crew" aria-hidden="true">' + crew + '</div>' +
             '<span class="pincl-empty__badge">Připravujeme</span>' +
             '<h2 class="pincl-empty__title">Tuhle poličku teprve doplňujeme</h2>' +
-            '<p class="pincl-empty__text">Pinčlíci tu zrovna montují, vybalují a&nbsp;chystají nové poklady. Mezitím mrkni, co už na tebe čeká jinde.</p>' +
+            '<p class="pincl-empty__text">Pinčlíci zrovna vybalují krabice a&nbsp;chystají sem nové poklady. Mezitím mrkni, co už na tebe čeká jinde.</p>' +
             '<ul class="subcategories with-image pincl-empty__tiles"></ul>' +
             '<p class="pincl-empty__back"></p>';
         const backWrap = box.querySelector(".pincl-empty__back");
-        if (back) {
-            back.classList.add("pincl-empty__btn");
-            backWrap.appendChild(back);
-        } else {
-            backWrap.innerHTML = '<a href="/" class="btn btn-default pincl-empty__btn">Zpět do obchodu</a>';
-        }
+        /* tlačítko jako „Přejít na PinčloBLOG“ na úvodní stránce, šipka doleva */
+        const backHref = back ? back.getAttribute("href") : "/";
+        backWrap.innerHTML =
+            '<a href="' + backHref + '" class="pincl-empty__btn">' +
+                '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>' +
+                'Zpět do obchodu</a>';
 
         const list = box.querySelector(".pincl-empty__tiles");
         const tile = function (href, img, text) {
@@ -1504,10 +1504,10 @@
         };
         const fallback = function () {
             list.innerHTML = [
-                ["/spolecenske-deskove-hry/", svgIco('<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.3" class="f"/><circle cx="15" cy="15" r="1.3" class="f"/><circle cx="15" cy="9" r="1.3" class="f"/><circle cx="9" cy="15" r="1.3" class="f"/>'), "Společenské deskové hry"],
+                ["/spolecenske-deskove-hry/", svgIco('<path d="M12 3a3 3 0 0 1 3 3c0 .9-.4 1.7-1 2.2 2.6.4 6 1.6 6 3.3 0 1-1.6 1.4-3.3 1.3l2.3 6.2c.2.5-.2 1-.7 1h-3.4L12 16.5 9.1 20H5.7c-.5 0-.9-.5-.7-1l2.3-6.2C5.6 12.9 4 12.5 4 11.5c0-1.7 3.4-2.9 6-3.3-.6-.5-1-1.3-1-2.2a3 3 0 0 1 3-3z"/>'), "Společenské deskové hry"],
                 ["/detske-hry/", '<img src="https://cdn.myshoptet.com/usr/www.pincl.cz/user/categories/thumb/kids.svg" alt="" width="140" height="100">', "Dětské hry"],
                 ["/larp/", svgIco('<path d="M19 5l-9 9M5 19l3-3M7 13l4 4M19 5h-3M19 5v3"/>'), "LARP a cosplay"],
-                ["/knihy/", '<img src="https://cdn.myshoptet.com/usr/www.pincl.cz/user/categories/thumb/noun-notebook-4428377-d14b4b.svg" alt="" width="140" height="100">', "Knihy"]
+                ["/knihy/", svgIco('<path d="M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1V19c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6.5V20"/>'), "Knihy"]
             ].filter(function (l) { return here.indexOf(l[0]) !== 0; })
              .map(function (l) { return tile(l[0], l[1], l[2]); }).join("");
         };

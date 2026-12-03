@@ -16716,3 +16716,13 @@ html:root body.ordering-process #content .next-step .next-step-forward *,
 html:root body.ordering-process #content .next-step .next-step-forward::before,
 html:root body.ordering-process #content .next-step .next-step-forward::after { color: var(--pincl-text) !important; }
 html:root body.ordering-process #content .next-step .next-step-finish .order-button-text { font-weight: 850 !important; }
+/* objednavka-10: kroky přes celou šířku sloupce; dodávka (znak písma) ve své velikosti */
+html:root body.ordering-process #content ol.cart-header li.step,
+html:root body.ordering-process #content ol.cart-header li.step:last-child { width: auto !important; max-width: none !important; }
+html:root body.ordering-process #content .delivery-time::before {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    height: auto !important;
+    font-size: 26px !important;
+    line-height: 1 !important;
+}

@@ -15733,10 +15733,16 @@ html:root body #content .pincl-empty a.pincl-empty__btn:focus-visible { backgrou
    skript nedoběhl, po 3 s se původní obsah stejně ukáže. */
 html:root body #content .empty-content-category:not(.pincl-empty) {
     visibility: hidden;
-    min-height: 420px;
-    animation: pincl-empty-reveal 0s linear 3s forwards;
+    box-sizing: border-box;
+    height: 408px;
+    margin: 0 auto 64px !important;
+    padding: 0 !important;
+    overflow: hidden;
+    animation: pincl-reveal 0s linear 3s forwards;
 }
-@keyframes pincl-empty-reveal { to { visibility: visible; } }
+@media (max-width: 767px) {
+    html:root body #content .empty-content-category:not(.pincl-empty) { height: 500px; margin-bottom: 44px !important; }
+}
 /* Dlaždice sousedních kategorií se načítají – místo drží, ale nic neukazují */
 html:root body.type-category #content .pincl-empty ul.pincl-empty__tiles.is-loading {
     display: grid !important;
@@ -15748,7 +15754,7 @@ html:root body.type-category #content .pincl-empty ul.pincl-empty__tiles.is-load
 }
 
 /* ====================================================================
-   PINČL – BEZ PROBLIKNUTÍ PŘI NAČTENÍ (bez-bliku-3)
+   PINČL – BEZ PROBLIKNUTÍ PŘI NAČTENÍ (bez-bliku-4)
 
    Prohlížeč vykreslí stránku dřív, než doběhne pincl.js. Části, které
    skript přestavuje, jsou do té doby neviditelné (místo zůstává), aby
@@ -15762,7 +15768,8 @@ html:not(.pincl-ready) .responsive-tools,
 html:not(.pincl-ready) body.type-index #content .benefitBanner__picture,
 html:not(.pincl-ready) body.type-index #content > :not(.footer-banners):not(.banners-row):not(.benefitBanner):not(.banners-benefits-block),
 html:not(.pincl-ready) body.type-category .category-top .products-top-wrapper,
-html:not(.pincl-ready) body.type-category .category-content-wrapper {
+html:not(.pincl-ready) body.type-category .category-content-wrapper,
+html:not(.pincl-ready) #p-detail-tabs a[href="#productDiscussion"] {
     visibility: hidden;
     animation: pincl-reveal 0s linear 3s forwards;
 }

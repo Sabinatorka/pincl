@@ -16809,3 +16809,60 @@ html:root body.ordering-process #content ol.cart-header li.step.step-3:not(.acti
 }
 html:root body.ordering-process #content ol.cart-header li.step.active > *,
 html:root body.ordering-process #content ol.cart-header li.step.active > * > span { color: var(--pincl-text) !important; }
+
+/* ====================================================================
+   PINČL – VYBRANÁ DOPRAVA/PLATBA (objednavka-12)
+   - vybraná možnost jen s jedním rámečkem (štítek uvnitř měl vlastní)
+   - „Vybrat jiný druh dopravy/platby“ jako nenápadný odkaz uvnitř karty
+     se šipkou, ne jako druhé tlačítko přečnívající přes okraj
+   ==================================================================== */
+html:root body.ordering-process:not(.in-kosik) #content .shipping-billing-table .radio-wrapper > label {
+    border: 0 !important;
+    border-radius: 14px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+}
+html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-unselected-options:not(.js-hidden) {
+    float: none !important;
+    position: static !important;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    width: auto !important;
+    height: auto !important;
+    margin: 14px 0 0 2px !important;
+    padding: 4px 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    color: var(--pincl-petrol-dark) !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    text-decoration: underline;
+    text-decoration-color: rgba(15, 126, 134, .35);
+    text-underline-offset: 4px;
+    cursor: pointer;
+    transform: none !important;
+}
+html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-unselected-options:not(.js-hidden)::after {
+    content: "" !important;
+    display: inline-block !important;
+    position: static !important;
+    width: 7px !important;
+    height: 7px !important;
+    margin: -3px 0 0 2px !important;
+    border: solid currentColor !important;
+    border-width: 0 2px 2px 0 !important;
+    background: none !important;
+    transform: rotate(45deg) !important;
+}
+html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-unselected-options:not(.js-hidden):hover {
+    color: var(--pincl-red) !important;
+    text-decoration-color: currentColor;
+    background: none !important;
+}
+html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-unselected-options:not(.js-hidden)::before { content: none !important; display: none !important; }

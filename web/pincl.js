@@ -1559,6 +1559,40 @@
         }).catch(function () { done(null); });
     }
 
+    /* PINČL – PRÁZDNÝ KOŠÍK („Košík je prázdný. Naplňte ho radostí!“)
+       Stejný styl jako prázdná kategorie: pinčlíci s nákupem (kostka, knížka,
+       balík, meč), štítek, nadpis, text, 3 dlaždice hlavních kategorií
+       a tlačítko Zpět do obchodu. Vzhled v pincl.css (KOŠÍK). */
+    function enhanceEmptyCart() {
+        const box = document.querySelector("body.in-kosik .cart-inner.cart-empty");
+        if (!box || box.classList.contains("pincl-empty")) return;
+        const svgIco = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; };
+        const tiles = [
+            ["/spolecenske-deskove-hry/", svgIco('<path d="M12 3a3 3 0 0 1 3 3c0 .9-.4 1.7-1 2.2 2.6.4 6 1.6 6 3.3 0 1-1.6 1.4-3.3 1.3l2.3 6.2c.2.5-.2 1-.7 1h-3.4L12 16.5 9.1 20H5.7c-.5 0-.9-.5-.7-1l2.3-6.2C5.6 12.9 4 12.5 4 11.5c0-1.7 3.4-2.9 6-3.3-.6-.5-1-1.3-1-2.2a3 3 0 0 1 3-3z"/>'), "Společenské deskové hry"],
+            ["/larp/", svgIco('<path d="M19 5l-9 9M5 19l3-3M7 13l4 4M19 5h-3M19 5v3"/>'), "LARP a cosplay"],
+            ["/knihy/", svgIco('<path d="M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1V19c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6.5V20"/>'), "Knihy"]
+        ];
+        const crew =
+            pinclBuddySvg("#E8584A", "#B83E33", "dice") +
+            pinclBuddySvg("#FFBB00", "#D39A00", "book") +
+            pinclBuddySvg("#149DA8", "#0F7E86", "parcel") +
+            pinclBuddySvg("#2E8FD0", "#1F6FA6", "sword");
+        box.classList.add("pincl-empty", "pincl-empty--cart");
+        box.innerHTML =
+            '<div class="pincl-empty__crew" aria-hidden="true">' + crew + '</div>' +
+            '<span class="pincl-empty__badge">Košík</span>' +
+            '<h2 class="pincl-empty__title">Košík je zatím prázdný</h2>' +
+            '<p class="pincl-empty__text">Pinčlíci už mají nachystané ruce. Naplň košík radostí – mrkni na deskovky, knížky nebo výbavu na LARP.</p>' +
+            '<ul class="subcategories with-image pincl-empty__tiles">' +
+                tiles.map(function (l) {
+                    return '<li><a href="' + l[0] + '"><span class="image">' + l[1] + '</span><span class="text">' + l[2] + '</span></a></li>';
+                }).join("") +
+            '</ul>' +
+            '<p class="pincl-empty__back"><a href="/" class="pincl-empty__btn">' +
+                '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>' +
+                'Zpět do obchodu</a></p>';
+    }
+
     function enhanceListingControls() {
         const lc = document.querySelector(".listingControls");
         if (!lc) return;
@@ -1687,6 +1721,7 @@
         enhanceTopCarousel();
         enhanceListingControls();
         enhanceEmptyCategory();
+        enhanceEmptyCart();
         /* hotovo – pincl.css přestane skrývat části, které skript přestavuje (bez probliknutí) */
         document.documentElement.classList.add("pincl-ready");
     }

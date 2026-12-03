@@ -16866,3 +16866,4 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
     background: none !important;
 }
 html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-unselected-options:not(.js-hidden)::before { content: none !important; display: none !important; }
+html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-unselected-options:not(.js-hidden) { margin-top: 2px !important; }

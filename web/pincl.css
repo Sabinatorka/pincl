@@ -16598,3 +16598,6 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box h2.order-icon { 
     html:root body.ordering-process:not(.in-kosik) #content .shipping-billing-table .payment-logo { grid-area: auto !important; width: auto !important; padding: 0 !important; margin: 0 !important; }
     html:root body.ordering-process:not(.in-kosik) #content .shipping-billing-table .payment-logo img { max-width: 64px !important; max-height: 28px !important; width: auto !important; height: auto !important; }
 }
+/* skrytý přepínač „Vybrat jiný druh…“ nechával pod kartou prázdné místo */
+html:root body.ordering-process #content .cart-toggle-unselected-options.js-hidden { display: none !important; }
+html:root body.ordering-process:not(.in-kosik) #content .co-box .shipping-billing-table .radio-wrapper:last-child { margin-bottom: 0 !important; }

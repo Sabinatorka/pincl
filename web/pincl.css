@@ -16177,3 +16177,48 @@ html:not(.pincl-ready) body.in-kosik .cart-inner.cart-empty ~ .text-center {
     visibility: hidden;
     animation: pincl-reveal 0s linear 3s forwards;
 }
+/* kosik-2: silnější pravidla tam, kde měla šablona přednost */
+html:root body.in-kosik #content .cart-table span.quantity { width: auto !important; gap: 0; }
+html:root body.in-kosik #content .cart-table span.quantity > button {
+    position: static !important;
+    inset: auto !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 32px;
+    padding: 0 !important;
+}
+html:root body.in-kosik #content .cart-table span.quantity > button.decrease { order: 0; }
+html:root body.in-kosik #content .cart-table span.quantity > label { order: 1; display: block !important; margin: 0 !important; }
+html:root body.in-kosik #content .cart-table span.quantity > button.increase { order: 2; }
+html:root body.in-kosik #content .cart-table span.quantity > button::before { position: absolute !important; inset: 0 !important; width: auto !important; height: auto !important; }
+html:root body.in-kosik #content .cart-table span.quantity > button { position: relative !important; }
+html:root body.in-kosik #content ol.cart-header li.step:not(.active) > * > span::before {
+    background: #fff !important;
+    border-color: #E2E8E8 !important;
+    color: var(--pincl-muted) !important;
+    top: 0 !important;
+}
+html:root body.in-kosik #content ol.cart-header li.step.active > * > span::before { top: 0 !important; }
+html:root body.in-kosik #content .next-step a.btn.next-step-back {
+    border: 2px solid #149DA8 !important;
+    color: #0F7E86 !important;
+    font-size: 12px !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+}
+html:root body.in-kosik #content .next-step a.btn.next-step-back span { font-size: inherit !important; text-transform: inherit !important; letter-spacing: inherit !important; color: inherit !important; }
+html:root body.in-kosik #content .next-step a.btn.next-step-back:hover { background: #149DA8 !important; color: #fff !important; }
+html:root body.in-kosik #content .delivery-time { position: relative; padding: 10px 18px 10px 14px !important; }
+html:root body.in-kosik #content .delivery-time::before {
+    position: static !important;
+    flex: 0 0 26px;
+    width: 26px !important;
+    height: 26px !important;
+    margin: 0 4px 0 0 !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    -webkit-mask-size: contain !important;
+    mask-size: contain !important;
+}

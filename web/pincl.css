@@ -16264,6 +16264,7 @@ html:root body.ordering-process:not(.in-kosik) #content #checkoutSidebar .cart-c
 }
 /* karty vlevo */
 html:root body.ordering-process:not(.in-kosik) #content fieldset.co-box,
+html:root body.ordering-process:not(.in-kosik) #content div.co-box.co-billing-address,
 html:root body.ordering-process:not(.in-kosik) #content .co-box.co-delivery-method,
 html:root body.ordering-process:not(.in-kosik) #content .co-box.co-payment-method {
     display: block;
@@ -16275,7 +16276,11 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box.co-payment-metho
     border-radius: 20px !important;
     box-shadow: none !important;
 }
+html:root body.ordering-process:not(.in-kosik) #content .co-billing-address > fieldset {
+    margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important;
+}
 html:root body.ordering-process:not(.in-kosik) #content .co-box h2 {
+    background: none !important;
     margin: 0 0 18px !important;
     padding: 0 0 0 40px !important;
     color: var(--pincl-text) !important;
@@ -16360,6 +16365,7 @@ html:root body.ordering-process:not(.in-kosik) #content #checkoutContent .form-c
 html:root body.ordering-process:not(.in-kosik) #content #checkoutContent .phone-combined-input {
     border-radius: 12px !important;
 }
+html:root body.ordering-process:not(.in-kosik) #content .co-contact-information .form-group:not(.smart-label-wrapper) { text-align: left !important; justify-content: flex-start !important; }
 /* zaškrtávátka pod formulářem: normální text, ne malá písmena */
 html:root body.ordering-process:not(.in-kosik) #content #checkoutContent label.whole-width {
     color: var(--pincl-text) !important;
@@ -16543,6 +16549,7 @@ html:root body.ordering-process #content .next-step .next-step-finish .order-but
 html:root body.ordering-process #content .next-step .next-step-finish .order-button-suffix { font-size: 12px !important; font-weight: 500 !important; color: inherit !important; text-transform: none !important; line-height: 1.2; }
 @media (max-width: 767px) {
     html:root body.ordering-process:not(.in-kosik) #content fieldset.co-box,
+    html:root body.ordering-process:not(.in-kosik) #content div.co-box.co-billing-address,
     html:root body.ordering-process:not(.in-kosik) #content .co-box.co-delivery-method,
     html:root body.ordering-process:not(.in-kosik) #content .co-box.co-payment-method { padding: 20px 16px 18px !important; border-radius: 18px !important; }
     html:root body.ordering-process:not(.in-kosik) #content .co-box h2 { font-size: 19px !important; padding-left: 34px !important; }

@@ -16614,3 +16614,105 @@ html:not(.pincl-ready) body.ordering-process:not(.in-kosik) .shipping-billing-ta
     visibility: hidden;
     animation: pincl-reveal 0s linear 3s forwards;
 }
+
+/* ====================================================================
+   PINČL – OBJEDNÁVKA: ÚPRAVY PODLE SABINY (objednavka-9)
+   - kroky: vždy tři stejně široké sloupce, kolečko nad popiskem,
+     linky stejně dlouhé; tyrkysová jen linka za hotovým krokem
+   - fotka v košíku bez rámečku
+   - dodávka u „Doručení možné do“ s větší mezerou
+   - žlutá tlačítka jako „Do košíku“ v detailu produktu
+   ==================================================================== */
+html:root body.ordering-process #content ol.cart-header {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    margin: 8px 0 26px !important;
+}
+html:root body.ordering-process #content ol.cart-header li.step,
+html:root body.ordering-process #content ol.cart-header li.step:last-child {
+    position: relative;
+    display: flex !important;
+    justify-content: center;
+    flex: none;
+    min-width: 0;
+}
+html:root body.ordering-process #content ol.cart-header li.step:not(:last-child)::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    top: 15px;
+    left: calc(50% + 26px);
+    right: calc(-50% + 26px);
+    height: 2px;
+    margin: 0 !important;
+    background: #E2E8E8 !important;
+    border-radius: 2px;
+}
+html:root body.ordering-process #content ol.cart-header li.step.completed:not(:last-child)::after {
+    background: var(--pincl-petrol) !important;
+}
+html:root body.ordering-process #content ol.cart-header li.step > strong,
+html:root body.ordering-process #content ol.cart-header li.step > a { justify-content: center; white-space: normal; }
+html:root body.ordering-process #content ol.cart-header li.step > * > span {
+    display: inline-flex !important;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+    white-space: normal;
+}
+html:root body.ordering-process #content ol.cart-header li.step > * > span::before { margin: 0 !important; }
+/* hotový krok: tyrkysový obrys a číslo */
+html:root body.ordering-process #content ol.cart-header li.step.completed > * > span::before {
+    background: #fff !important;
+    border-color: var(--pincl-petrol) !important;
+    color: var(--pincl-petrol-dark) !important;
+}
+html:root body.ordering-process #content ol.cart-header li.step.completed > a { color: var(--pincl-petrol-dark) !important; }
+@media (min-width: 992px) {
+    html:root body.ordering-process #content ol.cart-header li.step > * > span,
+    html:root body.ordering-process #content ol.cart-header li.step > * { font-size: 14px !important; }
+}
+
+/* fotka bez rámečku */
+html:root body.ordering-process .cart-table .cart-p-image a {
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+}
+
+/* dodávka dál od textu */
+html:root body.ordering-process #content .delivery-time { gap: 0 !important; padding: 10px 20px 10px 16px !important; }
+html:root body.ordering-process #content .delivery-time::before { margin: 0 12px 0 0 !important; }
+
+/* žlutá tlačítka = „Do košíku“ v detailu produktu */
+html:root body.ordering-process #content .next-step .next-step-forward,
+html:root body.ordering-process #content .next-step .next-step-finish {
+    min-height: 54px !important;
+    border: 2px solid var(--pincl-yellow) !important;
+    border-radius: 18px !important;
+    background: var(--pincl-yellow) !important;
+    box-shadow: 0 9px 22px rgba(30, 30, 30, 0.06) !important;
+    color: var(--pincl-text) !important;
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 850 !important;
+    transition: transform .22s ease, box-shadow .22s ease, background-color .22s ease, border-color .22s ease !important;
+}
+html:root body.ordering-process #content .next-step .next-step-forward { height: 54px !important; }
+html:root body.ordering-process #content .next-step .next-step-forward:hover,
+html:root body.ordering-process #content .next-step .next-step-forward:focus,
+html:root body.ordering-process #content .next-step .next-step-finish:hover,
+html:root body.ordering-process #content .next-step .next-step-finish:focus {
+    background: var(--pincl-yellow-light) !important;
+    border-color: var(--pincl-yellow-light) !important;
+    box-shadow: 0 12px 26px rgba(30, 30, 30, 0.09) !important;
+    color: var(--pincl-text) !important;
+    transform: translateY(-1px) !important;
+}
+html:root body.ordering-process #content .next-step .next-step-forward *,
+html:root body.ordering-process #content .next-step .next-step-forward::before,
+html:root body.ordering-process #content .next-step .next-step-forward::after { color: var(--pincl-text) !important; }
+html:root body.ordering-process #content .next-step .next-step-finish .order-button-text { font-weight: 850 !important; }

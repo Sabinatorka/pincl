@@ -16556,3 +16556,17 @@ html:root body.ordering-process #content .next-step .next-step-finish .order-but
     html:root body.ordering-process:not(.in-kosik) #content .co-box h2::before { font-size: 20px !important; }
     html:root body.ordering-process:not(.in-kosik) #content .shipping-billing-table .shipping-billing-name { font-size: 14px !important; }
 }
+/* objednavka-3: řádky součtů v jedné lince */
+html:root body.ordering-process:not(.in-kosik) #content #checkoutSidebar .order-summary-bottom { padding-left: 0 !important; padding-right: 0 !important; }
+html:root body.ordering-process:not(.in-kosik) #content #checkoutSidebar .order-summary-item.helper { align-items: baseline; }
+html:root body.ordering-process:not(.in-kosik) #content #checkoutSidebar .order-summary-item.helper > div,
+html:root body.ordering-process:not(.in-kosik) #content #checkoutSidebar .price-wrapper > * {
+    flex: 0 1 auto !important;
+    width: auto !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    text-align: left !important;
+}
+html:root body.ordering-process:not(.in-kosik) #content #checkoutSidebar .order-summary-item.helper > div:last-child,
+html:root body.ordering-process:not(.in-kosik) #content #checkoutSidebar .price-wrapper > .price { text-align: right !important; margin-left: auto !important; }

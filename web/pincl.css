@@ -15513,7 +15513,6 @@ html:root body.type-category .pincl-top-carousel > .button-wrapper { display: no
    a při posouvání nahoru se zase vrátí.
    ===================================================================== */
 #header { transition: top .25s ease; }
-html:root body.is-header-hidden #header {
-    transform: none !important;
-    top: -320px !important;
-}
+html:root body.is-header-hidden #header { transform: none !important; }
+html:root body.is-header-hidden:not(.is-header-scrolling) #header { top: -320px !important; }
+/* hlavicka-2 */

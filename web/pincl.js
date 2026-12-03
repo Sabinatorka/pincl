@@ -482,6 +482,16 @@
             bubble:
                 '<path d="M60 20h18a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4h-9l-5 5v-5h-4a4 4 0 0 1-4-4v-9a4 4 0 0 1 4-4z" fill="#fff" stroke="#1E1E1E" stroke-width="2"/>' +
                 '<circle cx="64" cy="28.5" r="1.7" fill="#1E1E1E"/><circle cx="69" cy="28.5" r="1.7" fill="#1E1E1E"/><circle cx="74" cy="28.5" r="1.7" fill="#1E1E1E"/>',
+            book:
+                '<rect x="59" y="21" width="20" height="17" rx="2.5" fill="#2E8FD0" stroke="#1F6FA6" stroke-width="2"/>' +
+                '<path d="M75 23.5v12.5" stroke="#fff" stroke-width="2"/>' +
+                '<rect x="62.5" y="26" width="9" height="2.6" rx="1" fill="#FFD15C"/>',
+            sword:
+                '<path d="M68 31 L80 7" stroke="#5E6A72" stroke-width="6" stroke-linecap="round"/>' +
+                '<path d="M68 31 L80 7" stroke="#E3E8EB" stroke-width="2.6" stroke-linecap="round"/>' +
+                '<path d="M63.5 28.8 L72.5 33.3" stroke="#7A4E25" stroke-width="4" stroke-linecap="round"/>' +
+                '<path d="M68 31 L64.5 38" stroke="#7A4E25" stroke-width="3.4" stroke-linecap="round"/>' +
+                '<circle cx="66" cy="35" r="5.5" fill="' + color + '"/>',
             gift:
                 '<rect x="61" y="26" width="17" height="13" rx="2" fill="#E8584A" stroke="#9C2E25" stroke-width="2"/>' +
                 '<rect x="59.5" y="22" width="20" height="6" rx="2" fill="#E8584A" stroke="#9C2E25" stroke-width="2"/>' +
@@ -1431,6 +1441,57 @@
     }
 
     /* Spodek výpisu: pod „Načíst další“ ukazatel „Zobrazeno 20 z 94 her“ */
+    /* PINČL – PRÁZDNÁ KATEGORIE („Produkty v této kategorii teprve připravujeme“)
+       Místo velké ikony a šedého tlačítka: parta pinčlíků, kteří vybalují
+       krabice (deskovka, knížka, balík, meč na LARP), hravý text, odkazy
+       na hlavní kategorie a tlačítko Zpět do obchodu ve stylu webu.
+       Vzhled v pincl.css (PRÁZDNÁ KATEGORIE). */
+    function enhanceEmptyCategory() {
+        const box = document.querySelector(".empty-content-category");
+        if (!box || box.classList.contains("pincl-empty")) return;
+        const back = box.querySelector("a.btn");
+        const here = location.pathname;
+        const icons = {
+            dice: '<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.3" fill="currentColor"/><circle cx="15" cy="15" r="1.3" fill="currentColor"/><circle cx="15" cy="9" r="1.3" fill="currentColor"/><circle cx="9" cy="15" r="1.3" fill="currentColor"/>',
+            kids: '<circle cx="12" cy="9" r="5"/><path d="M12 14v6M9 20h6M10.5 8.5h.01M13.5 8.5h.01"/>',
+            sword: '<path d="M19 5l-9 9M5 19l3-3M7 13l4 4M19 5h-3M19 5v3"/>',
+            book: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v14H5.5A1.5 1.5 0 0 0 4 19.5zM4 19.5A1.5 1.5 0 0 0 5.5 21H19v-3"/>'
+        };
+        const links = [
+            ["/spolecenske-deskove-hry/", "Společenské deskové hry", "dice"],
+            ["/detske-hry/", "Dětské hry", "kids"],
+            ["/larp/", "LARP a cosplay", "sword"],
+            ["/knihy/", "Knihy", "book"]
+        ].filter(function (l) { return here.indexOf(l[0]) !== 0; });
+
+        const crew =
+            pinclBuddySvg("#E8584A", "#B83E33", "dice") +
+            pinclBuddySvg("#FFBB00", "#D39A00", "book") +
+            pinclBuddySvg("#149DA8", "#0F7E86", "parcel") +
+            pinclBuddySvg("#2E8FD0", "#1F6FA6", "sword");
+
+        box.classList.add("pincl-empty");
+        box.innerHTML =
+            '<div class="pincl-empty__crew" aria-hidden="true">' + crew + '</div>' +
+            '<span class="pincl-empty__badge">Připravujeme</span>' +
+            '<h2 class="pincl-empty__title">Tuhle poličku teprve doplňujeme</h2>' +
+            '<p class="pincl-empty__text">Pinčlíci zrovna vybalují krabice a&nbsp;chystají sem nové poklady. Mezitím mrkni, co už na tebe čeká jinde.</p>' +
+            '<nav class="pincl-empty__links" aria-label="Další kategorie">' +
+                links.map(function (l) {
+                    return '<a href="' + l[0] + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + icons[l[2]] + '</svg>' + l[1] + '</a>';
+                }).join("") +
+            '</nav>' +
+            '<p class="pincl-empty__back"></p>';
+        const backWrap = box.querySelector(".pincl-empty__back");
+        if (back) {
+            back.classList.add("pincl-empty__btn");
+            backWrap.appendChild(back);
+        } else {
+            backWrap.innerHTML = '<a href="/" class="btn btn-default pincl-empty__btn">Zpět do obchodu</a>';
+        }
+    }
+
+
     function enhanceListingControls() {
         const lc = document.querySelector(".listingControls");
         if (!lc) return;
@@ -1558,6 +1619,7 @@
         enhancePriceHist();
         enhanceTopCarousel();
         enhanceListingControls();
+        enhanceEmptyCategory();
     }
 
 

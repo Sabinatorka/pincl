@@ -15570,3 +15570,205 @@ html:root body :is(#products.products-page, .products-block[class*="homepage-pro
     html:root body.type-category h1.category-title { font-size: 27px !important; }
     html:root body .pincl-category-intro h2 { font-size: 21px !important; }
 }
+
+/* ====================================================================
+   PINČL – PRÁZDNÁ KATEGORIE (prazdna-1)
+
+   „Produkty v této kategorii teprve připravujeme.“ Obsah skládá
+   pincl.js (enhanceEmptyCategory): parta pinčlíků, štítek, nadpis,
+   text, odkazy na hlavní kategorie a tlačítko Zpět do obchodu
+   ve stylu „Načíst dalších 20“ (žluté kolečko se šipkou).
+   ==================================================================== */
+html:root body #content .empty-content-category.pincl-empty {
+    max-width: 760px;
+    margin: 8px auto 56px !important;
+    padding: 34px 32px 36px !important;
+    border: 1.5px solid #E2E8E8;
+    border-radius: 20px;
+    background: #fff;
+    text-align: center;
+    box-sizing: border-box;
+}
+html:root body #content .empty-content-category.pincl-empty::before,
+html:root body #content .empty-content-category.pincl-empty::after,
+html:root body #content .empty-content-category.pincl-empty h2::before,
+html:root body #content .empty-content-category.pincl-empty h2::after { content: none !important; display: none !important; }
+.pincl-empty__crew {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 4px;
+    margin: 0 0 14px;
+}
+.pincl-empty__crew .pincl-buddy { width: 70px; height: 77px; z-index: auto; }
+.pincl-empty__crew .pincl-buddy:nth-child(3) { width: 82px; height: 90px; }
+.pincl-empty__badge {
+    display: inline-block;
+    margin: 0 0 14px;
+    padding: 8px 14px 7px;
+    border: 2px solid var(--pincl-petrol);
+    border-radius: 999px;
+    color: var(--pincl-petrol-dark);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    line-height: 1;
+    text-transform: uppercase;
+}
+html:root body #content .pincl-empty h2.pincl-empty__title {
+    margin: 0 0 10px !important;
+    padding: 0 !important;
+    color: var(--pincl-text);
+    font-size: 28px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.015em;
+    text-transform: none !important;
+}
+html:root body #content .pincl-empty p.pincl-empty__text {
+    max-width: 520px;
+    margin: 0 auto 22px !important;
+    color: var(--pincl-text-soft);
+    font-size: 15px;
+    line-height: 1.7;
+}
+.pincl-empty__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 0 26px;
+}
+html:root body #content .pincl-empty__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 1.5px solid #E2E8E8;
+    border-radius: 14px;
+    background: #fff;
+    color: var(--pincl-text);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+    transition: border-color .18s ease, color .18s ease, transform .18s ease;
+}
+.pincl-empty__links svg {
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: var(--pincl-petrol);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.pincl-empty__links svg [fill="currentColor"] { fill: var(--pincl-petrol); stroke: none; }
+html:root body #content .pincl-empty__links a:hover,
+html:root body #content .pincl-empty__links a:focus-visible {
+    border-color: var(--pincl-petrol);
+    color: var(--pincl-petrol-dark);
+    transform: translateY(-2px);
+}
+html:root body #content .pincl-empty p.pincl-empty__back { margin: 0 !important; }
+html:root body #content .pincl-empty a.pincl-empty__btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: auto !important;
+    min-width: 0 !important;
+    height: 50px !important;
+    margin: 0 !important;
+    padding: 0 26px 0 14px !important;
+    background: #fff !important;
+    border: 2px solid var(--pincl-petrol) !important;
+    border-radius: 999px !important;
+    box-shadow: none !important;
+    color: var(--pincl-petrol-dark) !important;
+    font-family: 'Poppins', Arial, sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em !important;
+    line-height: 1 !important;
+    text-transform: uppercase !important;
+    text-decoration: none !important;
+    transition: background-color .18s ease, color .18s ease, transform .18s ease;
+}
+html:root body #content .pincl-empty a.pincl-empty__btn::before {
+    content: "" !important;
+    display: block !important;
+    position: static !important;
+    flex: 0 0 24px;
+    width: 24px !important;
+    height: 24px !important;
+    margin: 0 !important;
+    border-radius: 50%;
+    background: #FFC629 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231D3436' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H6M11 6l-6 6 6 6'/%3E%3C/svg%3E") center / 13px 13px no-repeat !important;
+    font-size: 0 !important;
+    transform: none !important;
+}
+html:root body #content .pincl-empty a.pincl-empty__btn::after { content: none !important; display: none !important; }
+html:root body #content .pincl-empty a.pincl-empty__btn:hover,
+html:root body #content .pincl-empty a.pincl-empty__btn:focus-visible {
+    background: var(--pincl-petrol) !important;
+    color: #fff !important;
+    transform: translateY(-2px);
+}
+/* Pinčlíci se po řadě protáhnou poskokem, po najetí na kartu skáčou všichni */
+@media (prefers-reduced-motion: no-preference) {
+    .pincl-empty__crew .pincl-buddy__body { animation: pincl-empty-hop 4.8s ease-in-out infinite; }
+    .pincl-empty__crew .pincl-buddy__shadow { animation: pincl-empty-shadow 4.8s ease-in-out infinite; }
+    .pincl-empty__crew .pincl-buddy:nth-child(2) .pincl-buddy__body,
+    .pincl-empty__crew .pincl-buddy:nth-child(2) .pincl-buddy__shadow { animation-delay: 1.2s; }
+    .pincl-empty__crew .pincl-buddy:nth-child(3) .pincl-buddy__body,
+    .pincl-empty__crew .pincl-buddy:nth-child(3) .pincl-buddy__shadow { animation-delay: 2.4s; }
+    .pincl-empty__crew .pincl-buddy:nth-child(4) .pincl-buddy__body,
+    .pincl-empty__crew .pincl-buddy:nth-child(4) .pincl-buddy__shadow { animation-delay: 3.6s; }
+    .pincl-empty__crew .pincl-buddy:nth-child(2) .pincl-buddy__eyes { animation-delay: 1.7s; }
+    .pincl-empty__crew .pincl-buddy:nth-child(3) .pincl-buddy__eyes { animation-delay: 3.1s; }
+    .pincl-empty__crew .pincl-buddy:nth-child(4) .pincl-buddy__eyes { animation-delay: 0.8s; }
+    .pincl-empty:hover .pincl-buddy__arm-r { animation: pincl-buddy-wave 0.45s ease-in-out infinite alternate; }
+    .pincl-empty:hover .pincl-buddy__arm-l { animation: pincl-buddy-wave-l 0.45s ease-in-out infinite alternate; }
+}
+@keyframes pincl-empty-hop {
+    0%, 22%, 100% { transform: translateY(0) scale(1, 1); }
+    3% { transform: translateY(0) scale(1.06, 0.92); }
+    9% { transform: translateY(-9px) scale(0.96, 1.05); }
+    15% { transform: translateY(0) scale(1.04, 0.95); }
+}
+@keyframes pincl-empty-shadow {
+    0%, 15%, 100% { transform: scale(1); opacity: 1; }
+    9% { transform: scale(0.65); opacity: 0.6; }
+}
+@media (max-width: 767px) {
+    html:root body #content .empty-content-category.pincl-empty {
+        margin: 0 auto 40px !important;
+        padding: 26px 18px 28px !important;
+        border-radius: 18px;
+    }
+    .pincl-empty__crew { gap: 0; }
+    .pincl-empty__crew .pincl-buddy { width: 58px; height: 64px; }
+    .pincl-empty__crew .pincl-buddy:nth-child(3) { width: 68px; height: 75px; }
+    html:root body #content .pincl-empty h2.pincl-empty__title { font-size: 23px !important; }
+    html:root body #content .pincl-empty p.pincl-empty__text { font-size: 14px; line-height: 1.65; }
+    .pincl-empty__links {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+    html:root body #content .pincl-empty__links a {
+        justify-content: flex-start;
+        padding: 8px 10px;
+        font-size: 13px;
+        text-align: left;
+    }
+}
+@media (max-width: 359.98px) {
+    .pincl-empty__crew .pincl-buddy { width: 52px; height: 57px; }
+    .pincl-empty__crew .pincl-buddy:nth-child(3) { width: 60px; height: 66px; }
+    html:root body #content .pincl-empty h2.pincl-empty__title { font-size: 21px !important; }
+    .pincl-empty__links { grid-template-columns: minmax(0, 1fr); }
+}

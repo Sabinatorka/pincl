@@ -469,7 +469,7 @@
        Pořadí odpovídá pořadí výhod v administraci: 1. hra pro každý stůl
        (kostka), 2. poštovné (balík), 3. servis (bublina), 4. věrnost (dárek).
        Animace při najetí je v pincl.css (PANĎULÁCI). */
-    function pinclBuddySvg(color, dark, prop) {
+    function pinclBuddySvg(color, dark, prop, hat) {
         const props = {
             /* jen otevřená dlaň – na mávání */
             wave: '<circle cx="66" cy="36" r="5.5" fill="' + color + '"/>',
@@ -492,6 +492,21 @@
                 '<path d="M63.5 28.8 L72.5 33.3" stroke="#7A4E25" stroke-width="4" stroke-linecap="round"/>' +
                 '<path d="M68 31 L64.5 38" stroke="#7A4E25" stroke-width="3.4" stroke-linecap="round"/>' +
                 '<circle cx="66" cy="35" r="5.5" fill="' + color + '"/>',
+            hammer:
+                '<path d="M64.5 39 L75 16" stroke="#9C6A3C" stroke-width="3.6" stroke-linecap="round"/>' +
+                '<path d="M69.6 13.4 L80.8 18.6" stroke="#5E6A72" stroke-width="7"/>' +
+                '<circle cx="66" cy="35" r="5.5" fill="' + color + '"/>',
+            clipboard:
+                '<rect x="59" y="17" width="19" height="23" rx="2.5" fill="#C9935B" stroke="#7A4E25" stroke-width="2"/>' +
+                '<rect x="62" y="21" width="13" height="16" rx="1" fill="#fff"/>' +
+                '<rect x="64.5" y="15" width="8" height="4.5" rx="1.5" fill="#5E6A72"/>' +
+                '<path d="M64 26.5l1.6 1.6 3-3.2M64 32.5l1.6 1.6 3-3.2" fill="none" stroke="#149DA8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+                '<path d="M70.5 27h3M70.5 33h3" stroke="#A3AAB2" stroke-width="1.6" stroke-linecap="round"/>',
+            wrench:
+                '<path d="M65 39 L75.5 18" stroke="#8A96A0" stroke-width="4.6" stroke-linecap="round"/>' +
+                '<circle cx="77" cy="14.5" r="6" fill="#8A96A0"/>' +
+                '<path d="M77.5 6.5 L80 13.5" stroke="#fff" stroke-width="4" stroke-linecap="round"/>' +
+                '<circle cx="66" cy="35" r="5.5" fill="' + color + '"/>',
             gift:
                 '<rect x="61" y="26" width="17" height="13" rx="2" fill="#E8584A" stroke="#9C2E25" stroke-width="2"/>' +
                 '<rect x="59.5" y="22" width="20" height="6" rx="2" fill="#E8584A" stroke="#9C2E25" stroke-width="2"/>' +
@@ -509,6 +524,11 @@
                     /* hlava s velkým obličejem */
                     '<circle cx="40" cy="28" r="18" fill="' + color + '"/>' +
                     '<ellipse cx="31" cy="18" rx="5" ry="3" fill="rgba(255,255,255,.3)" transform="rotate(-30 31 18)"/>' +
+                    (hat ?
+                        '<path d="M22.5 20.5 A17.5 15.5 0 0 1 57.5 20.5 Z" fill="' + hat + '"/>' +
+                        '<path d="M40 6v14" stroke="rgba(0,0,0,.14)" stroke-width="3"/>' +
+                        '<rect x="19" y="18.5" width="42" height="4.6" rx="2.3" fill="' + hat + '" stroke="rgba(0,0,0,.18)" stroke-width="1"/>'
+                    : '') +
                     '<g class="pincl-buddy__eyes">' +
                         '<ellipse cx="33.35" cy="29" rx="4" ry="5.1" fill="#1E1E1E"/>' +
                         '<ellipse cx="46.65" cy="29" rx="4" ry="5.1" fill="#1E1E1E"/>' +
@@ -1442,45 +1462,30 @@
 
     /* Spodek výpisu: pod „Načíst další“ ukazatel „Zobrazeno 20 z 94 her“ */
     /* PINČL – PRÁZDNÁ KATEGORIE („Produkty v této kategorii teprve připravujeme“)
-       Místo velké ikony a šedého tlačítka: parta pinčlíků, kteří vybalují
-       krabice (deskovka, knížka, balík, meč na LARP), hravý text, odkazy
-       na hlavní kategorie a tlačítko Zpět do obchodu ve stylu webu.
+       Místo velké ikony a šedého tlačítka: parta pinčlíků v helmách při práci
+       (kladivo, seznam, balík, klíč), hravý text, dlaždice sousedních
+       kategorií (stejné jako podkategorie – bere je ze stránky nadřazené
+       kategorie, jinak hlavní kategorie) a žluté tlačítko Zpět do obchodu.
        Vzhled v pincl.css (PRÁZDNÁ KATEGORIE). */
     function enhanceEmptyCategory() {
         const box = document.querySelector(".empty-content-category");
         if (!box || box.classList.contains("pincl-empty")) return;
         const back = box.querySelector("a.btn");
         const here = location.pathname;
-        const icons = {
-            dice: '<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.3" fill="currentColor"/><circle cx="15" cy="15" r="1.3" fill="currentColor"/><circle cx="15" cy="9" r="1.3" fill="currentColor"/><circle cx="9" cy="15" r="1.3" fill="currentColor"/>',
-            kids: '<circle cx="12" cy="9" r="5"/><path d="M12 14v6M9 20h6M10.5 8.5h.01M13.5 8.5h.01"/>',
-            sword: '<path d="M19 5l-9 9M5 19l3-3M7 13l4 4M19 5h-3M19 5v3"/>',
-            book: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v14H5.5A1.5 1.5 0 0 0 4 19.5zM4 19.5A1.5 1.5 0 0 0 5.5 21H19v-3"/>'
-        };
-        const links = [
-            ["/spolecenske-deskove-hry/", "Společenské deskové hry", "dice"],
-            ["/detske-hry/", "Dětské hry", "kids"],
-            ["/larp/", "LARP a cosplay", "sword"],
-            ["/knihy/", "Knihy", "book"]
-        ].filter(function (l) { return here.indexOf(l[0]) !== 0; });
 
         const crew =
-            pinclBuddySvg("#E8584A", "#B83E33", "dice") +
-            pinclBuddySvg("#FFBB00", "#D39A00", "book") +
-            pinclBuddySvg("#149DA8", "#0F7E86", "parcel") +
-            pinclBuddySvg("#2E8FD0", "#1F6FA6", "sword");
+            pinclBuddySvg("#E8584A", "#B83E33", "hammer", "#FFBB00") +
+            pinclBuddySvg("#FFBB00", "#D39A00", "clipboard", "#F28C28") +
+            pinclBuddySvg("#149DA8", "#0F7E86", "parcel", "#FFBB00") +
+            pinclBuddySvg("#2E8FD0", "#1F6FA6", "wrench", "#FFBB00");
 
         box.classList.add("pincl-empty");
         box.innerHTML =
             '<div class="pincl-empty__crew" aria-hidden="true">' + crew + '</div>' +
             '<span class="pincl-empty__badge">Připravujeme</span>' +
             '<h2 class="pincl-empty__title">Tuhle poličku teprve doplňujeme</h2>' +
-            '<p class="pincl-empty__text">Pinčlíci zrovna vybalují krabice a&nbsp;chystají sem nové poklady. Mezitím mrkni, co už na tebe čeká jinde.</p>' +
-            '<nav class="pincl-empty__links" aria-label="Další kategorie">' +
-                links.map(function (l) {
-                    return '<a href="' + l[0] + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + icons[l[2]] + '</svg>' + l[1] + '</a>';
-                }).join("") +
-            '</nav>' +
+            '<p class="pincl-empty__text">Pinčlíci tu zrovna montují, vybalují a&nbsp;chystají nové poklady. Mezitím mrkni, co už na tebe čeká jinde.</p>' +
+            '<ul class="subcategories with-image pincl-empty__tiles"></ul>' +
             '<p class="pincl-empty__back"></p>';
         const backWrap = box.querySelector(".pincl-empty__back");
         if (back) {
@@ -1489,8 +1494,57 @@
         } else {
             backWrap.innerHTML = '<a href="/" class="btn btn-default pincl-empty__btn">Zpět do obchodu</a>';
         }
-    }
 
+        const list = box.querySelector(".pincl-empty__tiles");
+        const tile = function (href, img, text) {
+            return '<li><a href="' + href + '"><span class="image">' + img + '</span><span class="text">' + text + '</span></a></li>';
+        };
+        const svgIco = function (d) {
+            return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>';
+        };
+        const fallback = function () {
+            list.innerHTML = [
+                ["/spolecenske-deskove-hry/", svgIco('<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.3" class="f"/><circle cx="15" cy="15" r="1.3" class="f"/><circle cx="15" cy="9" r="1.3" class="f"/><circle cx="9" cy="15" r="1.3" class="f"/>'), "Společenské deskové hry"],
+                ["/detske-hry/", '<img src="https://cdn.myshoptet.com/usr/www.pincl.cz/user/categories/thumb/kids.svg" alt="" width="140" height="100">', "Dětské hry"],
+                ["/larp/", svgIco('<path d="M19 5l-9 9M5 19l3-3M7 13l4 4M19 5h-3M19 5v3"/>'), "LARP a cosplay"],
+                ["/knihy/", '<img src="https://cdn.myshoptet.com/usr/www.pincl.cz/user/categories/thumb/noun-notebook-4428377-d14b4b.svg" alt="" width="140" height="100">', "Knihy"]
+            ].filter(function (l) { return here.indexOf(l[0]) !== 0; })
+             .map(function (l) { return tile(l[0], l[1], l[2]); }).join("");
+        };
+
+        /* nadřazená kategorie z drobečkové navigace */
+        const crumbs = Array.prototype.slice.call(document.querySelectorAll(".breadcrumbs a[href]"))
+            .map(function (a) { return a.pathname; })
+            .filter(function (h) { return h && h !== "/"; });
+        const parent = crumbs.length ? crumbs[crumbs.length - 1] : "";
+        if (!parent || parent === here) { fallback(); return; }
+
+        const key = "pinclSiblings:" + parent;
+        const render = function (html) {
+            const tmp = document.createElement("ul");
+            tmp.innerHTML = html;
+            const items = Array.prototype.slice.call(tmp.querySelectorAll("li > a")).filter(function (a) {
+                return a.getAttribute("href") !== here;
+            });
+            if (!items.length) { fallback(); return; }
+            list.innerHTML = items.map(function (a) {
+                const img = a.querySelector("img");
+                const src = img ? (img.getAttribute("data-src") || img.getAttribute("src")) : "";
+                return tile(a.getAttribute("href"), src ? '<img src="' + src + '" alt="" width="140" height="100">' : "", a.textContent.trim());
+            }).join("");
+        };
+        let cached = null;
+        try { cached = sessionStorage.getItem(key); } catch (e) {}
+        if (cached !== null) { render(cached); return; }
+        fallback();
+        fetch(parent, { credentials: "same-origin" }).then(function (r) { return r.text(); }).then(function (t) {
+            const doc = new DOMParser().parseFromString(t, "text/html");
+            const ul = doc.querySelector("ul.subcategories");
+            const html = ul ? ul.innerHTML : "";
+            try { sessionStorage.setItem(key, html); } catch (e) {}
+            render(html);
+        }).catch(function () {});
+    }
 
     function enhanceListingControls() {
         const lc = document.querySelector(".listingControls");

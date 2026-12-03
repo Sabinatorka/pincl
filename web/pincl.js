@@ -1687,6 +1687,8 @@
         enhanceTopCarousel();
         enhanceListingControls();
         enhanceEmptyCategory();
+        /* hotovo – pincl.css přestane skrývat části, které skript přestavuje (bez probliknutí) */
+        document.documentElement.classList.add("pincl-ready");
     }
 
 

@@ -15746,3 +15746,34 @@ html:root body.type-category #content .pincl-empty ul.pincl-empty__tiles.is-load
 @media (max-width: 767px) {
     html:root body.type-category #content .pincl-empty ul.pincl-empty__tiles.is-loading { min-height: 160px; }
 }
+
+/* ====================================================================
+   PINČL – BEZ PROBLIKNUTÍ PŘI NAČTENÍ (bez-bliku-1)
+
+   Prohlížeč vykreslí stránku dřív, než doběhne pincl.js. Části, které
+   skript přestavuje, jsou do té doby neviditelné (místo zůstává), aby
+   se na zlomek vteřiny neukázala původní podoba Shoptetu. Skript na
+   konci přidá <html class="pincl-ready">. Pojistka: kdyby nedoběhl,
+   vše se po 3 s ukáže i tak.
+   ==================================================================== */
+@keyframes pincl-reveal { to { visibility: visible; } }
+html:not(.pincl-ready) #header .navigation-buttons,
+html:not(.pincl-ready) .responsive-tools,
+html:not(.pincl-ready) body.type-index #content .benefitBanner__picture,
+html:not(.pincl-ready) body.type-index #content > :not(.footer-banners):not(.banners-row):not(.benefitBanner),
+html:not(.pincl-ready) body.type-category .category-top .products-top-wrapper,
+html:not(.pincl-ready) body.type-category .category-content-wrapper {
+    visibility: hidden;
+    animation: pincl-reveal 0s linear 3s forwards;
+}
+/* hledání: jiný zástupný text Shoptetu nebliká */
+html:not(.pincl-ready) #header input.search-input::placeholder { color: transparent; }
+/* dlaždice hero: místo pro pinčlíky je připravené předem, text neposkočí */
+html:not(.pincl-ready) .pincl-hero__picks a > span:first-child::before {
+    content: "";
+    display: block;
+    height: 44px;
+}
+@media (max-width: 519px) {
+    html:not(.pincl-ready) .pincl-hero__picks a > span:first-child::before { height: 33px; }
+}

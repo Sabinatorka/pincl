@@ -1465,7 +1465,7 @@
        Místo velké ikony a šedého tlačítka: parta pinčlíků v helmách při práci
        (kladivo, seznam, balík, klíč), hravý text, dlaždice sousedních
        kategorií (stejné jako podkategorie – bere je ze stránky nadřazené
-       kategorie, jinak Společenské deskové hry, LARP a Knihy) a žluté tlačítko Zpět do obchodu.
+       kategorie, doplněné hlavními kategoriemi – vždy přesně 3) a žluté tlačítko Zpět do obchodu.
        Vzhled v pincl.css (PRÁZDNÁ KATEGORIE). */
     function enhanceEmptyCategory() {
         const box = document.querySelector(".empty-content-category");
@@ -1502,14 +1502,27 @@
         const svgIco = function (d) {
             return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>';
         };
-        const fallback = function () {
-            list.innerHTML = [
-                ["/spolecenske-deskove-hry/", svgIco('<path d="M12 3a3 3 0 0 1 3 3c0 .9-.4 1.7-1 2.2 2.6.4 6 1.6 6 3.3 0 1-1.6 1.4-3.3 1.3l2.3 6.2c.2.5-.2 1-.7 1h-3.4L12 16.5 9.1 20H5.7c-.5 0-.9-.5-.7-1l2.3-6.2C5.6 12.9 4 12.5 4 11.5c0-1.7 3.4-2.9 6-3.3-.6-.5-1-1.3-1-2.2a3 3 0 0 1 3-3z"/>'), "Společenské deskové hry"],
-                ["/larp/", svgIco('<path d="M19 5l-9 9M5 19l3-3M7 13l4 4M19 5h-3M19 5v3"/>'), "LARP a cosplay"],
-                ["/knihy/", svgIco('<path d="M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1V19c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6.5V20"/>'), "Knihy"]
-            ].filter(function (l) { return here.indexOf(l[0]) !== 0; })
-             .map(function (l) { return tile(l[0], l[1], l[2]); }).join("");
+        /* Vždy přesně 3 dlaždice: nejdřív sousední podkategorie (pořadí z administrace),
+           chybějící místa doplní hlavní kategorie, v nouzi Pinčlovna. */
+        const MAX = 3;
+        const mains = [
+            ["/spolecenske-deskove-hry/", svgIco('<path d="M12 3a3 3 0 0 1 3 3c0 .9-.4 1.7-1 2.2 2.6.4 6 1.6 6 3.3 0 1-1.6 1.4-3.3 1.3l2.3 6.2c.2.5-.2 1-.7 1h-3.4L12 16.5 9.1 20H5.7c-.5 0-.9-.5-.7-1l2.3-6.2C5.6 12.9 4 12.5 4 11.5c0-1.7 3.4-2.9 6-3.3-.6-.5-1-1.3-1-2.2a3 3 0 0 1 3-3z"/>'), "Společenské deskové hry"],
+            ["/larp/", svgIco('<path d="M19 5l-9 9M5 19l3-3M7 13l4 4M19 5h-3M19 5v3"/>'), "LARP a cosplay"],
+            ["/knihy/", svgIco('<path d="M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1V19c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6.5V20"/>'), "Knihy"],
+            ["/pinclovna/", svgIco('<path d="M4 11l8-6 8 6M6 9.5V20h12V9.5"/><rect x="9.5" y="13" width="5" height="5" rx="1"/>'), "Pinčlovna"]
+        ];
+        const fill = function (items) {
+            const seen = {};
+            seen[here] = true;
+            const out = [];
+            items.concat(mains).forEach(function (l) {
+                if (out.length >= MAX || seen[l[0]] || here.indexOf(l[0]) === 0) return;
+                seen[l[0]] = true;
+                out.push(l);
+            });
+            list.innerHTML = out.map(function (l) { return tile(l[0], l[1], l[2]); }).join("");
         };
+        const fallback = function () { fill([]); };
 
         /* nadřazená kategorie z drobečkové navigace */
         const crumbs = Array.prototype.slice.call(document.querySelectorAll(".breadcrumbs a[href]"))
@@ -1522,15 +1535,11 @@
         const render = function (html) {
             const tmp = document.createElement("ul");
             tmp.innerHTML = html;
-            const items = Array.prototype.slice.call(tmp.querySelectorAll("li > a")).filter(function (a) {
-                return a.getAttribute("href") !== here;
-            });
-            if (!items.length) { fallback(); return; }
-            list.innerHTML = items.map(function (a) {
+            fill(Array.prototype.slice.call(tmp.querySelectorAll("li > a")).map(function (a) {
                 const img = a.querySelector("img");
                 const src = img ? (img.getAttribute("data-src") || img.getAttribute("src")) : "";
-                return tile(a.getAttribute("href"), src ? '<img src="' + src + '" alt="" width="140" height="100">' : "", a.textContent.trim());
-            }).join("");
+                return [a.getAttribute("href"), src ? '<img src="' + src + '" alt="" width="140" height="100">' : "", a.textContent.trim()];
+            }));
         };
         let cached = null;
         try { cached = sessionStorage.getItem(key); } catch (e) {}

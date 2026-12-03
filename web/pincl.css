@@ -16222,3 +16222,13 @@ html:root body.in-kosik #content .delivery-time::before {
     -webkit-mask-size: contain !important;
     mask-size: contain !important;
 }
+/* kosik-3 */
+html:root body.in-kosik .extra.delivery .extra-delivery-price { white-space: nowrap; }
+@media (max-width: 767px) {
+    html:root body.in-kosik #content ol.cart-header li.step > * > span,
+    html:root body.in-kosik #content ol.cart-header li.step > * { font-size: 11.5px !important; line-height: 1.25 !important; }
+}
+@media (max-width: 359.98px) {
+    html:root body.in-kosik #content ol.cart-header li.step > * > span,
+    html:root body.in-kosik #content ol.cart-header li.step > * { font-size: 10.5px !important; }
+}

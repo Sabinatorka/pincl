@@ -16570,3 +16570,8 @@ html:root body.ordering-process:not(.in-kosik) #content #checkoutSidebar .price-
 }
 html:root body.ordering-process:not(.in-kosik) #content #checkoutSidebar .order-summary-item.helper > div:last-child,
 html:root body.ordering-process:not(.in-kosik) #content #checkoutSidebar .price-wrapper > .price { text-align: right !important; margin-left: auto !important; }
+html:root body.ordering-process:not(.in-kosik) #content #checkoutSidebar .order-summary-top { padding: 0 0 4px !important; }
+html:root body.ordering-process:not(.in-kosik) #content .co-box h2.order-icon { padding-left: 48px !important; }
+@media (max-width: 767px) {
+    html:root body.ordering-process:not(.in-kosik) #content .co-box h2.order-icon { padding-left: 42px !important; }
+}

@@ -1465,7 +1465,7 @@
        Místo velké ikony a šedého tlačítka: parta pinčlíků v helmách při práci
        (kladivo, seznam, balík, klíč), hravý text, dlaždice sousedních
        kategorií (stejné jako podkategorie – bere je ze stránky nadřazené
-       kategorie, jinak hlavní kategorie) a žluté tlačítko Zpět do obchodu.
+       kategorie, jinak Společenské deskové hry, LARP a Knihy) a žluté tlačítko Zpět do obchodu.
        Vzhled v pincl.css (PRÁZDNÁ KATEGORIE). */
     function enhanceEmptyCategory() {
         const box = document.querySelector(".empty-content-category");
@@ -1505,7 +1505,6 @@
         const fallback = function () {
             list.innerHTML = [
                 ["/spolecenske-deskove-hry/", svgIco('<path d="M12 3a3 3 0 0 1 3 3c0 .9-.4 1.7-1 2.2 2.6.4 6 1.6 6 3.3 0 1-1.6 1.4-3.3 1.3l2.3 6.2c.2.5-.2 1-.7 1h-3.4L12 16.5 9.1 20H5.7c-.5 0-.9-.5-.7-1l2.3-6.2C5.6 12.9 4 12.5 4 11.5c0-1.7 3.4-2.9 6-3.3-.6-.5-1-1.3-1-2.2a3 3 0 0 1 3-3z"/>'), "Společenské deskové hry"],
-                ["/detske-hry/", '<img src="https://cdn.myshoptet.com/usr/www.pincl.cz/user/categories/thumb/kids.svg" alt="" width="140" height="100">', "Dětské hry"],
                 ["/larp/", svgIco('<path d="M19 5l-9 9M5 19l3-3M7 13l4 4M19 5h-3M19 5v3"/>'), "LARP a cosplay"],
                 ["/knihy/", svgIco('<path d="M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1V19c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6.5V20"/>'), "Knihy"]
             ].filter(function (l) { return here.indexOf(l[0]) !== 0; })

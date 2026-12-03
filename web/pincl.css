@@ -15748,7 +15748,7 @@ html:root body.type-category #content .pincl-empty ul.pincl-empty__tiles.is-load
 }
 
 /* ====================================================================
-   PINČL – BEZ PROBLIKNUTÍ PŘI NAČTENÍ (bez-bliku-2)
+   PINČL – BEZ PROBLIKNUTÍ PŘI NAČTENÍ (bez-bliku-3)
 
    Prohlížeč vykreslí stránku dřív, než doběhne pincl.js. Části, které
    skript přestavuje, jsou do té doby neviditelné (místo zůstává), aby
@@ -15760,7 +15760,7 @@ html:root body.type-category #content .pincl-empty ul.pincl-empty__tiles.is-load
 html:not(.pincl-ready) #header .navigation-buttons,
 html:not(.pincl-ready) .responsive-tools,
 html:not(.pincl-ready) body.type-index #content .benefitBanner__picture,
-html:not(.pincl-ready) body.type-index #content > :not(.footer-banners):not(.banners-row):not(.benefitBanner),
+html:not(.pincl-ready) body.type-index #content > :not(.footer-banners):not(.banners-row):not(.benefitBanner):not(.banners-benefits-block),
 html:not(.pincl-ready) body.type-category .category-top .products-top-wrapper,
 html:not(.pincl-ready) body.type-category .category-content-wrapper {
     visibility: hidden;

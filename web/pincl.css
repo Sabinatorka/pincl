@@ -16131,12 +16131,6 @@ html:root body.in-kosik #content ul.pincl-empty__tiles > li:hover .text { color:
 html:root body.in-kosik #content ul.pincl-empty__tiles > li:hover .image { transform: scale(1.08) !important; transition: transform .2s ease; }
 
 @media (max-width: 991px) {
-    html:root body.in-kosik ol.cart-header li.step > strong,
-    html:root body.in-kosik ol.cart-header li.step > a { font-size: 13px !important; }
-    html:root body.in-kosik ol.cart-header li.step:not(:last-child)::after { margin: 0 10px; }
-}
-@media (max-width: 767px) {
-    html:root body.in-kosik .cart-header__headline .h4 { font-size: 30px !important; }
     /* kroky: kolečko nahoře, popisek pod ním, linka mezi kolečky */
     html:root body.in-kosik ol.cart-header { align-items: flex-start; margin: 4px 0 18px !important; }
     html:root body.in-kosik ol.cart-header li.step,
@@ -16160,6 +16154,9 @@ html:root body.in-kosik #content ul.pincl-empty__tiles > li:hover .image { trans
         white-space: normal;
     }
     html:root body.in-kosik ol.cart-header li.step > * > span::before { margin: 0 !important; }
+}
+@media (max-width: 767px) {
+    html:root body.in-kosik .cart-header__headline .h4 { font-size: 30px !important; }
     html:root body.in-kosik .cart-inner:not(.cart-empty) { padding: 4px 16px 18px !important; border-radius: 18px !important; }
     html:root body.in-kosik .cart-table .cart-p-image a { width: 60px !important; height: 60px !important; }
     html:root body.in-kosik .cart-table .p-name a.main-link { font-size: 14px !important; }
@@ -16224,9 +16221,14 @@ html:root body.in-kosik #content .delivery-time::before {
 }
 /* kosik-3 */
 html:root body.in-kosik .extra.delivery .extra-delivery-price { white-space: nowrap; }
-@media (max-width: 767px) {
+@media (max-width: 991px) {
     html:root body.in-kosik #content ol.cart-header li.step > * > span,
-    html:root body.in-kosik #content ol.cart-header li.step > * { font-size: 11.5px !important; line-height: 1.25 !important; }
+    html:root body.in-kosik #content ol.cart-header li.step > * { font-size: 12.5px !important; line-height: 1.25 !important; }
+}
+@media (max-width: 575px) {
+    html:root body.in-kosik #content ol.cart-header li.step > * > span,
+    html:root body.in-kosik #content ol.cart-header li.step > * { font-size: 11.5px !important; }
+    html:root body.in-kosik #content .delivery-time { font-size: 13px !important; }
 }
 @media (max-width: 359.98px) {
     html:root body.in-kosik #content ol.cart-header li.step > * > span,
@@ -16240,3 +16242,5 @@ html:root body.in-kosik #content ul.pincl-empty__tiles > li > a {
     text-align: left !important;
 }
 html:root body.in-kosik #content ul.pincl-empty__tiles > li > a .text { width: auto !important; }
+/* kosik-5: text o dopravě zdarma přepisuje skript (tykání) – bez probliknutí */
+html:not(.pincl-ready) body.in-kosik .cart-summary .extra.delivery > span { visibility: hidden; animation: pincl-reveal 0s linear 3s forwards; }

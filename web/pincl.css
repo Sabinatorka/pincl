@@ -16575,3 +16575,24 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box h2.order-icon { 
 @media (max-width: 767px) {
     html:root body.ordering-process:not(.in-kosik) #content .co-box h2.order-icon { padding-left: 42px !important; }
 }
+/* objednavka-5: volba dopravy na telefonu – název přes celou šířku, cena s logem pod ním */
+@media (max-width: 575px) {
+    html:root body.ordering-process:not(.in-kosik) #content .shipping-billing-table .radio-wrapper label {
+        grid-template-columns: minmax(0, 1fr) !important;
+        row-gap: 6px;
+        padding: 14px 14px 14px 46px !important;
+    }
+    html:root body.ordering-process:not(.in-kosik) #content .shipping-billing-table .radio-wrapper label::before { left: 16px !important; }
+    html:root body.ordering-process:not(.in-kosik) #content .shipping-billing-table .radio-wrapper label::after { left: 21px !important; }
+    html:root body.ordering-process:not(.in-kosik) #content .shipping-billing-table .payment-info { padding-right: 0 !important; }
+    html:root body.ordering-process:not(.in-kosik) #content .shipping-billing-table .payment-shipping-price {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        width: auto !important;
+        text-align: left !important;
+    }
+    html:root body.ordering-process:not(.in-kosik) #content .shipping-billing-table .payment-logo { width: auto !important; padding: 0 !important; margin: 0 !important; }
+    html:root body.ordering-process:not(.in-kosik) #content .shipping-billing-table .payment-logo img { max-width: 64px !important; max-height: 28px !important; width: auto !important; height: auto !important; }
+}

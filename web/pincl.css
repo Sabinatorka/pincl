@@ -16601,3 +16601,8 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box h2.order-icon { 
 /* skrytý přepínač „Vybrat jiný druh…“ nechával pod kartou prázdné místo */
 html:root body.ordering-process #content .cart-toggle-unselected-options.js-hidden { display: none !important; }
 html:root body.ordering-process:not(.in-kosik) #content .co-box .shipping-billing-table .radio-wrapper:last-child { margin-bottom: 0 !important; }
+/* objednavka-7: shrnutí na tabletu přes celou kartu, bez prázdných mezer */
+html:root body.ordering-process:not(.in-kosik) #content #checkoutSidebar .order-summary-inner { max-width: none !important; margin: 0 !important; }
+html:root body.ordering-process:not(.in-kosik) #content #checkoutSidebar .order-summary-top { margin: 0 !important; }
+html:root body.ordering-process:not(.in-kosik) #content #checkoutSidebar #shipping-billing-summary:empty { display: none !important; }
+html:root body.ordering-process:not(.in-kosik) #content #checkoutSidebar .order-summary-bottom { margin: 0 !important; padding-bottom: 0 !important; }

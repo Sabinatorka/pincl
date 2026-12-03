@@ -15572,7 +15572,7 @@ html:root body :is(#products.products-page, .products-block[class*="homepage-pro
 }
 
 /* ====================================================================
-   PINČL – PRÁZDNÁ KATEGORIE (prazdna-2)
+   PINČL – PRÁZDNÁ KATEGORIE (prazdna-3)
 
    „Produkty v této kategorii teprve připravujeme.“ Obsah skládá
    pincl.js (enhanceEmptyCategory): pinčlíci v helmách při práci,
@@ -15633,7 +15633,7 @@ html:root body #content .pincl-empty p.pincl-empty__text {
 }
 /* Dlaždice: vzhled z podkat-1, jen vycentrované a bez prázdných sloupců */
 html:root body.type-category #content .pincl-empty ul.subcategories.with-image.pincl-empty__tiles {
-    grid-template-columns: repeat(auto-fit, minmax(178px, 210px)) !important;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)) !important;
     justify-content: center !important;
     margin: 0 0 32px !important;
     text-align: left;

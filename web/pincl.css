@@ -16232,3 +16232,11 @@ html:root body.in-kosik .extra.delivery .extra-delivery-price { white-space: now
     html:root body.in-kosik #content ol.cart-header li.step > * > span,
     html:root body.in-kosik #content ol.cart-header li.step > * { font-size: 10.5px !important; }
 }
+/* kosik-4: mobilní pravidla šablony stavěla dlaždice na výšku */
+html:root body.in-kosik #content ul.pincl-empty__tiles > li > a {
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    min-height: 0 !important;
+    text-align: left !important;
+}
+html:root body.in-kosik #content ul.pincl-empty__tiles > li > a .text { width: auto !important; }

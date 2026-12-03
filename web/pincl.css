@@ -16726,3 +16726,19 @@ html:root body.ordering-process #content .delivery-time::before {
     font-size: 26px !important;
     line-height: 1 !important;
 }
+/* objednavka-11: text žlutých tlačítek jako „Zpět do obchodu“ (velká písmena, proklad), barva zůstává žlutá */
+html:root body.ordering-process #content .next-step .next-step-forward,
+html:root body.ordering-process #content .next-step .next-step-forward *,
+html:root body.ordering-process #content .next-step .next-step-finish .order-button-text {
+    font-family: 'Poppins', Arial, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+}
+html:root body.ordering-process #content .next-step .next-step-finish .order-button-suffix {
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.02em !important;
+    text-transform: none !important;
+}

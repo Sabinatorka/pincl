@@ -15,7 +15,7 @@
    Zobrazit stav bez skriptu přes celé okno (pro screenshot), pak zavřít:
      m.ukaz('/detske-hry/')   …   m.zavri() */
 
-var CEKEJ_BEZ = 1300;   /* pojistka v pincl.css ukazuje skryté části po 3 s */
+var CEKEJ_BEZ = 800;    /* po načtení rámu; pojistku (3 s) nástroj vypíná */
 var CEKEJ_S = 2500;
 
 async function html(path, bezSkriptu) {
@@ -25,6 +25,8 @@ async function html(path, bezSkriptu) {
     t = t.replace(/pincl\.js\?t=/g, "nic-pincl.js?t=")
          .replace(/pinclfiltrpodleveku\.js\?t=/g, "nic-filtr.js?t=")
          .replace(/\/upload\/pincl\d+\.js/g, "/upload/nic-pincl.js");
+    /* pojistka v pincl.css by skryté části po 3 s odkryla – pro měření ji vypneme */
+    t = t.replace("</body>", "<style>@keyframes pincl-reveal { to { } }</style></body>");
   }
   return t.replace("<head>", '<head><base href="' + location.origin + '/">');
 }
@@ -66,7 +68,8 @@ function texty(f) {
     }
     if (hidden) continue;
     var r = e.getBoundingClientRect();
-    if (!r.width || !r.height || r.bottom < 0 || r.top > H) continue;
+    if (r.width <= 2 || r.height <= 2 || r.bottom < 0 || r.top > H) continue;
+    if (cs.position === "absolute" && cs.clip && cs.clip !== "auto") continue; /* text pro čtečky */
     if (!(s in out)) out[s] = Math.round(r.top);
   }
   /* zástupný text vyhledávání */

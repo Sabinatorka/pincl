@@ -16606,3 +16606,11 @@ html:root body.ordering-process:not(.in-kosik) #content #checkoutSidebar .order-
 html:root body.ordering-process:not(.in-kosik) #content #checkoutSidebar .order-summary-top { margin: 0 !important; }
 html:root body.ordering-process:not(.in-kosik) #content #checkoutSidebar #shipping-billing-summary:empty { display: none !important; }
 html:root body.ordering-process:not(.in-kosik) #content #checkoutSidebar .order-summary-bottom { margin: 0 !important; padding-bottom: 0 !important; }
+/* objednavka-8: texty, které pincl.js přepisuje (Rekapitulace → Shrnutí, Zpět → Zpět do košíku,
+   Zvolte odběrné místo → Vybrat výdejní místo), skrýt do pincl-ready – bez probliknutí */
+html:not(.pincl-ready) body.ordering-process:not(.in-kosik) #checkoutSidebar .order-summary-top h2,
+html:not(.pincl-ready) body.ordering-process:not(.in-kosik) .next-step .next-step-back,
+html:not(.pincl-ready) body.ordering-process:not(.in-kosik) .shipping-billing-table .sublabel a {
+    visibility: hidden;
+    animation: pincl-reveal 0s linear 3s forwards;
+}

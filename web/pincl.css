@@ -15516,3 +15516,7 @@ html:root body.type-category .pincl-top-carousel > .button-wrapper { display: no
 html:root body.is-header-hidden #header { transform: none !important; }
 html:root body.is-header-hidden:not(.is-header-scrolling) #header { top: -320px !important; }
 /* hlavicka-2 */
+/* hlavicka-3: šablona při schování hlavičky vkládá prvku pod ní padding-top
+   o výšce hlavičky (počítá s plovoucí hlavičkou). Naše lepivá hlavička si místo
+   drží sama, takže by to bylo prázdné místo navíc. */
+html:root body #header + [style*="padding-top"] { padding-top: 0 !important; }

@@ -16742,3 +16742,10 @@ html:root body.ordering-process #content .next-step .next-step-finish .order-but
     letter-spacing: 0.02em !important;
     text-transform: none !important;
 }
+html:root body.ordering-process #content .next-step #submit-order .order-button-text,
+html:root body.ordering-process #content .next-step button.next-step-finish span.order-button-text {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+}

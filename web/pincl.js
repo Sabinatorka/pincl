@@ -1544,14 +1544,19 @@
         let cached = null;
         try { cached = sessionStorage.getItem(key); } catch (e) {}
         if (cached !== null) { render(cached); return; }
-        fallback();
+        /* dlaždice se ukážou až hotové – žádné přeblikávání z náhradních na sousední */
+        list.classList.add("is-loading");
+        const done = function (html) {
+            if (html === null) fallback(); else render(html);
+            list.classList.remove("is-loading");
+        };
         fetch(parent, { credentials: "same-origin" }).then(function (r) { return r.text(); }).then(function (t) {
             const doc = new DOMParser().parseFromString(t, "text/html");
             const ul = doc.querySelector("ul.subcategories");
             const html = ul ? ul.innerHTML : "";
             try { sessionStorage.setItem(key, html); } catch (e) {}
-            render(html);
-        }).catch(function () {});
+            done(html);
+        }).catch(function () { done(null); });
     }
 
     function enhanceListingControls() {

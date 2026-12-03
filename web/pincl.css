@@ -15572,7 +15572,7 @@ html:root body :is(#products.products-page, .products-block[class*="homepage-pro
 }
 
 /* ====================================================================
-   PINČL – PRÁZDNÁ KATEGORIE (prazdna-6)
+   PINČL – PRÁZDNÁ KATEGORIE (prazdna-7)
 
    „Produkty v této kategorii teprve připravujeme.“ Obsah skládá
    pincl.js (enhanceEmptyCategory): pinčlíci v helmách při práci,
@@ -15726,4 +15726,23 @@ html:root body #content .pincl-empty a.pincl-empty__btn:focus-visible { backgrou
     .pincl-empty__crew .pincl-buddy { width: 54px; height: 59px; }
     .pincl-empty__crew .pincl-buddy:nth-child(3) { width: 62px; height: 68px; }
     html:root body #content .pincl-empty h2.pincl-empty__title { font-size: 21px !important; }
+}
+
+/* prazdna-7: bez probliknutí. Původní obsah Shoptetu (velká ikona, text,
+   šedé tlačítko) je skrytý, dokud ho pincl.js nepřestaví. Pojistka: kdyby
+   skript nedoběhl, po 3 s se původní obsah stejně ukáže. */
+html:root body #content .empty-content-category:not(.pincl-empty) {
+    visibility: hidden;
+    min-height: 420px;
+    animation: pincl-empty-reveal 0s linear 3s forwards;
+}
+@keyframes pincl-empty-reveal { to { visibility: visible; } }
+/* Dlaždice sousedních kategorií se načítají – místo drží, ale nic neukazují */
+html:root body.type-category #content .pincl-empty ul.pincl-empty__tiles.is-loading {
+    display: grid !important;
+    visibility: hidden;
+    min-height: 52px;
+}
+@media (max-width: 767px) {
+    html:root body.type-category #content .pincl-empty ul.pincl-empty__tiles.is-loading { min-height: 160px; }
 }

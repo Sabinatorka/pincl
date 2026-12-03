@@ -3908,31 +3908,9 @@ body.type-category .paginator .current {
         text-align: center !important;
     }
 
-    /* Šipka v úvodním bloku dostane na mobilu vlastní bezpečný prostor. */
-    .pincl-category-intro__note {
-        padding-bottom: 58px !important;
-    }
-
-    .pincl-category-intro__arrow {
-        width: 76px !important;
-        right: 18px !important;
-        bottom: 12px !important;
-        opacity: 0.68 !important;
-    }
 }
 
-@media (max-width: 380px) {
-    .pincl-category-intro__note {
-        padding-bottom: 54px !important;
-    }
-
-    .pincl-category-intro__arrow {
-        width: 66px !important;
-        right: 12px !important;
-        bottom: 10px !important;
-        opacity: 0.60 !important;
-    }
-}
+/* (úvodní blok kategorie si mobil řeší sám v kódu popisu – administrace/popis-kategorie.html) */
 
 
 /* PINČL – MOBILNÍ KATEGORIE: POČET POLOŽEK A CENTROVÁNÍ FILTRŮ */
@@ -15524,3 +15502,5 @@ html:root body.type-category .pincl-top-carousel > .button-wrapper { display: no
 }
 /* fsheet-scope-1 */
 /* hranice-769 */
+
+/* uvod-kat-1 */

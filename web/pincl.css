@@ -16935,3 +16935,6 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
     #header .navigation-in ul.menu-level-2 > li { min-height: 0 !important; height: auto !important; }
     #header .navigation-in ul.menu-level-2 > li > div { min-height: 0 !important; height: auto !important; display: flex !important; align-items: center; }
 }
+@media (min-width: 1440px) {
+    #header .navigation-in ul.menu-level-2 { --pincl-menu-w: min(1418px, 100%); }
+}

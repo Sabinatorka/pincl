@@ -17290,7 +17290,7 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
     .pincl-says:hover .pincl-buddy__arm-r { animation: pincl-buddy-wave 0.45s ease-in-out infinite alternate; }
 }
 
-/* Výběr podle věku: Prcek na konci nadpisu (pod 992 px nad nadpisem, uprostřed) */
+/* Výběr podle věku: Prcek na konci nadpisu (pod 1200 px nad nadpisem, uprostřed) */
 .pincl-says { letter-spacing: normal; text-transform: none; font-weight: 400; }
 #pincl-age-picker .pincl-age-heading h2:has(.pincl-says) {
     display: flex;
@@ -17298,7 +17298,7 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
     align-items: center;
     gap: 2px;
 }
-@media (min-width: 992px) {
+@media (min-width: 1200px) {
     #pincl-age-picker .pincl-age-heading h2:has(.pincl-says) {
         display: table;
         position: relative;
@@ -17306,10 +17306,7 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
         margin-right: auto;
     }
     .pincl-says--age { position: absolute; left: 100%; bottom: -6px; margin-left: 12px; }
-    .pincl-says--age .pincl-says__bubble { max-width: 7.5em; }
-}
-@media (min-width: 1200px) {
-    .pincl-says--age .pincl-says__bubble { max-width: none; white-space: nowrap; }
+    .pincl-says--age .pincl-says__bubble { white-space: nowrap; }
 }
 
 /* Pinčlovna: Nováček vpravo vedle štítku, na počítači zasahuje do horního okraje */

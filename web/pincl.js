@@ -688,10 +688,15 @@
             const before2 = club || age || novinky;
             if (open.previousElementSibling !== before2) before2.insertAdjacentElement("afterend", open);
         }
+        const review = document.getElementById("pincl-review");
+        if (review) {
+            const before4 = open || club || age || novinky;
+            if (review.previousElementSibling !== before4) before4.insertAdjacentElement("afterend", review);
+        }
         const news = document.getElementById("pincl-news");
         if (news) {
             const blog = document.querySelector(".homepage-blog-wrapper");
-            const before3 = blog || open || club || age || novinky;
+            const before3 = blog || review || open || club || age || novinky;
             if (news.previousElementSibling !== before3) before3.insertAdjacentElement("afterend", news);
         }
     }
@@ -950,6 +955,72 @@
                 if (msg) msg.hidden = false;
             });
         }
+        arrangeHomeBlocks();
+    }
+
+
+    /* PINČL – BANNER „JAK SE TI U NÁS HRÁLO?“ (prosba o recenzi)
+       Pod „Hrajeme otevřenými kartami“, nad blogem. Vlevo text a tlačítko,
+       vpravo fotka (zaoblená vlnkou). Vzhled v pincl.css (RECENZE).
+       PINCL_REVIEW_URL = kam vede tlačítko „Přidat recenzi“.
+       Fotka: nejdřív ze Shoptetu (/user/documents/upload/image/pincl-recenze.jpg),
+       jinak z vývojové kopie na GitHubu. */
+    const PINCL_REVIEW_URL = "/hodnoceni-obchodu/";
+
+    function addReviewBanner() {
+        if (!document.body.classList.contains("type-index")) return;
+        if (document.getElementById("pincl-review")) return;
+        const novinky = document.querySelector(".products-block.homepage-products-2");
+        if (!novinky) return;
+
+        const live = "https://www.pincl.cz/user/documents/upload/image/";
+        const dev = "https://sabinatorka.github.io/pincl/web/img/";
+        const file = "pincl-recenze.jpg";
+        const star = '<path d="M0 -9 L2.6 -3.4 L8.6 -2.8 L4.1 1.3 L5.4 7.3 L0 4.2 L-5.4 7.3 L-4.1 1.3 L-8.6 -2.8 L-2.6 -3.4 Z"/>';
+        const stars = [30, 60, 90, 120, 150].map(function (x) {
+            return '<g transform="translate(' + x + ' 34)">' + star + '</g>';
+        }).join("");
+        const arrow = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>';
+
+        const html =
+            '<section id="pincl-review" class="pincl-review" aria-labelledby="pincl-review-title">' +
+                '<div class="pincl-review__text">' +
+                    '<svg class="pincl-review__spark" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6 L36 24 M12 22 L30 34 M6 46 L26 46"/></svg>' +
+                    '<svg class="pincl-review__stars" viewBox="0 0 180 76" aria-hidden="true">' +
+                        '<path class="pincl-review__bubble" d="M22 4 H158 A18 18 0 0 1 176 22 V46 A18 18 0 0 1 158 64 H150 L156 74 L138 64 H22 A18 18 0 0 1 4 46 V22 A18 18 0 0 1 22 4 Z"/>' +
+                        '<g class="pincl-review__star">' + stars + '</g>' +
+                    '</svg>' +
+                    '<span class="pincl-review__pill">PINČL</span>' +
+                    '<h2 id="pincl-review-title" class="pincl-review__title">Jak se ti u nás <em>hrálo</em>?</h2>' +
+                    '<p class="pincl-review__sub"><span>Pomoz nám rozbalit první dojmy.</span></p>' +
+                    '<p class="pincl-review__lead">Jsme nový e-shop a každá recenze nám pomůže růst i ukázat dalším hráčům, že PINČL stojí za rozehrání. Napiš, jak se ti nakupovalo nebo co tě potěšilo.</p>' +
+                    '<div class="pincl-review__actions">' +
+                        '<a class="pincl-review__btn" href="' + PINCL_REVIEW_URL + '">Přidat recenzi ' + arrow + '</a>' +
+                        '<div class="pincl-review__quick">' +
+                            '<svg class="pincl-review__watch" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="23" r="13"/><path d="M20 23 V15 M16 5 H24 M20 5 V10 M31 11 L33.5 8.5"/></svg>' +
+                            '<p><strong>Zabere to jen chvilku</strong>Tvoje slova pomůžou dalším hráčům vybrat správně.</p>' +
+                        '</div>' +
+                    '</div>' +
+                    '<svg class="pincl-review__trail" viewBox="0 0 260 150" aria-hidden="true">' +
+                        '<path class="pincl-review__dash" d="M4 6 C 34 30, 10 70, 30 100 S 110 150, 150 118 S 220 96, 256 120"/>' +
+                        '<g class="pincl-review__dice" transform="translate(52 96) rotate(-12)">' +
+                            '<path d="M0 12 L24 0 L48 12 L48 40 L24 52 L0 40 Z M0 12 L24 24 L48 12 M24 24 V52"/>' +
+                            '<circle cx="24" cy="12" r="3"/><circle cx="9" cy="24" r="2.6"/><circle cx="15" cy="38" r="2.6"/><circle cx="33" cy="26" r="2.6"/><circle cx="39" cy="32" r="2.6"/><circle cx="33" cy="40" r="2.6"/><circle cx="39" cy="46" r="2.6"/>' +
+                        '</g>' +
+                    '</svg>' +
+                '</div>' +
+                '<div class="pincl-review__photo">' +
+                    '<img src="' + live + file + '" data-fallback="' + dev + file + '" alt="Hráči se smějí u deskové hry v herně PINČL" loading="lazy" width="877" height="632">' +
+                    '<svg class="pincl-review__meeple" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 C40 4 44 10 44 16 C44 20 42 22 40 24 C48 25 60 28 60 34 C60 38 54 38 48 37 L50 58 C50 60 48 61 46 61 H38 L32 50 L26 61 H18 C16 61 14 60 14 58 L16 37 C10 38 4 38 4 34 C4 28 16 25 24 24 C22 22 20 20 20 16 C20 10 24 4 32 4 Z"/></svg>' +
+                '</div>' +
+            '</section>';
+
+        novinky.insertAdjacentHTML("afterend", html);
+        document.querySelectorAll("#pincl-review img[data-fallback]").forEach(function (im) {
+            im.addEventListener("error", function () {
+                if (im.src !== im.dataset.fallback) im.src = im.dataset.fallback;
+            });
+        });
         arrangeHomeBlocks();
     }
 
@@ -1704,6 +1775,7 @@
         addNewsletterBanner();
         enhanceHomeBlog();
         addOpenCardsBanner();
+        addReviewBanner();
         arrangeHomeBlocks();
         addAgeFigures();
         addFooterBuddy();

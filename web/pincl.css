@@ -16994,3 +16994,253 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
         box-shadow: 0 18px 40px rgba(30, 30, 30, .12) !important;
     }
 }
+
+/* ====================================================================
+   PINČL – RECENZE (banner „Jak se ti u nás hrálo?“ pod Otevřenými kartami)
+
+   HTML vkládá pincl.js (addReviewBanner). Krémová karta: vlevo text,
+   tlačítko a „Zabere to jen chvilku“, vpravo fotka s vlnkou na levém okraji.
+   Na telefonu a tabletu je fotka nahoře a text pod ní.
+   ==================================================================== */
+.pincl-review {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "photo" "text";
+    margin: 48px 0 0;
+    background: #FBF6EE;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(30, 30, 30, 0.08);
+    font-family: 'Poppins', Arial, sans-serif;
+    color: #1E1E1E;
+    text-align: left;
+}
+.pincl-review *, .pincl-review *::before, .pincl-review *::after { box-sizing: border-box; }
+
+/* Text */
+.pincl-review__text {
+    grid-area: text;
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: start;
+    align-content: center;
+    gap: 14px;
+    padding: 26px 20px 30px;
+}
+.pincl-review__pill {
+    display: inline-block;
+    padding: 8px 18px 7px;
+    border: 2px solid #149DA8;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    color: #0F7E86;
+}
+.pincl-review .pincl-review__title {
+    margin: 2px 0 0;
+    padding: 0;
+    text-align: left !important;
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: clamp(30px, 8.4vw, 56px);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    color: #1E1E1E;
+    text-transform: none;
+    text-wrap: balance;
+}
+.pincl-review__title em { font-style: normal; color: #149DA8; }
+.pincl-review__sub {
+    margin: 0;
+    font-size: clamp(17px, 4.6vw, 24px);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: #1E1E1E;
+}
+/* žlutý „zvýrazňovač“ pod textem */
+.pincl-review__sub span {
+    padding: 0 6px;
+    margin: 0 -6px;
+    background: linear-gradient(transparent 52%, rgba(255, 187, 0, 0.32) 52%, rgba(255, 187, 0, 0.32) 92%, transparent 92%);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+.pincl-review__lead {
+    margin: 0;
+    max-width: 36em;
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: #3F3F3A;
+}
+
+/* Tlačítko a „Zabere to jen chvilku“ */
+.pincl-review__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+    margin-top: 8px;
+}
+.pincl-review .pincl-review__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 56px;
+    padding: 0 30px;
+    border: 2px solid #FFBB00;
+    border-radius: 999px;
+    background: #FFBB00;
+    box-shadow: 0 8px 18px rgba(255, 187, 0, 0.28);
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #1E1E1E !important;
+    text-decoration: none !important;
+    white-space: nowrap;
+    transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+.pincl-review .pincl-review__btn:hover,
+.pincl-review .pincl-review__btn:focus-visible { background: #FFC908; border-color: #FFC908; transform: translateY(-1px); }
+.pincl-review__btn svg { transition: transform 0.18s ease; }
+.pincl-review__btn:hover svg { transform: translateX(3px); }
+.pincl-review__quick {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+.pincl-review__watch {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    fill: none;
+    stroke: #FFBB00;
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+.pincl-review__quick p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #3F3F3A;
+}
+.pincl-review__quick strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 800;
+    color: #1E1E1E;
+}
+
+/* Ozdoby u textu */
+.pincl-review__stars {
+    position: absolute;
+    top: 18px;
+    right: 16px;
+    width: 128px;
+    height: auto;
+    overflow: visible;
+}
+.pincl-review__bubble { fill: #fff; stroke: #149DA8; stroke-width: 3; stroke-linejoin: round; }
+.pincl-review__star { fill: none; stroke: #FFBB00; stroke-width: 2.4; stroke-linejoin: round; }
+.pincl-review__spark,
+.pincl-review__trail { display: none; }
+
+/* Fotka */
+.pincl-review__photo {
+    grid-area: photo;
+    position: relative;
+    aspect-ratio: 877 / 560;
+}
+.pincl-review__photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+    background: #3A2A1E;
+}
+.pincl-review__meeple { display: none; }
+
+@media (min-width: 576px) {
+    .pincl-review__text { padding: 32px 32px 36px; }
+    .pincl-review__stars { top: 26px; right: 28px; width: 150px; }
+}
+@media (min-width: 768px) {
+    .pincl-review { margin-top: 56px; }
+    .pincl-review__photo { aspect-ratio: 877 / 470; }
+}
+
+/* Počítač: text vlevo, fotka vpravo s vlnkou */
+@media (min-width: 992px) {
+    .pincl-review {
+        grid-template-columns: minmax(0, 54fr) minmax(0, 46fr);
+        grid-template-areas: "text photo";
+        min-height: 440px;
+        border-radius: 28px;
+    }
+    .pincl-review__text { padding: 44px 24px 48px 52px; gap: 16px; }
+    .pincl-review .pincl-review__title { font-size: clamp(40px, 4.1vw, 60px); padding-right: 40px; }
+    .pincl-review__sub { font-size: clamp(20px, 1.9vw, 26px); }
+    .pincl-review__stars { top: 30px; right: -36px; width: clamp(150px, 15vw, 200px); }
+    .pincl-review__photo {
+        aspect-ratio: auto;
+        margin-left: -60px;
+        /* vlnka: levý okraj fotky je oblouk vyboulený doleva */
+        clip-path: ellipse(100% 78% at 100% 50%);
+    }
+    .pincl-review__photo img { position: absolute; inset: 0; object-position: 40% 50%; }
+
+    .pincl-review__spark {
+        display: block;
+        position: absolute;
+        top: 44px;
+        left: 14px;
+        width: 34px;
+        fill: none;
+        stroke: #FFBB00;
+        stroke-width: 4.5;
+        stroke-linecap: round;
+    }
+    .pincl-review__trail {
+        display: block;
+        position: absolute;
+        left: -4px;
+        bottom: -10px;
+        width: 220px;
+        overflow: visible;
+        pointer-events: none;
+        z-index: -1;
+    }
+    .pincl-review__dash { fill: none; stroke: #FFBB00; stroke-width: 2.4; stroke-dasharray: 6 8; stroke-linecap: round; }
+    .pincl-review__dice { fill: none; stroke: #F08A3C; stroke-width: 2.6; stroke-linejoin: round; }
+    .pincl-review__dice circle { fill: #F08A3C; stroke: none; }
+    .pincl-review__meeple {
+        display: block;
+        position: absolute;
+        left: 18px;
+        bottom: 54px;
+        width: 58px;
+        fill: #FFC908;
+        stroke: #fff;
+        stroke-width: 4;
+        stroke-linejoin: round;
+        transform: rotate(-14deg);
+        filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+    }
+}
+@media (min-width: 1440px) {
+    .pincl-review { min-height: 480px; }
+    .pincl-review__text { padding-left: 64px; }
+}
+/* malé telefony: tlačítko přes celou šířku */
+@media (max-width: 575px) {
+    .pincl-review__actions { width: 100%; }
+    .pincl-review .pincl-review__btn { width: 100%; }
+}

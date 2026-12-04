@@ -16980,3 +16980,8 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
     #header .navigation-in ul.menu-level-2 > li > div { min-width: 0; min-height: 0 !important; height: auto !important; padding: 0 !important; margin: 0 !important; display: flex !important; align-items: center; }
     #header .navigation-in ul.menu-level-2 > li > div > a { padding: 0 !important; line-height: 1.3 !important; white-space: normal !important; }
 }
+/* menu-5: na tabletu (768–991 px) bez kontaktu a horních odkazů v rozbaleném menu
+   – jsou v horní liště; na telefonu v menu zůstávají */
+@media (min-width: 768px) and (max-width: 991px) {
+    #header #navigation .navigation-in-bottom { display: none !important; }
+}

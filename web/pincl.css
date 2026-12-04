@@ -17306,7 +17306,10 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
         margin-right: auto;
     }
     .pincl-says--age { position: absolute; left: 100%; bottom: -6px; margin-left: 12px; }
-    .pincl-says--age .pincl-says__bubble { white-space: nowrap; }
+    .pincl-says--age .pincl-says__bubble { max-width: 7.5em; }
+}
+@media (min-width: 1200px) {
+    .pincl-says--age .pincl-says__bubble { max-width: none; white-space: nowrap; }
 }
 
 /* Pinčlovna: Nováček vpravo vedle štítku, na počítači zasahuje do horního okraje */
@@ -17318,11 +17321,8 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
     gap: 12px;
 }
 .pincl-says-row .pincl-says__bubble { max-width: 11.5em; }
-@media (min-width: 768px) and (max-width: 991px) { .pincl-says-row { margin-top: -22px; } }
-@media (min-width: 992px) { .pincl-says-row { margin-top: -32px; } }
 
 /* Blog: Nerd vedle štítku, od 1200 px ve volném místě mezi nadpisem a tlačítkem */
-.pincl-says-row--blog { margin-top: 0 !important; }
 .pincl-says--blog .pincl-says__bubble { max-width: 12em; }
 @media (min-width: 1200px) {
     .pincl-blog__head { position: relative; }

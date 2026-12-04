@@ -641,9 +641,7 @@
     function addCategoryCharacters() {
         const card = document.querySelector(".pincl-category-intro__card");
         if (!card || card.querySelector(".pincl-says")) return;
-        /* telefon: vykukuje zpoza horní hrany karty */
-        card.insertAdjacentHTML("beforeend", pinclSays("novacek", "Nevím, kde začít…", "pincl-says--peek pincl-says--intro"));
-        /* od 576 px: stojí vedle štítku „Kategorie her“ (CSS ukazuje vždy jen jednoho) */
+        /* stojí vedle štítku „Kategorie her“ (nad kartou by na úzkých displejích překryl nadpis) */
         const badge = card.querySelector(".pincl-category-intro__badge");
         if (badge) {
             const row = document.createElement("div");

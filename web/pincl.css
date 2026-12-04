@@ -17439,7 +17439,8 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
    na nejužších telefonech kratší hláška */
 .pincl-says--badge .pincl-says__bubble { white-space: nowrap; }
 .pincl-says__short { display: none; }
-@media (max-width: 575px) {
+/* do 991 px má karta menší horní odsazení – menší postavička, ať hlava nepřečuhuje */
+@media (max-width: 991px) {
     .pincl-says--badge .pincl-says__fig { width: 44px; }
 }
 /* krátká hláška podle šířky karty (ne obrazovky) – dlouhá se vejde až od ~380 px karty */

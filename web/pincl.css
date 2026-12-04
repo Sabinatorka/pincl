@@ -17186,8 +17186,7 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
         border-radius: 28px;
     }
     .pincl-review__text { padding: 40px 24px 44px 52px; gap: 16px; }
-    .pincl-review__actions { flex-wrap: nowrap; gap: 24px; }
-    .pincl-review__quick { flex: 1 1 auto; padding-left: 24px; border-left: 1.5px solid #E4DCCD; }
+
     .pincl-review .pincl-review__title { font-size: clamp(38px, 3.7vw, 56px); padding-right: 40px; }
     .pincl-review__sub { font-size: clamp(20px, 1.9vw, 26px); }
     .pincl-review__stars { top: 30px; right: -36px; width: clamp(150px, 15vw, 200px); }
@@ -17237,6 +17236,10 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
         transform: rotate(-14deg);
         filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
     }
+}
+@media (min-width: 1200px) {
+    .pincl-review__actions { flex-wrap: nowrap; gap: 24px; }
+    .pincl-review__quick { flex: 1 1 auto; padding-left: 24px; border-left: 1.5px solid #E4DCCD; }
 }
 @media (min-width: 1440px) {
     .pincl-review { min-height: 470px; }

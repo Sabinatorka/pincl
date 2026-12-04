@@ -17265,29 +17265,47 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
     text-align: left;
     vertical-align: bottom;
 }
-.pincl-says__fig { flex: 0 0 auto; width: 60px; line-height: 0; }
-.pincl-says--small .pincl-says__fig { width: 48px; }
+.pincl-says__fig { flex: 0 0 auto; width: 52px; line-height: 0; clip-path: inset(-60px -60px 0 -60px); }
+.pincl-says--small .pincl-says__fig { width: 42px; }
 .pincl-says .pincl-buddy { width: 100%; height: auto; }
+/* bublina: jemný podbarvený štítek v barvě postavy, s malým ocáskem k pajdulákovi */
 .pincl-says__bubble {
     position: relative;
     min-width: 0;
-    margin-bottom: 36px;
-    padding: 7px 13px 6px;
-    background: #fff;
-    border: 2px solid var(--pincl-says-c, #149DA8);
-    border-radius: 16px 16px 16px 4px;
+    margin: 0 0 26px 4px;
+    padding: 4px 11px 3px;
+    background: #F3F8F8;
+    background: color-mix(in srgb, var(--pincl-says-c, #149DA8) 15%, #fff);
+    border-radius: 12px;
     font-family: 'Caveat', cursive;
-    font-size: 21px;
+    font-size: 18px;
     font-weight: 700;
     line-height: 1.05;
     color: #1E1E1E;
     text-wrap: balance;
 }
-.pincl-says--small .pincl-says__bubble { margin-bottom: 27px; }
+.pincl-says__bubble::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    bottom: 5px;
+    width: 10px;
+    height: 10px;
+    background: inherit;
+    clip-path: polygon(0 100%, 100% 0, 100% 100%);
+}
+.pincl-says--small .pincl-says__bubble { margin-bottom: 20px; }
+@media (max-width: 575px) { .pincl-says__bubble { font-size: 16.5px; } }
 @media (prefers-reduced-motion: no-preference) {
     .pincl-says:hover .pincl-buddy__body { animation: pincl-buddy-hop 0.9s ease-in-out infinite; }
     .pincl-says:hover .pincl-buddy__shadow { animation: pincl-buddy-shadow 0.9s ease-in-out infinite; }
     .pincl-says:hover .pincl-buddy__arm-r { animation: pincl-buddy-wave 0.45s ease-in-out infinite alternate; }
+
+    /* objevení při dorolování (třídy přidává pinclSaysAnimate) */
+    .pincl-says--anim .pincl-buddy { transform: translateY(105%); transition: transform .55s cubic-bezier(.3, 1.6, .5, 1); }
+    .pincl-says--anim .pincl-says__bubble { opacity: 0; transform: scale(.6); transform-origin: 0 100%; transition: opacity .25s ease .4s, transform .35s cubic-bezier(.3, 1.6, .5, 1) .4s; }
+    .pincl-says--anim.is-in .pincl-buddy { transform: none; }
+    .pincl-says--anim.is-in .pincl-says__bubble { opacity: 1; transform: none; }
 }
 
 /* Výběr podle věku: Prcek na konci nadpisu (pod 1200 px nad nadpisem, uprostřed) */
@@ -17321,16 +17339,24 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
 .pincl-says-row > :first-child { flex: 0 0 auto; }
 .pincl-says-row .pincl-says { flex: 1 1 auto; justify-content: flex-end; min-width: 0; }
 @media (max-width: 575px) {
-    .pincl-says-row .pincl-says__fig { width: 48px; }
-    .pincl-says-row .pincl-says__bubble { font-size: 19px; margin-bottom: 28px; }
+    .pincl-says-row .pincl-says__fig { width: 44px; }
+    .pincl-says-row .pincl-says__bubble { margin-bottom: 22px; }
 }
 
-/* Blog: Nerd vedle štítku, od 1200 px ve volném místě mezi nadpisem a tlačítkem */
-.pincl-says--blog .pincl-says__bubble { max-width: 12em; }
-@media (min-width: 1200px) {
-    .pincl-blog__head { position: relative; }
-    .pincl-says--blog { position: absolute; right: 270px; bottom: 2px; }
+/* Blog: Nerd vykukuje zpoza horního okraje první karty – vidět je jen hlava,
+   tělo „schovává“ karta; bublina vedle něj nad kartou */
+.pincl-blog .news-item:has(.pincl-says--peek) { position: relative; }
+.pincl-blog:has(.pincl-says--peek) .pincl-blog__head { margin-bottom: 46px; }
+.pincl-says--peek {
+    position: absolute;
+    left: 22px;
+    bottom: 100%;
+    z-index: 2;
+    margin-bottom: -2px;
+    pointer-events: none;
 }
+.pincl-says--peek .pincl-says__fig { height: 29px; }
+.pincl-says--peek .pincl-says__bubble { margin-bottom: 8px; white-space: nowrap; }
 
 /* Banner recenzí: překryv ve velikosti fotky (fotka se ořezává zprava doleva
    a vystředěně na výšku – object-position 100% 50%), Srdcařova bublina

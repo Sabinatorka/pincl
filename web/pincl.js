@@ -625,14 +625,34 @@
             row.insertAdjacentHTML("beforeend", pinclSays("novacek", "Nejdřív vyzkoušet? To beru!", "pincl-says--club"));
         }
 
-        const blogPill = document.querySelector(".pincl-blog .pincl-blog__pill");
-        if (blogPill && !document.querySelector(".pincl-blog .pincl-says")) {
-            const row = document.createElement("div");
-            row.className = "pincl-says-row pincl-says-row--blog";
-            blogPill.parentNode.insertBefore(row, blogPill);
-            row.appendChild(blogPill);
-            row.insertAdjacentHTML("beforeend", pinclSays("nerd", "Technicky vzato, tohle je povinná četba.", "pincl-says--blog"));
+        /* Nerd vykukuje zpoza horního okraje první karty blogu */
+        const blogItem = document.querySelector(".pincl-blog .news-item");
+        if (blogItem && !document.querySelector(".pincl-blog .pincl-says")) {
+            blogItem.insertAdjacentHTML("afterbegin", pinclSays("nerd", "Technicky vzato, tohle je povinná četba.", "pincl-says--blog pincl-says--peek"));
         }
+
+        pinclSaysAnimate();
+    }
+
+    /* Postavy se objeví, až k nim návštěvník doroluje (Prcek vyskočí,
+       Nerd vykoukne, Nováček poskočí). Bez podpory nebo s omezeným
+       pohybem jsou vidět rovnou. */
+    function pinclSaysAnimate() {
+        if (!("IntersectionObserver" in window)) return;
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (!window.pinclSaysObserver) {
+            window.pinclSaysObserver = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add("is-in");
+                    window.pinclSaysObserver.unobserve(entry.target);
+                });
+            }, { threshold: 0.9, rootMargin: "0px 0px -60px 0px" });
+        }
+        document.querySelectorAll(".pincl-says:not(.pincl-says--anim)").forEach(function (el) {
+            el.classList.add("pincl-says--anim");
+            window.pinclSaysObserver.observe(el);
+        });
     }
 
     function addBenefitBuddies() {

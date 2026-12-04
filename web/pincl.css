@@ -16931,3 +16931,7 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
         white-space: normal !important;
     }
 }
+@media (min-width: 992px) {
+    #header .navigation-in ul.menu-level-2 > li { min-height: 0 !important; height: auto !important; }
+    #header .navigation-in ul.menu-level-2 > li > div { min-height: 0 !important; height: auto !important; display: flex !important; align-items: center; }
+}

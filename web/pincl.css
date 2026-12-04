@@ -17346,7 +17346,7 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
 /* Blog: Nerd vykukuje zpoza horního okraje první karty – vidět je jen hlava,
    tělo „schovává“ karta; bublina vedle něj nad kartou */
 .pincl-blog .news-item:has(.pincl-says--peek) { position: relative; }
-.pincl-blog:has(.pincl-says--peek) .pincl-blog__head { margin-bottom: 52px; }
+.pincl-blog .news-wrapper:has(.pincl-says--peek) { padding-top: 40px; }
 .pincl-says--peek {
     position: absolute;
     left: 22px;
@@ -17356,7 +17356,9 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
     pointer-events: none;
 }
 .pincl-says--peek .pincl-says__fig { width: 68px; height: 39px; }
-.pincl-says--peek .pincl-says__bubble { margin-bottom: 8px; white-space: nowrap; }
+.pincl-says--peek .pincl-says__bubble { margin-bottom: 8px; }
+@media (min-width: 768px) { .pincl-says--peek .pincl-says__bubble { white-space: nowrap; } }
+@media (max-width: 767px) { .pincl-says--peek { right: 12px; } }
 
 /* Banner recenzí: překryv ve velikosti fotky (fotka se ořezává zprava doleva
    a vystředěně na výšku – object-position 100% 50%), Srdcařova bublina

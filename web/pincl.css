@@ -17431,7 +17431,7 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
    záporný horní okraj = řádek se štítkem nezvýší (nic neposkočí) */
 .pincl-cat-badgerow { display: flex; align-items: flex-end; gap: 10px; margin: 0 0 16px; }
 .pincl-cat-badgerow .pincl-category-intro__badge { margin: 0 !important; flex: 0 0 auto; }
-.pincl-says--badge { margin-top: -28px; min-width: 0; }
+.pincl-says--badge { margin-top: -24px; min-width: 0; }
 .pincl-says--badge .pincl-says__bubble { margin-bottom: 14px; }
 /* bublina vždy na jeden řádek (jinak by řádek se štítkem po načtení poskočil);
    na nejužších telefonech kratší hláška */
@@ -17441,9 +17441,13 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
     .pincl-says--badge .pincl-says__fig { width: 44px; }
     .pincl-says--badge { margin-top: -18px; }
 }
-@media (max-width: 359px) {
-    .pincl-cat-badgerow { gap: 4px; }
-    .pincl-says--badge .pincl-says__fig { width: 38px; }
+/* krátká hláška podle šířky karty (ne obrazovky) – dlouhá se vejde až od ~440 px karty */
+.pincl-category-intro__card { container-type: inline-size; }
+@container (max-width: 440px) {
     .pincl-says--badge .pincl-says__long { display: none; }
     .pincl-says--badge .pincl-says__short { display: inline; }
+}
+@container (max-width: 300px) {
+    .pincl-cat-badgerow { gap: 4px; }
+    .pincl-says--badge .pincl-says__fig { width: 38px; }
 }

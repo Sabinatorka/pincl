@@ -641,7 +641,17 @@
     function addCategoryCharacters() {
         const card = document.querySelector(".pincl-category-intro__card");
         if (!card || card.querySelector(".pincl-says")) return;
+        /* telefon: vykukuje zpoza horní hrany karty */
         card.insertAdjacentHTML("beforeend", pinclSays("novacek", "Nevím, kde začít…", "pincl-says--peek pincl-says--intro"));
+        /* od 576 px: stojí vedle štítku „Kategorie her“ (CSS ukazuje vždy jen jednoho) */
+        const badge = card.querySelector(".pincl-category-intro__badge");
+        if (badge) {
+            const row = document.createElement("div");
+            row.className = "pincl-cat-badgerow";
+            badge.parentNode.insertBefore(row, badge);
+            row.appendChild(badge);
+            row.insertAdjacentHTML("beforeend", pinclSays("novacek", "Nevím, kde začít…", "pincl-says--badge"));
+        }
         pinclSaysAnimate();
     }
 

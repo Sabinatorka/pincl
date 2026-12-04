@@ -17310,7 +17310,8 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
 
 /* Výběr podle věku: Prcek stojí na horním okraji dlaždic (vyskočí zpoza nich) */
 .pincl-says { letter-spacing: normal; text-transform: none; font-weight: 400; }
-.pincl-age-peek { position: relative; height: 0; z-index: 3; }
+.pincl-age-peek { position: relative; height: 0; z-index: 3; margin-top: 22px; }
+@media (min-width: 768px) { .pincl-age-peek { margin-top: 8px; } }
 .pincl-says--age { position: absolute; left: 18px; bottom: -2px; }
 @media (min-width: 768px) { .pincl-says--age { left: 28px; } }
 

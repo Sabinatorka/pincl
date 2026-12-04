@@ -17156,7 +17156,7 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
 .pincl-review__photo {
     grid-area: photo;
     position: relative;
-    aspect-ratio: 877 / 560;
+    aspect-ratio: 877 / 632;
 }
 .pincl-review__photo img {
     display: block;
@@ -17174,7 +17174,6 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
 }
 @media (min-width: 768px) {
     .pincl-review { margin-top: 56px; }
-    .pincl-review__photo { aspect-ratio: 877 / 470; }
 }
 
 /* Počítač: text vlevo, fotka vpravo s vlnkou */

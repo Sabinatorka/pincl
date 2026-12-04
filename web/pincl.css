@@ -17431,8 +17431,8 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
    záporný horní okraj = řádek se štítkem nezvýší (nic neposkočí) */
 .pincl-cat-badgerow { display: flex; align-items: flex-end; gap: 10px; margin: 0 0 16px; }
 .pincl-cat-badgerow .pincl-category-intro__badge { margin: 0 !important; flex: 0 0 auto; }
-.pincl-says--badge { margin-top: -21px; min-width: 0; }
-/* postavička nesmí být vyšší než štítek + záporný okraj, jinak řádek po vložení povyroste */
+/* pevná nízká výška: postavička přečuhuje nahoru, řádek se štítkem nikdy nepovyroste (nic neposkočí) */
+.pincl-says--badge { height: 22px; margin-top: 0; align-items: flex-end; min-width: 0; }
 .pincl-says--badge .pincl-says__fig { width: 48px; }
 .pincl-says--badge .pincl-says__bubble { margin-bottom: 14px; }
 /* bublina vždy na jeden řádek (jinak by řádek se štítkem po načtení poskočil);
@@ -17441,7 +17441,6 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
 .pincl-says__short { display: none; }
 @media (max-width: 575px) {
     .pincl-says--badge .pincl-says__fig { width: 44px; }
-    .pincl-says--badge { margin-top: -18px; }
 }
 /* krátká hláška podle šířky karty (ne obrazovky) – dlouhá se vejde až od ~380 px karty */
 .pincl-category-intro__card { container-type: inline-size; }

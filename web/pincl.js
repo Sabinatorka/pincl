@@ -648,7 +648,7 @@
             row.className = "pincl-cat-badgerow";
             badge.parentNode.insertBefore(row, badge);
             row.appendChild(badge);
-            row.insertAdjacentHTML("beforeend", pinclSays("novacek", "Nevím, kde začít…", "pincl-says--badge"));
+            row.insertAdjacentHTML("beforeend", pinclSays("novacek", '<span class="pincl-says__long">Nevím, kde začít…</span><span class="pincl-says__short">Kde začít?</span>', "pincl-says--badge"));
         }
         pinclSaysAnimate();
     }

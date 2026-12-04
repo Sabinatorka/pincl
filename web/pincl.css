@@ -17433,6 +17433,7 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
 .pincl-says--intro .pincl-says__bubble { margin: 0 4px 26px 0; }
 .pincl-says--intro .pincl-says__bubble::before { left: auto; right: -6px; clip-path: polygon(0 0, 100% 100%, 0 100%); }
 @media (max-width: 991px) {
-    .pincl-category-intro:has(.pincl-says--intro) { margin-top: 44px; }
+    /* místo vyhrazené předem (ne až po vložení Nováčka), ať obsah neposkočí */
+    #content .pincl-category-intro { margin-top: 44px; }
     .pincl-says--intro.pincl-says--peek { right: 28px; }
 }

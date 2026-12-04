@@ -622,7 +622,7 @@
             row.className = "pincl-says-row";
             clubPill.parentNode.insertBefore(row, clubPill);
             row.appendChild(clubPill);
-            row.insertAdjacentHTML("beforeend", pinclSays("novacek", "Nejdřív vyzkoušet, pak koupit? To beru.", "pincl-says--club"));
+            row.insertAdjacentHTML("beforeend", pinclSays("novacek", "Nejdřív vyzkoušet? To beru!", "pincl-says--club"));
         }
 
         const blogPill = document.querySelector(".pincl-blog .pincl-blog__pill");

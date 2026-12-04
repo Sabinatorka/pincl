@@ -17346,7 +17346,7 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
 /* Blog: Nerd vykukuje zpoza horního okraje první karty – vidět je jen hlava,
    tělo „schovává“ karta; bublina vedle něj nad kartou */
 .pincl-blog .news-item:has(.pincl-says--peek) { position: relative; }
-.pincl-blog .news-wrapper:has(.pincl-says--peek) { padding-top: 40px; }
+.pincl-blog .news-wrapper:has(.pincl-says--peek) { padding-top: 44px !important; }
 .pincl-says--peek {
     position: absolute;
     left: 22px;

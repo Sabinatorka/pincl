@@ -17290,15 +17290,8 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
     .pincl-says:hover .pincl-buddy__arm-r { animation: pincl-buddy-wave 0.45s ease-in-out infinite alternate; }
 }
 
-/* Výběr podle věku: Prcek vpravo vedle nadpisu, pod 992 px pod popiskem */
-#pincl-age-picker .pincl-age-heading { position: relative; }
+/* Výběr podle věku: Prcek pod popiskem, uprostřed */
 .pincl-says--age { margin-top: 10px; }
-@media (min-width: 992px) {
-    .pincl-says--age { position: absolute; right: 0; top: -14px; margin: 0; }
-}
-@media (min-width: 992px) and (max-width: 1199px) {
-    .pincl-says--age .pincl-says__bubble { max-width: 9em; }
-}
 
 /* Pinčlovna: Nováček pod tlačítkem */
 .pincl-says--club { margin-top: 6px; }

@@ -17343,7 +17343,12 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
 .pincl-says--club { margin: 0 0 calc(-1 * var(--club-pb)) auto; }
 .pincl-says--club .pincl-says__fig { width: 56px; height: 42px; }
 .pincl-says--club .pincl-says__bubble { margin-bottom: 16px; }
-@media (min-width: 576px) { .pincl-says--club { margin-left: 0; } }
+@media (min-width: 576px) {
+    .pincl-club__btnrow { flex-wrap: nowrap; }
+    .pincl-club__btnrow .pincl-club__btn { flex: 0 0 auto; }
+    .pincl-says--club { margin-left: 0; flex: 0 1 auto; min-width: 0; }
+    .pincl-says--club .pincl-says__bubble { max-width: 8em; }
+}
 
 /* Blog: Nerd vykukuje zpoza horního okraje první karty – vidět je jen hlava,
    tělo „schovává“ karta; bublina vedle něj nad kartou */

@@ -625,9 +625,13 @@
             row.insertAdjacentHTML("beforeend", pinclSays("novacek", "Nejdřív vyzkoušet, pak koupit? To beru.", "pincl-says--club"));
         }
 
-        const blogTitles = document.querySelector(".pincl-blog .pincl-blog__titles");
-        if (blogTitles && !document.querySelector(".pincl-blog .pincl-says")) {
-            blogTitles.insertAdjacentHTML("afterend", pinclSays("nerd", "Technicky vzato, tohle je povinná četba.", "pincl-says--blog"));
+        const blogPill = document.querySelector(".pincl-blog .pincl-blog__pill");
+        if (blogPill && !document.querySelector(".pincl-blog .pincl-says")) {
+            const row = document.createElement("div");
+            row.className = "pincl-says-row pincl-says-row--blog";
+            blogPill.parentNode.insertBefore(row, blogPill);
+            row.appendChild(blogPill);
+            row.insertAdjacentHTML("beforeend", pinclSays("nerd", "Technicky vzato, tohle je povinná četba.", "pincl-says--blog"));
         }
     }
 

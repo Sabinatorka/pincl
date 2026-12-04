@@ -653,6 +653,80 @@
         pinclSaysAnimate();
     }
 
+    /* PINČL – STRÁNKA 404 („Políčko 404“)
+       Akční karta jako z deskovky, zpoza karty vykukuje Chaotik.
+       Vpravo nadpis, hledání („Hodit znovu“) a návrat na úvod („Na start“).
+       Dole tipy na hry: první 4 z Nejprodávanějších ve Společenských hrách
+       (načtou se dodatečně, ať se samy aktualizují). Vzhled v pincl.css (404). */
+    function addNotFoundPage() {
+        if (!document.body.classList.contains("in-404")) return;
+        const main = document.getElementById("content");
+        if (!main || document.getElementById("pincl-404")) return;
+
+        const headerForm = document.querySelector("#header form[action*='ProductSearch']");
+        const lang = headerForm && headerForm.querySelector("input[name='language']");
+        const arrow = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+        const die = '<svg class="pincl-404__die" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="8"/><circle cx="12" cy="12" r="3.4"/><circle cx="28" cy="28" r="3.4"/><circle cx="20" cy="20" r="3.4"/></svg>';
+
+        const html =
+            '<section id="pincl-404" class="pincl-404" aria-labelledby="pincl-404-title">' +
+                '<div class="pincl-404__top">' +
+                    '<div class="pincl-404__cardwrap">' +
+                        '<div class="pincl-404__card">' +
+                            pinclSays("chaotik", "To nebyla moje vina!", "pincl-says--peek pincl-says--card404") +
+                            '<span class="pincl-404__label">Akční karta</span>' +
+                            '<span class="pincl-404__num">404</span>' +
+                            '<span class="pincl-404__bad">Smůla!<br>Stoupl sis na prázdné pole.</span>' +
+                            '<span class="pincl-404__hint">Vrať se na start, nebo hoď znovu.</span>' +
+                            die +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="pincl-404__text">' +
+                        '<h1 id="pincl-404-title" class="pincl-404__title">Tohle políčko <em>na plánu není.</em></h1>' +
+                        '<p class="pincl-404__lead">Stránka, kterou hledáš, neexistuje nebo se přesunula. Zkus hru najít, nebo začni znovu od startu.</p>' +
+                        '<form class="pincl-404__search" action="/action/ProductSearch/prepareString/" method="' + ((headerForm && headerForm.getAttribute("method")) || "get") + '" role="search">' +
+                            (lang ? '<input type="hidden" name="language" value="' + lang.value + '">' : '') +
+                            '<input class="pincl-404__input" type="search" name="string" placeholder="Jakou hru hledáš?" aria-label="Jakou hru hledáš?" required>' +
+                            '<button class="pincl-404__roll" type="submit">Hodit znovu</button>' +
+                        '</form>' +
+                        '<a class="pincl-404__home" href="/">Na start ' + arrow + '</a>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="pincl-404__tips" hidden>' +
+                    '<p class="pincl-404__tips-title">Než se vrátíš, tyhle hry tě nezklamou:</p>' +
+                    '<div class="pincl-404__list"></div>' +
+                '</div>' +
+            '</section>';
+
+        main.insertAdjacentHTML("afterbegin", html);
+        pinclSaysAnimate();
+
+        fetch("/spolecenske-deskove-hry/", { credentials: "same-origin" })
+            .then(function (r) { return r.ok ? r.text() : ""; })
+            .then(function (text) {
+                if (!text) return;
+                const doc = new DOMParser().parseFromString(text, "text/html");
+                const items = [...doc.querySelectorAll("#productsTop .product")].slice(0, 4);
+                if (!items.length) return;
+                const list = document.querySelector("#pincl-404 .pincl-404__list");
+                list.innerHTML = items.map(function (item) {
+                    const link = item.querySelector("a.image") || item.querySelector("a[href]");
+                    const img = item.querySelector("img");
+                    const nameEl = item.querySelector(".p-in .name, .p-in a[href] span, .p-in a[href]");
+                    const name = (nameEl && nameEl.textContent.trim()) || (img && img.getAttribute("alt")) || "";
+                    const price = item.querySelector(".price-final");
+                    const src = img && (img.getAttribute("data-src") || img.getAttribute("src"));
+                    return '<a class="pincl-404__game" href="' + (link ? link.getAttribute("href") : "/") + '">' +
+                               (src ? '<img src="' + src + '" alt="" loading="lazy" width="72" height="72">' : '') +
+                               '<span class="pincl-404__game-name">' + escapeHtml(name) + '</span>' +
+                               (price ? '<span class="pincl-404__game-price">' + escapeHtml(price.textContent.trim()) + '</span>' : '') +
+                           '</a>';
+                }).join("");
+                list.parentNode.hidden = false;
+            })
+            .catch(function () {});
+    }
+
     /* Postavy se objeví, až k nim návštěvník doroluje (Prcek vyskočí,
        Nerd vykoukne, Nováček poskočí). Bez podpory nebo s omezeným
        pohybem jsou vidět rovnou. */
@@ -1914,6 +1988,7 @@
         addBenefitBuddies();
         addHomeCharacters();
         addCategoryCharacters();
+        addNotFoundPage();
         addPinclovnaBanner();
         reorderProductCards();
         setSearchPlaceholder();

@@ -17442,6 +17442,8 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
     .pincl-says--badge { margin-top: -18px; }
 }
 @media (max-width: 359px) {
+    .pincl-cat-badgerow { gap: 4px; }
+    .pincl-says--badge .pincl-says__fig { width: 38px; }
     .pincl-says--badge .pincl-says__long { display: none; }
     .pincl-says--badge .pincl-says__short { display: inline; }
 }

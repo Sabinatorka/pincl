@@ -469,7 +469,8 @@
        Pořadí odpovídá pořadí výhod v administraci: 1. hra pro každý stůl
        (kostka), 2. poštovné (balík), 3. servis (bublina), 4. věrnost (dárek).
        Animace při najetí je v pincl.css (PANĎULÁCI). */
-    function pinclBuddySvg(color, dark, prop, hat) {
+    function pinclBuddySvg(color, dark, prop, hat, face) {
+        face = face || [];
         const props = {
             /* jen otevřená dlaň – na mávání */
             wave: '<circle cx="66" cy="36" r="5.5" fill="' + color + '"/>',
@@ -511,8 +512,45 @@
                 '<rect x="61" y="26" width="17" height="13" rx="2" fill="#E8584A" stroke="#9C2E25" stroke-width="2"/>' +
                 '<rect x="59.5" y="22" width="20" height="6" rx="2" fill="#E8584A" stroke="#9C2E25" stroke-width="2"/>' +
                 '<path d="M69.5 22v17" stroke="#FFD15C" stroke-width="2.6"/>' +
-                '<path d="M69.5 22c-2-4-7-5-6-1.5 1 2.5 6 1.5 6 1.5zm0 0c2-4 7-5 6-1.5-1 2.5-6 1.5-6 1.5z" fill="#FFD15C" stroke="#C99400" stroke-width="1"/>'
+                '<path d="M69.5 22c-2-4-7-5-6-1.5 1 2.5 6 1.5 6 1.5zm0 0c2-4 7-5 6-1.5-1 2.5-6 1.5-6 1.5z" fill="#FFD15C" stroke="#C99400" stroke-width="1"/>',
+            /* dárek pro červeného Srdcaře – světlá krabice, ať nesplyne s tělem */
+            giftLight:
+                '<rect x="61" y="26" width="17" height="13" rx="2" fill="#FFF4E0" stroke="#A8323A" stroke-width="2"/>' +
+                '<rect x="59.5" y="22" width="20" height="6" rx="2" fill="#FFF4E0" stroke="#A8323A" stroke-width="2"/>' +
+                '<path d="M69.5 22v17" stroke="#D9474B" stroke-width="2.6"/>' +
+                '<path d="M69.5 22c-2-4-7-5-6-1.5 1 2.5 6 1.5 6 1.5zm0 0c2-4 7-5 6-1.5-1 2.5-6 1.5-6 1.5z" fill="#D9474B" stroke="#A8323A" stroke-width="1"/>',
+            heart:
+                '<path d="M70 40 C57 31 58 21 64.5 21 C67.5 21 70 24 70 24 C70 24 72.5 21 75.5 21 C82 21 83 31 70 40Z" fill="#FFD3D8" stroke="#A8323A" stroke-width="2" stroke-linejoin="round"/>' +
+                '<path d="M63.5 25.5 q1-2 3-2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>',
+            d20:
+                '<path d="M70 17.5 L80 23.2 L80 34.8 L70 40.5 L60 34.8 L60 23.2Z" fill="#fff" stroke="#1E1E1E" stroke-width="2" stroke-linejoin="round"/>' +
+                '<path d="M70 17.5 L64.5 30.5 L75.5 30.5Z M60 23.2 L64.5 30.5 L60 34.8 M80 23.2 L75.5 30.5 L80 34.8 M64.5 30.5 L70 40.5 L75.5 30.5" fill="none" stroke="#1E1E1E" stroke-width="1.2" stroke-linejoin="round"/>',
+            rulebook:
+                '<rect x="57.5" y="18" width="23" height="21" rx="2" fill="#8B5A2B" stroke="#4A2E14" stroke-width="2"/>' +
+                '<rect x="57.5" y="34.5" width="23" height="4.5" fill="#F5E6C8" stroke="#4A2E14" stroke-width="1.5"/>' +
+                '<path d="M61.5 23.5h15M61.5 28h10" stroke="#FFD15C" stroke-width="2.2" stroke-linecap="round"/>',
+            question:
+                '<path d="M60 18h18a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-9l-5 5v-5h-4a4 4 0 0 1-4-4v-10a4 4 0 0 1 4-4z" fill="#fff" stroke="#1E1E1E" stroke-width="2"/>' +
+                '<path d="M66 24.2 q0-3.4 3.4-3.4 q3.4 0 3.4 3 q0 2.2-2.4 3.2 q-1 .5-1 2" fill="none" stroke="#1E1E1E" stroke-width="2.2" stroke-linecap="round"/>' +
+                '<circle cx="69.4" cy="32.6" r="1.4" fill="#1E1E1E"/>',
+            lollipop:
+                '<path d="M66 37 L73 21" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>' +
+                '<circle cx="75" cy="16" r="7.5" fill="#FF7FA8" stroke="#D24C7C" stroke-width="1.5"/>' +
+                '<path d="M75 16 m-4 0 a4 4 0 1 0 4 -4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>' +
+                '<circle cx="66" cy="35" r="5.5" fill="' + color + '"/>'
         };
+        const has = function (f) { return face.indexOf(f) !== -1; };
+        /* znaky postav (karty postav: postavy/pajdulaci.html) */
+        const faceExtra =
+            (has("glasses") ? '<g fill="none" stroke="#1E1E1E" stroke-width="1.8"><circle cx="33.35" cy="29" r="6.4"/><circle cx="46.65" cy="29" r="6.4"/><path d="M39.6 28.2 q.4-.8 .8 0"/><path d="M27 27.5 l-5-2 M53 27.5 l5-2"/></g>' : "") +
+            (has("mustache") ? '<path d="M32 35.6 Q35.5 31.6 40 34.6 Q44.5 31.6 48 35.6 Q44.5 38.2 40 36.4 Q35.5 38.2 32 35.6Z" fill="#E9E2D6" stroke="#B9B0A2" stroke-width=".8"/><path d="M28.5 21.5 l7 1.2 M51.5 21.5 l-7 1.2" stroke="#E9E2D6" stroke-width="2.6" stroke-linecap="round"/>' : "") +
+            (has("brows") ? '<path d="M29 21.2 l7.5 1.6 M44 22.2 l7-2.4" stroke="#1E1E1E" stroke-width="1.8" stroke-linecap="round"/>' : "");
+        const rightEye = has("wink")
+            ? '<path d="M42.5 29.5 q4.2 -3.6 8.4 0" fill="none" stroke="#1E1E1E" stroke-width="2.2" stroke-linecap="round"/>'
+            : '<ellipse cx="46.65" cy="29" rx="4" ry="5.1" fill="#1E1E1E"/><circle cx="48" cy="26.9" r="1.5" fill="#fff"/><circle cx="45.7" cy="30.3" r=".75" fill="#fff"/>';
+        const mouth = has("open")
+            ? '<path d="M36 34.4 Q40 40.5 44 34.4 Z" fill="#1E1E1E"/>'
+            : '<path d="M36.2 34.7 Q40 38.5 43.8 34.7" fill="none" stroke="#1E1E1E" stroke-width="1.9" stroke-linecap="round"/>';
         return (
             '<svg class="pincl-buddy" viewBox="0 0 84 92" aria-hidden="true">' +
                 '<ellipse class="pincl-buddy__shadow" cx="40" cy="87" rx="18" ry="3.6" fill="rgba(0,0,0,.13)"/>' +
@@ -531,13 +569,12 @@
                     : '') +
                     '<g class="pincl-buddy__eyes">' +
                         '<ellipse cx="33.35" cy="29" rx="4" ry="5.1" fill="#1E1E1E"/>' +
-                        '<ellipse cx="46.65" cy="29" rx="4" ry="5.1" fill="#1E1E1E"/>' +
-                        '<circle cx="34.7" cy="26.9" r="1.5" fill="#fff"/><circle cx="48" cy="26.9" r="1.5" fill="#fff"/>' +
-                        '<circle cx="32.4" cy="30.3" r=".75" fill="#fff"/><circle cx="45.7" cy="30.3" r=".75" fill="#fff"/>' +
+                        '<circle cx="34.7" cy="26.9" r="1.5" fill="#fff"/><circle cx="32.4" cy="30.3" r=".75" fill="#fff"/>' +
+                        rightEye +
                     '</g>' +
                     '<ellipse cx="27.6" cy="34.7" rx="3.2" ry="2.2" fill="rgba(255,120,140,.55)"/>' +
                     '<ellipse cx="52.4" cy="34.7" rx="3.2" ry="2.2" fill="rgba(255,120,140,.55)"/>' +
-                    '<path d="M36.2 34.7 Q40 38.5 43.8 34.7" fill="none" stroke="#1E1E1E" stroke-width="1.9" stroke-linecap="round"/>' +
+                    mouth + faceExtra +
                     /* pravá ručka s předmětem */
                     '<g class="pincl-buddy__arm-r">' +
                         '<path d="M50 50 L66 38" fill="none" stroke="' + color + '" stroke-width="11" stroke-linecap="round"/>' +
@@ -548,22 +585,64 @@
         );
     }
 
+    /* PINČL – POSTAVY (pajduláci s povahou)
+       Barva a znak se nemění, viz karty postav (postavy/pajdulaci.html).
+       pinclSays(postava, hláška) = pajdulák s bublinou; vzhled v pincl.css (POSTAVY). */
+    const PINCL_CHARS = {
+        strateg:   { color: "#149DA8", prop: "clipboard", face: ["brows"] },
+        dobrodruh: { color: "#B9773A", prop: "sword", hat: "#6B4423" },
+        chaotik:   { color: "#EE7B30", prop: "dice", face: ["wink", "open"] },
+        srdcar:    { color: "#D9474B", prop: "heart" },
+        nerd:      { color: "#2E8FD0", prop: "d20", face: ["glasses"] },
+        veteran:   { color: "#3B5566", prop: "rulebook", face: ["mustache"] },
+        novacek:   { color: "#69B578", prop: "question", face: ["open"] },
+        prcek:     { color: "#F2B705", prop: "lollipop", face: ["open"], small: true }
+    };
+    function pinclCharSvg(key, prop) {
+        const c = PINCL_CHARS[key];
+        return pinclBuddySvg(c.color, c.color, prop || c.prop, c.hat, c.face);
+    }
+    function pinclSays(key, text, extraClass) {
+        const c = PINCL_CHARS[key];
+        return '<div class="pincl-says pincl-says--' + key + (c.small ? ' pincl-says--small' : '') + (extraClass ? ' ' + extraClass : '') + '" style="--pincl-says-c:' + c.color + '">' +
+                   '<span class="pincl-says__fig">' + pinclCharSvg(key) + '</span>' +
+                   '<span class="pincl-says__bubble">' + text + '</span>' +
+               '</div>';
+    }
+
+    /* Postavy na úvodní stránce – v každém bloku nejvýš jedna */
+    function addHomeCharacters() {
+        if (!document.body.classList.contains("type-index")) return;
+        const spots = [
+            ["#pincl-age-picker .pincl-age-heading", "prcek", "Mně už jsou skoro čtyři!", "pincl-says--age"],
+            ["#pincl-club .pincl-club__text", "novacek", "Nejdřív vyzkoušet, pak koupit? To beru.", "pincl-says--club"],
+            [".pincl-blog .pincl-blog__titles", "nerd", "Technicky vzato, tohle je povinná četba.", "pincl-says--blog"]
+        ];
+        spots.forEach(function (spot) {
+            const host = document.querySelector(spot[0]);
+            if (!host || host.querySelector(".pincl-says")) return;
+            host.insertAdjacentHTML("beforeend", pinclSays(spot[1], spot[2], spot[3]));
+        });
+    }
+
     function addBenefitBuddies() {
         const items = document.querySelectorAll(".benefitBanner .benefitBanner__item");
         if (!items.length) return;
 
+        /* ikonky výhod: barva a znak postavy, předmět podle výhody
+           (Chaotik – hra pro každý stůl, Dobrodruh – poštovné, Veterán – servis, Srdcař – věrnostní program) */
         const buddies = [
-            ["#E8584A", "#B83E33", "dice"],
-            ["#FFBB00", "#D39A00", "parcel"],
-            ["#149DA8", "#0F7E86", "bubble"],
-            ["#2E8FD0", "#1F6FA6", "gift"]
+            ["chaotik", "dice"],
+            ["dobrodruh", "parcel"],
+            ["veteran", "bubble"],
+            ["srdcar", "giftLight"]
         ];
 
         items.forEach(function (item, i) {
             const picture = item.querySelector(".benefitBanner__picture");
             if (!picture || picture.querySelector(".pincl-buddy") || !buddies[i]) return;
             picture.classList.add("has-pincl-buddy");
-            picture.insertAdjacentHTML("afterbegin", pinclBuddySvg(buddies[i][0], buddies[i][1], buddies[i][2]));
+            picture.insertAdjacentHTML("afterbegin", pinclCharSvg(buddies[i][0], buddies[i][1]));
         });
     }
 
@@ -1011,6 +1090,11 @@
                 '</div>' +
                 '<div class="pincl-review__photo">' +
                     '<img src="' + live + file + '" data-fallback="' + dev + file + '" alt="Hráči se smějí u deskové hry v herně PINČL" loading="lazy" width="877" height="632">' +
+                    /* překryv přesně ve velikosti fotky – Srdcař zakryje zapečenou ukázkovou recenzi */
+                    '<div class="pincl-review__over" aria-hidden="true"><div class="pincl-review__say">' +
+                        '<span class="pincl-review__say-fig">' + pinclCharSvg("srdcar") + '</span>' +
+                        '<span class="pincl-review__say-text">Díky, že hraješ s&nbsp;námi!</span>' +
+                    '</div></div>' +
                 '</div>' +
                 '<svg class="pincl-review__meeple" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 C40 4 44 10 44 16 C44 20 42 22 40 24 C48 25 60 28 60 34 C60 38 54 38 48 37 L50 58 C50 60 48 61 46 61 H38 L32 50 L26 61 H18 C16 61 14 60 14 58 L16 37 C10 38 4 38 4 34 C4 28 16 25 24 24 C22 22 20 20 20 16 C20 10 24 4 32 4 Z"/></svg>' +
             '</section>';
@@ -1781,6 +1865,7 @@
         addFooterBuddy();
         addHeroPickFigures();
         addBenefitBuddies();
+        addHomeCharacters();
         addPinclovnaBanner();
         reorderProductCards();
         setSearchPlaceholder();

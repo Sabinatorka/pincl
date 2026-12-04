@@ -611,18 +611,19 @@
     function addHomeCharacters() {
         if (!document.body.classList.contains("type-index")) return;
 
-        /* Prcek vyskočí zpoza horního okraje dlaždic */
-        const ageSlider = document.querySelector("#pincl-age-picker .pincl-age-slider-area");
-        if (ageSlider && !document.querySelector("#pincl-age-picker .pincl-says")) {
-            ageSlider.insertAdjacentHTML("beforebegin", '<div class="pincl-age-peek">' + pinclSays("prcek", "Mně už jsou skoro čtyři!", "pincl-says--age") + '</div>');
+        /* Prcek vedle nadpisu výběru podle věku */
+        const ageTitle = document.querySelector("#pincl-age-picker .pincl-age-heading h2");
+        if (ageTitle && !ageTitle.querySelector(".pincl-says")) {
+            ageTitle.insertAdjacentHTML("beforeend", pinclSays("prcek", "Mně už jsou skoro čtyři!", "pincl-says--age"));
         }
 
-        const clubPill = document.querySelector("#pincl-club .pincl-club__pill");
-        if (clubPill && !document.querySelector("#pincl-club .pincl-says")) {
+        /* Nováček vykukuje zpoza spodního okraje karty Pinčlovny, vedle tlačítka */
+        const clubBtn = document.querySelector("#pincl-club .pincl-club__btn");
+        if (clubBtn && !document.querySelector("#pincl-club .pincl-says")) {
             const row = document.createElement("div");
-            row.className = "pincl-says-row";
-            clubPill.parentNode.insertBefore(row, clubPill);
-            row.appendChild(clubPill);
+            row.className = "pincl-club__btnrow";
+            clubBtn.parentNode.insertBefore(row, clubBtn);
+            row.appendChild(clubBtn);
             row.insertAdjacentHTML("beforeend", pinclSays("novacek", "Nejdřív vyzkoušet? To beru!", "pincl-says--club"));
         }
 

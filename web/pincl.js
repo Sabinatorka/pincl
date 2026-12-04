@@ -990,7 +990,7 @@
                         '<path class="pincl-review__bubble" d="M22 4 H158 A18 18 0 0 1 176 22 V46 A18 18 0 0 1 158 64 H150 L156 74 L138 64 H22 A18 18 0 0 1 4 46 V22 A18 18 0 0 1 22 4 Z"/>' +
                         '<g class="pincl-review__star">' + stars + '</g>' +
                     '</svg>' +
-                    '<span class="pincl-review__pill">PINČL</span>' +
+                    '<span class="pincl-review__pill">Recenze</span>' +
                     '<h2 id="pincl-review-title" class="pincl-review__title">Jak se ti u nás <em>hrálo</em>?</h2>' +
                     '<p class="pincl-review__sub"><span>Pomoz nám rozbalit první dojmy.</span></p>' +
                     '<p class="pincl-review__lead">Jsme nový e-shop a každá recenze nám pomůže růst i ukázat dalším hráčům, že PINČL stojí za rozehrání. Napiš, jak se ti nakupovalo nebo co tě potěšilo.</p>' +

@@ -17036,7 +17036,8 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
     border-radius: 999px;
     font-size: 13px;
     font-weight: 800;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     line-height: 1;
     color: #0F7E86;
 }

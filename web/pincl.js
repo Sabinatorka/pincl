@@ -636,6 +636,15 @@
         pinclSaysAnimate();
     }
 
+    /* Postava v úvodní kartě kategorie (popis kategorie z administrace):
+       Nováček vykukuje zpoza horní hrany karty nad poznámkou „Začni jednoduše“. */
+    function addCategoryCharacters() {
+        const card = document.querySelector(".pincl-category-intro__card");
+        if (!card || card.querySelector(".pincl-says")) return;
+        card.insertAdjacentHTML("beforeend", pinclSays("novacek", "Nevím, kde začít…", "pincl-says--peek pincl-says--intro"));
+        pinclSaysAnimate();
+    }
+
     /* Postavy se objeví, až k nim návštěvník doroluje (Prcek vyskočí,
        Nerd vykoukne, Nováček poskočí). Bez podpory nebo s omezeným
        pohybem jsou vidět rovnou. */
@@ -1896,6 +1905,7 @@
         addHeroPickFigures();
         addBenefitBuddies();
         addHomeCharacters();
+        addCategoryCharacters();
         addPinclovnaBanner();
         reorderProductCards();
         setSearchPlaceholder();

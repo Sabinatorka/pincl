@@ -17426,3 +17426,13 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
     .pincl-review__photo { container-type: size; }
     .pincl-review__over { width: max(100cqw, 138.77cqh); }
 }
+
+/* Úvodní karta kategorie: Nováček vykukuje zpoza horní hrany vpravo
+   (nad poznámkou „Začni jednoduše“), bublina vlevo od něj */
+.pincl-says--intro.pincl-says--peek { left: auto; right: 70px; flex-direction: row-reverse; }
+.pincl-says--intro .pincl-says__bubble { margin: 0 4px 26px 0; }
+.pincl-says--intro .pincl-says__bubble::before { left: auto; right: -6px; clip-path: polygon(0 0, 100% 100%, 0 100%); }
+@media (max-width: 991px) {
+    .pincl-category-intro:has(.pincl-says--intro) { margin-top: 44px; }
+    .pincl-says--intro.pincl-says--peek { right: 28px; }
+}

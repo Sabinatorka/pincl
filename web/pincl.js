@@ -1735,8 +1735,13 @@
             '<span class="pincl-empty__badge">Připravujeme</span>' +
             '<h2 class="pincl-empty__title">Tuhle poličku teprve doplňujeme</h2>' +
             '<p class="pincl-empty__text">Pinčlíci zrovna vybalují krabice a&nbsp;chystají sem nové poklady. Mezitím mrkni, co už na tebe čeká jinde.</p>' +
-            '<ul class="subcategories with-image pincl-empty__tiles"></ul>' +
+            /* Dobrodruh vykukuje zpoza dlaždic s jinými cestami */
+            '<div class="pincl-empty__route">' +
+                pinclSays("dobrodruh", "Tady mapa končí. Zkusíme jinou cestu?", "pincl-says--peek pincl-says--empty") +
+                '<ul class="subcategories with-image pincl-empty__tiles"></ul>' +
+            '</div>' +
             '<p class="pincl-empty__back"></p>';
+        pinclSaysAnimate();
         const backWrap = box.querySelector(".pincl-empty__back");
         /* tlačítko jako „Přejít na PinčloBLOG“ na úvodní stránce, šipka doleva */
         const backHref = back ? back.getAttribute("href") : "/";

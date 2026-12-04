@@ -17609,3 +17609,14 @@ html:not(.pincl-ready) body.in-404 #content { visibility: hidden; min-height: 10
     .pincl-404__top { grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 64px; }
     .pincl-404__card { width: 290px; }
 }
+
+/* Prázdná kategorie: Dobrodruh vykukuje zpoza horní hrany první dlaždice */
+html:root body.type-category #content .pincl-empty__route {
+    position: relative;
+    max-width: 820px;
+    margin: 56px auto 0;
+}
+.pincl-says--empty.pincl-says--peek { left: 24px; }
+@media (max-width: 767px) {
+    html:root body.type-category #content .pincl-empty__route { margin-top: 70px; }
+}

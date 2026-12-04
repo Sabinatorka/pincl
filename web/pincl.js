@@ -611,9 +611,10 @@
     function addHomeCharacters() {
         if (!document.body.classList.contains("type-index")) return;
 
-        const ageTitle = document.querySelector("#pincl-age-picker .pincl-age-heading h2");
-        if (ageTitle && !ageTitle.querySelector(".pincl-says")) {
-            ageTitle.insertAdjacentHTML("beforeend", pinclSays("prcek", "Mně už jsou skoro čtyři!", "pincl-says--age"));
+        /* Prcek vyskočí zpoza horního okraje dlaždic */
+        const ageSlider = document.querySelector("#pincl-age-picker .pincl-age-slider-area");
+        if (ageSlider && !document.querySelector("#pincl-age-picker .pincl-says")) {
+            ageSlider.insertAdjacentHTML("beforebegin", '<div class="pincl-age-peek">' + pinclSays("prcek", "Mně už jsou skoro čtyři!", "pincl-says--age") + '</div>');
         }
 
         const clubPill = document.querySelector("#pincl-club .pincl-club__pill");

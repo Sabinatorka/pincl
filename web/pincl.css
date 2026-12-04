@@ -17308,36 +17308,23 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
     .pincl-says--anim.is-in .pincl-says__bubble { opacity: 1; transform: none; }
 }
 
-/* Výběr podle věku: Prcek na konci nadpisu (pod 1200 px nad nadpisem, uprostřed) */
+/* Výběr podle věku: Prcek stojí na horním okraji dlaždic (vyskočí zpoza nich) */
 .pincl-says { letter-spacing: normal; text-transform: none; font-weight: 400; }
-#pincl-age-picker .pincl-age-heading h2:has(.pincl-says) {
-    display: flex;
-    flex-direction: column-reverse;
-    align-items: center;
-    gap: 2px;
-}
-@media (min-width: 1200px) {
-    #pincl-age-picker .pincl-age-heading h2:has(.pincl-says) {
-        display: table;
-        position: relative;
-        margin-left: auto;
-        margin-right: auto;
-    }
-    .pincl-says--age { position: absolute; left: 100%; bottom: -6px; margin-left: 12px; }
-    .pincl-says--age .pincl-says__bubble { white-space: nowrap; }
-}
+.pincl-age-peek { position: relative; height: 0; z-index: 3; }
+.pincl-says--age { position: absolute; left: 18px; bottom: -2px; }
+@media (min-width: 768px) { .pincl-says--age { left: 28px; } }
 
 /* Pinčlovna: Nováček vpravo vedle štítku, na počítači zasahuje do horního okraje */
 .pincl-says-row {
     justify-self: stretch;
     display: flex;
     align-items: flex-end;
-    justify-content: space-between;
-    gap: 12px;
+    justify-content: flex-start;
+    gap: 10px;
 }
 .pincl-says-row .pincl-says__bubble { max-width: 11.5em; }
 .pincl-says-row > :first-child { flex: 0 0 auto; }
-.pincl-says-row .pincl-says { flex: 1 1 auto; justify-content: flex-end; min-width: 0; }
+.pincl-says-row .pincl-says { flex: 0 1 auto; min-width: 0; }
 @media (max-width: 575px) {
     .pincl-says-row .pincl-says__fig { width: 44px; }
     .pincl-says-row .pincl-says__bubble { margin-bottom: 22px; }
@@ -17346,7 +17333,7 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
 /* Blog: Nerd vykukuje zpoza horního okraje první karty – vidět je jen hlava,
    tělo „schovává“ karta; bublina vedle něj nad kartou */
 .pincl-blog .news-item:has(.pincl-says--peek) { position: relative; }
-.pincl-blog .news-wrapper:has(.pincl-says--peek) { padding-top: 44px !important; }
+.pincl-blog .news-wrapper:has(.pincl-says--peek) { padding-top: 54px !important; }
 .pincl-says--peek {
     position: absolute;
     left: 22px;
@@ -17355,7 +17342,7 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
     margin-bottom: -2px;
     pointer-events: none;
 }
-.pincl-says--peek .pincl-says__fig { width: 68px; height: 39px; }
+.pincl-says--peek .pincl-says__fig { width: 68px; height: 50px; }
 .pincl-says--peek .pincl-says__bubble { margin-bottom: 8px; }
 @media (min-width: 768px) { .pincl-says--peek .pincl-says__bubble { white-space: nowrap; } }
 @media (max-width: 767px) { .pincl-says--peek { right: 12px; } }

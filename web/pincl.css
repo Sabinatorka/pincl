@@ -17318,6 +17318,12 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
     gap: 12px;
 }
 .pincl-says-row .pincl-says__bubble { max-width: 11.5em; }
+.pincl-says-row > :first-child { flex: 0 0 auto; }
+.pincl-says-row .pincl-says { flex: 1 1 auto; justify-content: flex-end; min-width: 0; }
+@media (max-width: 575px) {
+    .pincl-says-row .pincl-says__fig { width: 48px; }
+    .pincl-says-row .pincl-says__bubble { font-size: 19px; margin-bottom: 28px; }
+}
 
 /* Blog: Nerd vedle štítku, od 1200 px ve volném místě mezi nadpisem a tlačítkem */
 .pincl-says--blog .pincl-says__bubble { max-width: 12em; }

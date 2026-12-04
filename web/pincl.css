@@ -16985,3 +16985,12 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
 @media (min-width: 768px) and (max-width: 991px) {
     #header #navigation .navigation-in-bottom { display: none !important; }
 }
+
+/* menu-6: na tabletu (768–991 px) panel dole zaoblený a se stínem jako na počítači */
+@media (min-width: 768px) and (max-width: 991px) {
+    #header .navigation-in ul.menu-level-2 {
+        border: 0 !important;
+        border-radius: 0 0 20px 20px !important;
+        box-shadow: 0 18px 40px rgba(30, 30, 30, .12) !important;
+    }
+}

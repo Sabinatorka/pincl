@@ -1011,8 +1011,8 @@
                 '</div>' +
                 '<div class="pincl-review__photo">' +
                     '<img src="' + live + file + '" data-fallback="' + dev + file + '" alt="Hráči se smějí u deskové hry v herně PINČL" loading="lazy" width="877" height="632">' +
-                                    '</div>' +
-            '<svg class="pincl-review__meeple" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 C40 4 44 10 44 16 C44 20 42 22 40 24 C48 25 60 28 60 34 C60 38 54 38 48 37 L50 58 C50 60 48 61 46 61 H38 L32 50 L26 61 H18 C16 61 14 60 14 58 L16 37 C10 38 4 38 4 34 C4 28 16 25 24 24 C22 22 20 20 20 16 C20 10 24 4 32 4 Z"/></svg>' +
+                '</div>' +
+                '<svg class="pincl-review__meeple" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 C40 4 44 10 44 16 C44 20 42 22 40 24 C48 25 60 28 60 34 C60 38 54 38 48 37 L50 58 C50 60 48 61 46 61 H38 L32 50 L26 61 H18 C16 61 14 60 14 58 L16 37 C10 38 4 38 4 34 C4 28 16 25 24 24 C22 22 20 20 20 16 C20 10 24 4 32 4 Z"/></svg>' +
             '</section>';
 
         novinky.insertAdjacentHTML("afterend", html);

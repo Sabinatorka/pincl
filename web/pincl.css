@@ -17432,6 +17432,8 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
 .pincl-cat-badgerow { display: flex; align-items: flex-end; gap: 10px; margin: 0 0 16px; }
 .pincl-cat-badgerow .pincl-category-intro__badge { margin: 0 !important; flex: 0 0 auto; }
 .pincl-says--badge { margin-top: -21px; min-width: 0; }
+/* postavička nesmí být vyšší než štítek + záporný okraj, jinak řádek po vložení povyroste */
+.pincl-says--badge .pincl-says__fig { width: 48px; }
 .pincl-says--badge .pincl-says__bubble { margin-bottom: 14px; }
 /* bublina vždy na jeden řádek (jinak by řádek se štítkem po načtení poskočil);
    na nejužších telefonech kratší hláška */

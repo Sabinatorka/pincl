@@ -17341,7 +17341,7 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
     gap: 6px 18px;
 }
 .pincl-says--club { margin: 0 0 calc(-1 * var(--club-pb)) auto; }
-.pincl-says--club .pincl-says__fig { width: 56px; height: 42px; }
+.pincl-says--club .pincl-says__fig { width: 66px; height: 50px; }
 @media (min-width: 576px) {
     .pincl-club__btnrow { flex-wrap: nowrap; }
     .pincl-club__btnrow .pincl-club__btn { flex: 0 0 auto; }

@@ -17462,7 +17462,7 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
    ==================================================================== */
 /* původní obsah šablony skrýt; do načtení skriptu nic neukazovat (bez probliknutí) */
 body.in-404 #content:has(#pincl-404) > :not(#pincl-404) { display: none !important; }
-html:not(.pincl-ready) body.in-404 #content { visibility: hidden; animation: pincl-reveal 0s linear 3s forwards; }
+html:not(.pincl-ready) body.in-404 #content { visibility: hidden; min-height: 100vh; animation: pincl-reveal 0s linear 3s forwards; }
 
 .pincl-404 {
     font-family: 'Poppins', Arial, sans-serif;

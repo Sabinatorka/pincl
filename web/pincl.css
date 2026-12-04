@@ -17620,3 +17620,6 @@ html:root body.type-category #content .pincl-empty__route {
 @media (max-width: 767px) {
     html:root body.type-category #content .pincl-empty__route { margin-top: 70px; }
 }
+@media (max-width: 400px) {
+    html:root body.type-category #content .pincl-empty__route { margin-top: 84px; }
+}

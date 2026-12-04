@@ -17555,19 +17555,22 @@ html:not(.pincl-ready) body.in-404 #content { visibility: hidden; min-height: 10
 .pincl-404 .pincl-404__roll {
     flex: 0 0 auto;
     height: 52px;
-    padding: 0 22px;
+    padding: 0 20px;
     border: 2px solid #149DA8;
     border-radius: 999px;
     background: #fff;
     font-family: 'Poppins', Arial, sans-serif;
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
     color: #0F7E86;
     cursor: pointer;
-    transition: background-color 0.18s ease;
+    transition: background-color 0.18s ease, color 0.18s ease;
 }
 .pincl-404 .pincl-404__roll:hover,
-.pincl-404 .pincl-404__roll:focus-visible { background: #E6F4F5; }
+.pincl-404 .pincl-404__roll:focus-visible { background: #149DA8; color: #fff; }
 .pincl-404 .pincl-404__home {
     display: inline-flex;
     align-items: center;
@@ -17577,7 +17580,6 @@ html:not(.pincl-ready) body.in-404 #content { visibility: hidden; min-height: 10
     border: 2px solid #FFBB00;
     border-radius: 999px;
     background: #FFBB00;
-    box-shadow: 0 8px 18px rgba(255, 187, 0, 0.28);
     font-size: 15px;
     font-weight: 800;
     letter-spacing: 0.04em;
@@ -17589,41 +17591,14 @@ html:not(.pincl-ready) body.in-404 #content { visibility: hidden; min-height: 10
 .pincl-404 .pincl-404__home:hover,
 .pincl-404 .pincl-404__home:focus-visible { background: #FFC908; border-color: #FFC908; transform: translateY(-1px); }
 
-/* Tipy na hry */
-.pincl-404__tips { margin-top: 44px; padding-top: 28px; border-top: 1.5px solid #E2E8E8; }
-.pincl-404__tips-title { margin: 0 0 14px; font-family: 'Caveat', cursive; font-size: 24px; font-weight: 700; color: #0F7E86; }
-.pincl-404__list {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-}
-.pincl-404 .pincl-404__game {
-    display: grid;
-    grid-template-columns: 72px minmax(0, 1fr);
-    grid-template-areas: "img name" "img price";
-    align-items: center;
-    column-gap: 14px;
-    padding: 12px 14px;
-    border: 1.5px solid #E2E8E8;
-    border-radius: 16px;
-    background: #fff;
-    color: #1E1E1E !important;
-    text-decoration: none !important;
-    transition: border-color 0.18s ease, transform 0.18s ease;
-}
-.pincl-404 .pincl-404__game:hover,
-.pincl-404 .pincl-404__game:focus-visible { border-color: #149DA8; transform: translateY(-2px); }
-.pincl-404__game img { grid-area: img; width: 72px; height: 72px; object-fit: contain; border-radius: 10px; }
-.pincl-404__game-name { grid-area: name; align-self: end; font-size: 14px; font-weight: 700; line-height: 1.3; }
-.pincl-404__game-price { grid-area: price; align-self: start; font-size: 14px; font-weight: 800; color: #0F7E86; }
+/* Na start + Veterán vedle tlačítka */
+.pincl-404__actions { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 18px; }
+.pincl-says--404vet .pincl-says__bubble { margin-bottom: 30px; }
 
 @media (max-width: 400px) {
     .pincl-404__search { flex-wrap: wrap; }
     .pincl-404 .pincl-404__roll { flex: 1 1 100%; }
     .pincl-404 .pincl-404__home { width: 100%; justify-content: center; }
-}
-@media (min-width: 576px) {
-    .pincl-404__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 768px) {
     .pincl-404 { padding: 40px 0 72px; }
@@ -17633,5 +17608,4 @@ html:not(.pincl-ready) body.in-404 #content { visibility: hidden; min-height: 10
 @media (min-width: 1200px) {
     .pincl-404__top { grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 64px; }
     .pincl-404__card { width: 290px; }
-    .pincl-404__list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }

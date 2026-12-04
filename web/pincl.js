@@ -655,9 +655,8 @@
 
     /* PINČL – STRÁNKA 404 („Políčko 404“)
        Akční karta jako z deskovky, zpoza karty vykukuje Chaotik.
-       Vpravo nadpis, hledání („Hodit znovu“) a návrat na úvod („Na start“).
-       Dole tipy na hry: první 4 z Nejprodávanějších ve Společenských hrách
-       (načtou se dodatečně, ať se samy aktualizují). Vzhled v pincl.css (404). */
+       Vpravo nadpis, hledání („Hodit znovu“) a návrat na úvod („Na start“),
+       vedle tlačítka Veterán. Vzhled v pincl.css (404). */
     function addNotFoundPage() {
         if (!document.body.classList.contains("in-404")) return;
         const main = document.getElementById("content");
@@ -689,42 +688,17 @@
                             '<input class="pincl-404__input" type="search" name="string" placeholder="Jakou hru hledáš?" aria-label="Jakou hru hledáš?" required>' +
                             '<button class="pincl-404__roll" type="submit">Hodit znovu</button>' +
                         '</form>' +
-                        '<a class="pincl-404__home" href="/">Na start ' + arrow + '</a>' +
+                        '<div class="pincl-404__actions">' +
+                            '<a class="pincl-404__home" href="/">Na start ' + arrow + '</a>' +
+                            pinclSays("veteran", "Za mých časů se odkazy nerozbíjely.", "pincl-says--404vet") +
+                        '</div>' +
                     '</div>' +
-                '</div>' +
-                '<div class="pincl-404__tips" hidden>' +
-                    '<p class="pincl-404__tips-title">Než se vrátíš, tyhle hry tě nezklamou:</p>' +
-                    '<div class="pincl-404__list"></div>' +
                 '</div>' +
             '</section>';
 
         main.insertAdjacentHTML("afterbegin", html);
         pinclSaysAnimate();
 
-        fetch("/spolecenske-deskove-hry/", { credentials: "same-origin" })
-            .then(function (r) { return r.ok ? r.text() : ""; })
-            .then(function (text) {
-                if (!text) return;
-                const doc = new DOMParser().parseFromString(text, "text/html");
-                const items = [...doc.querySelectorAll("#productsTop .product")].slice(0, 4);
-                if (!items.length) return;
-                const list = document.querySelector("#pincl-404 .pincl-404__list");
-                list.innerHTML = items.map(function (item) {
-                    const link = item.querySelector("a.image") || item.querySelector("a[href]");
-                    const img = item.querySelector("img");
-                    const nameEl = item.querySelector(".p-in .name, .p-in a[href] span, .p-in a[href]");
-                    const name = (nameEl && nameEl.textContent.trim()) || (img && img.getAttribute("alt")) || "";
-                    const price = item.querySelector(".price-final");
-                    const src = img && (img.getAttribute("data-src") || img.getAttribute("src"));
-                    return '<a class="pincl-404__game" href="' + (link ? link.getAttribute("href") : "/") + '">' +
-                               (src ? '<img src="' + src + '" alt="" loading="lazy" width="72" height="72">' : '') +
-                               '<span class="pincl-404__game-name">' + escapeHtml(name) + '</span>' +
-                               (price ? '<span class="pincl-404__game-price">' + escapeHtml(price.textContent.trim()) + '</span>' : '') +
-                           '</a>';
-                }).join("");
-                list.parentNode.hidden = false;
-            })
-            .catch(function () {});
     }
 
     /* Postavy se objeví, až k nim návštěvník doroluje (Prcek vyskočí,

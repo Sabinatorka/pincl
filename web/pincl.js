@@ -513,12 +513,6 @@
                 '<rect x="59.5" y="22" width="20" height="6" rx="2" fill="#E8584A" stroke="#9C2E25" stroke-width="2"/>' +
                 '<path d="M69.5 22v17" stroke="#FFD15C" stroke-width="2.6"/>' +
                 '<path d="M69.5 22c-2-4-7-5-6-1.5 1 2.5 6 1.5 6 1.5zm0 0c2-4 7-5 6-1.5-1 2.5-6 1.5-6 1.5z" fill="#FFD15C" stroke="#C99400" stroke-width="1"/>',
-            /* dárek pro červeného Srdcaře – světlá krabice, ať nesplyne s tělem */
-            giftLight:
-                '<rect x="61" y="26" width="17" height="13" rx="2" fill="#FFF4E0" stroke="#A8323A" stroke-width="2"/>' +
-                '<rect x="59.5" y="22" width="20" height="6" rx="2" fill="#FFF4E0" stroke="#A8323A" stroke-width="2"/>' +
-                '<path d="M69.5 22v17" stroke="#D9474B" stroke-width="2.6"/>' +
-                '<path d="M69.5 22c-2-4-7-5-6-1.5 1 2.5 6 1.5 6 1.5zm0 0c2-4 7-5 6-1.5-1 2.5-6 1.5-6 1.5z" fill="#D9474B" stroke="#A8323A" stroke-width="1"/>',
             heart:
                 '<path d="M70 40 C57 31 58 21 64.5 21 C67.5 21 70 24 70 24 C70 24 72.5 21 75.5 21 C82 21 83 31 70 40Z" fill="#FFD3D8" stroke="#A8323A" stroke-width="2" stroke-linejoin="round"/>' +
                 '<path d="M63.5 25.5 q1-2 3-2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>',
@@ -533,10 +527,11 @@
                 '<path d="M60 18h18a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-9l-5 5v-5h-4a4 4 0 0 1-4-4v-10a4 4 0 0 1 4-4z" fill="#fff" stroke="#1E1E1E" stroke-width="2"/>' +
                 '<path d="M66 24.2 q0-3.4 3.4-3.4 q3.4 0 3.4 3 q0 2.2-2.4 3.2 q-1 .5-1 2" fill="none" stroke="#1E1E1E" stroke-width="2.2" stroke-linecap="round"/>' +
                 '<circle cx="69.4" cy="32.6" r="1.4" fill="#1E1E1E"/>',
-            lollipop:
-                '<path d="M66 37 L73 21" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>' +
-                '<circle cx="75" cy="16" r="7.5" fill="#FF7FA8" stroke="#D24C7C" stroke-width="1.5"/>' +
-                '<path d="M75 16 m-4 0 a4 4 0 1 0 4 -4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>' +
+            balloon:
+                '<path d="M66 37 Q71 28 76 21" fill="none" stroke="#5E6A72" stroke-width="1.3"/>' +
+                '<ellipse cx="76" cy="10" rx="8" ry="9.5" fill="#E8584A"/>' +
+                '<path d="M74.4 19.2 l1.6 2.3 l1.6 -2.3z" fill="#E8584A"/>' +
+                '<ellipse cx="72.8" cy="6.4" rx="2.2" ry="3.1" fill="rgba(255,255,255,.45)"/>' +
                 '<circle cx="66" cy="35" r="5.5" fill="' + color + '"/>'
         };
         const has = function (f) { return face.indexOf(f) !== -1; };
@@ -596,7 +591,7 @@
         nerd:      { color: "#2E8FD0", prop: "d20", face: ["glasses"] },
         veteran:   { color: "#3B5566", prop: "rulebook", face: ["mustache"] },
         novacek:   { color: "#69B578", prop: "question", face: ["open"] },
-        prcek:     { color: "#F2B705", prop: "lollipop", face: ["open"], small: true }
+        prcek:     { color: "#F2B705", prop: "balloon", face: ["open"], small: true }
     };
     function pinclCharSvg(key, prop) {
         const c = PINCL_CHARS[key];
@@ -610,39 +605,48 @@
                '</div>';
     }
 
-    /* Postavy na úvodní stránce – v každém bloku nejvýš jedna */
+    /* Postavy na úvodní stránce – v každém bloku nejvýš jedna, u nadpisu:
+       Prcek na konci nadpisu výběru podle věku (na telefonu nad ním),
+       Nováček vedle štítku Pinčlovny, Nerd ve volném místě vedle nadpisu blogu. */
     function addHomeCharacters() {
         if (!document.body.classList.contains("type-index")) return;
-        const spots = [
-            ["#pincl-age-picker .pincl-age-heading", "prcek", "Mně už jsou skoro čtyři!", "pincl-says--age"],
-            ["#pincl-club .pincl-club__text", "novacek", "Nejdřív vyzkoušet, pak koupit? To beru.", "pincl-says--club"],
-            [".pincl-blog .pincl-blog__titles", "nerd", "Technicky vzato, tohle je povinná četba.", "pincl-says--blog"]
-        ];
-        spots.forEach(function (spot) {
-            const host = document.querySelector(spot[0]);
-            if (!host || host.querySelector(".pincl-says")) return;
-            host.insertAdjacentHTML("beforeend", pinclSays(spot[1], spot[2], spot[3]));
-        });
+
+        const ageTitle = document.querySelector("#pincl-age-picker .pincl-age-heading h2");
+        if (ageTitle && !ageTitle.querySelector(".pincl-says")) {
+            ageTitle.insertAdjacentHTML("beforeend", pinclSays("prcek", "Mně už jsou skoro čtyři!", "pincl-says--age"));
+        }
+
+        const clubPill = document.querySelector("#pincl-club .pincl-club__pill");
+        if (clubPill && !document.querySelector("#pincl-club .pincl-says")) {
+            const row = document.createElement("div");
+            row.className = "pincl-says-row";
+            clubPill.parentNode.insertBefore(row, clubPill);
+            row.appendChild(clubPill);
+            row.insertAdjacentHTML("beforeend", pinclSays("novacek", "Nejdřív vyzkoušet, pak koupit? To beru.", "pincl-says--club"));
+        }
+
+        const blogTitles = document.querySelector(".pincl-blog .pincl-blog__titles");
+        if (blogTitles && !document.querySelector(".pincl-blog .pincl-says")) {
+            blogTitles.insertAdjacentHTML("afterend", pinclSays("nerd", "Technicky vzato, tohle je povinná četba.", "pincl-says--blog"));
+        }
     }
 
     function addBenefitBuddies() {
         const items = document.querySelectorAll(".benefitBanner .benefitBanner__item");
         if (!items.length) return;
 
-        /* ikonky výhod: barva a znak postavy, předmět podle výhody
-           (Chaotik – hra pro každý stůl, Dobrodruh – poštovné, Veterán – servis, Srdcař – věrnostní program) */
         const buddies = [
-            ["chaotik", "dice"],
-            ["dobrodruh", "parcel"],
-            ["veteran", "bubble"],
-            ["srdcar", "giftLight"]
+            ["#E8584A", "#B83E33", "dice"],
+            ["#FFBB00", "#D39A00", "parcel"],
+            ["#149DA8", "#0F7E86", "bubble"],
+            ["#2E8FD0", "#1F6FA6", "gift"]
         ];
 
         items.forEach(function (item, i) {
             const picture = item.querySelector(".benefitBanner__picture");
             if (!picture || picture.querySelector(".pincl-buddy") || !buddies[i]) return;
             picture.classList.add("has-pincl-buddy");
-            picture.insertAdjacentHTML("afterbegin", pinclCharSvg(buddies[i][0], buddies[i][1]));
+            picture.insertAdjacentHTML("afterbegin", pinclBuddySvg(buddies[i][0], buddies[i][1], buddies[i][2]));
         });
     }
 

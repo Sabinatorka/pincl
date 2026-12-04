@@ -17290,13 +17290,40 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
     .pincl-says:hover .pincl-buddy__arm-r { animation: pincl-buddy-wave 0.45s ease-in-out infinite alternate; }
 }
 
-/* Výběr podle věku: Prcek pod popiskem, uprostřed */
-.pincl-says--age { margin-top: 10px; }
+/* Výběr podle věku: Prcek na konci nadpisu (pod 992 px nad nadpisem, uprostřed) */
+.pincl-says { letter-spacing: normal; text-transform: none; font-weight: 400; }
+#pincl-age-picker .pincl-age-heading h2:has(.pincl-says) {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 2px;
+}
+@media (min-width: 992px) {
+    #pincl-age-picker .pincl-age-heading h2:has(.pincl-says) {
+        display: table;
+        position: relative;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .pincl-says--age { position: absolute; left: 100%; bottom: -6px; margin-left: 12px; }
+    .pincl-says--age .pincl-says__bubble { white-space: nowrap; }
+}
 
-/* Pinčlovna: Nováček pod tlačítkem */
-.pincl-says--club { margin-top: 6px; }
-/* Blog: Nerd pod podnadpisem */
-.pincl-says--blog { margin-top: 6px; }
+/* Pinčlovna: Nováček vpravo vedle štítku, na počítači zasahuje do horního okraje */
+.pincl-says-row {
+    justify-self: stretch;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+}
+.pincl-says-row .pincl-says__bubble { max-width: 11.5em; }
+@media (min-width: 768px) and (max-width: 991px) { .pincl-says-row { margin-top: -22px; } }
+@media (min-width: 992px) { .pincl-says-row { margin-top: -32px; } }
+
+/* Blog: Nerd ve volném místě mezi nadpisem a tlačítkem */
+.pincl-says--blog { margin-right: auto; }
+@media (min-width: 992px) { .pincl-says--blog { margin: 0 auto; } }
 
 /* Banner recenzí: překryv ve velikosti fotky (fotka se ořezává zprava doleva
    a vystředěně na výšku – object-position 100% 50%), Srdcařova bublina

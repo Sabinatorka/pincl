@@ -17265,13 +17265,13 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
     text-align: left;
     vertical-align: bottom;
 }
-.pincl-says__fig { flex: 0 0 auto; width: 50px; line-height: 0; }
-.pincl-says--small .pincl-says__fig { width: 40px; }
+.pincl-says__fig { flex: 0 0 auto; width: 60px; line-height: 0; }
+.pincl-says--small .pincl-says__fig { width: 48px; }
 .pincl-says .pincl-buddy { width: 100%; height: auto; }
 .pincl-says__bubble {
     position: relative;
     min-width: 0;
-    margin-bottom: 30px;
+    margin-bottom: 36px;
     padding: 7px 13px 6px;
     background: #fff;
     border: 2px solid var(--pincl-says-c, #149DA8);
@@ -17283,7 +17283,7 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
     color: #1E1E1E;
     text-wrap: balance;
 }
-.pincl-says--small .pincl-says__bubble { margin-bottom: 22px; }
+.pincl-says--small .pincl-says__bubble { margin-bottom: 27px; }
 @media (prefers-reduced-motion: no-preference) {
     .pincl-says:hover .pincl-buddy__body { animation: pincl-buddy-hop 0.9s ease-in-out infinite; }
     .pincl-says:hover .pincl-buddy__shadow { animation: pincl-buddy-shadow 0.9s ease-in-out infinite; }
@@ -17294,7 +17294,7 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
 #pincl-age-picker .pincl-age-heading { position: relative; }
 .pincl-says--age { margin-top: 10px; }
 @media (min-width: 992px) {
-    .pincl-says--age { position: absolute; right: 0; bottom: 0; margin: 0; }
+    .pincl-says--age { position: absolute; right: 0; top: -14px; margin: 0; }
 }
 @media (min-width: 992px) and (max-width: 1199px) {
     .pincl-says--age .pincl-says__bubble { max-width: 9em; }

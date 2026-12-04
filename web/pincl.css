@@ -17467,7 +17467,7 @@ html:not(.pincl-ready) body.in-404 #content { visibility: hidden; min-height: 10
 .pincl-404 {
     font-family: 'Poppins', Arial, sans-serif;
     color: #1E1E1E;
-    padding: 24px 0 56px;
+    padding: 24px 0 8px;
     text-align: left;
 }
 .pincl-404 *, .pincl-404 *::before, .pincl-404 *::after { box-sizing: border-box; }
@@ -17601,7 +17601,7 @@ html:not(.pincl-ready) body.in-404 #content { visibility: hidden; min-height: 10
     .pincl-404 .pincl-404__home { width: 100%; justify-content: center; }
 }
 @media (min-width: 768px) {
-    .pincl-404 { padding: 40px 0 72px; }
+    .pincl-404 { padding: 40px 0 24px; }
     .pincl-404__top { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 48px; }
     .pincl-404__cardwrap { padding-top: 56px; }
 }

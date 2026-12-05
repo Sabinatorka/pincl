@@ -17435,20 +17435,9 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
 .pincl-says--badge { height: 22px; margin-top: 0; align-items: flex-end; min-width: 0; }
 .pincl-says--badge .pincl-says__fig { width: 48px; }
 .pincl-says--badge .pincl-says__bubble { margin-bottom: 14px; }
-/* bublina vždy na jeden řádek (jinak by řádek se štítkem po načtení poskočil);
-   na nejužších telefonech kratší hláška */
+/* bublina vždy na jeden řádek (jinak by řádek se štítkem po načtení poskočil) */
 .pincl-says--badge .pincl-says__bubble { white-space: nowrap; }
-.pincl-says__short { display: none; }
-/* do 991 px má karta menší horní odsazení – menší postavička, ať hlava nepřečuhuje */
-@media (max-width: 991px) {
-    .pincl-says--badge .pincl-says__fig { width: 44px; }
-}
-/* krátká hláška podle šířky karty (ne obrazovky) – dlouhá se vejde až od ~380 px karty */
 .pincl-category-intro__card { container-type: inline-size; }
-@container (max-width: 380px) {
-    .pincl-says--badge .pincl-says__long { display: none; }
-    .pincl-says--badge .pincl-says__short { display: inline; }
-}
 @container (max-width: 300px) {
     .pincl-cat-badgerow { gap: 4px; }
     .pincl-says--badge .pincl-says__fig { width: 38px; }

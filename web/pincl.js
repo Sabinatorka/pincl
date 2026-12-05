@@ -701,6 +701,56 @@
 
     }
 
+    /* PINČL – POPIS PRODUKTU (šablona z administrace, #pincl-product-template)
+       - [data-pincl-char="strateg"]           → pajdulák dané postavy
+         + data-pincl-say="…"                  → s bublinou
+       - [data-pincl-add-this]                 → přidá do košíku tuhle hru (klikne na hlavní tlačítko)
+       - [data-pincl-category] s href="#"      → odkaz do kategorie hry (poslední v drobečkové navigaci)
+       - [data-pincl-tab="relatedFiles"]       → otevře záložku a doroluje k ní */
+    function enhanceProductDescription() {
+        const root = document.getElementById("pincl-product-template");
+        if (!root) return;
+
+        root.querySelectorAll("[data-pincl-char]:not(.is-ready)").forEach(function (el) {
+            const key = el.getAttribute("data-pincl-char");
+            if (!PINCL_CHARS[key]) return;
+            const say = el.getAttribute("data-pincl-say");
+            el.innerHTML = say ? pinclSays(key, escapeHtml(say), "pincl-says--pd") : pinclCharSvg(key);
+            el.classList.add("is-ready");
+        });
+
+        const crumbs = [...document.querySelectorAll(".breadcrumbs a[href], [itemprop='itemListElement'] a[href]")]
+            .filter(function (a) { return a.pathname !== "/" && a.pathname !== location.pathname; });
+        const cat = crumbs.length ? crumbs[crumbs.length - 1].getAttribute("href") : "";
+        root.querySelectorAll("[data-pincl-category]").forEach(function (a) {
+            if (cat && (a.getAttribute("href") || "#") === "#") a.setAttribute("href", cat);
+        });
+
+        if (!root.dataset.pinclReady) {
+            root.dataset.pinclReady = "1";
+            root.addEventListener("click", function (e) {
+                const add = e.target.closest("[data-pincl-add-this]");
+                if (add) {
+                    e.preventDefault();
+                    const btn = document.querySelector("#product-detail-form .add-to-cart-button");
+                    if (btn) btn.click();
+                    return;
+                }
+                const tabLink = e.target.closest("[data-pincl-tab]");
+                if (tabLink) {
+                    const id = tabLink.getAttribute("data-pincl-tab");
+                    const tab = document.querySelector('#p-detail-tabs a[href="#' + id + '"]');
+                    if (!tab) return;
+                    e.preventDefault();
+                    tab.click();
+                    const target = document.getElementById("p-detail-tabs") || tab;
+                    window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 120, behavior: "smooth" });
+                }
+            });
+        }
+        pinclSaysAnimate();
+    }
+
     /* Postavy se objeví, až k nim návštěvník doroluje (Prcek vyskočí,
        Nerd vykoukne, Nováček poskočí). Bez podpory nebo s omezeným
        pohybem jsou vidět rovnou. */
@@ -1968,6 +2018,7 @@
         addHomeCharacters();
         addCategoryCharacters();
         addNotFoundPage();
+        enhanceProductDescription();
         addPinclovnaBanner();
         reorderProductCards();
         setSearchPlaceholder();

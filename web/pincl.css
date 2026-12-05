@@ -17622,3 +17622,7 @@ html:root body.type-category #content .pincl-empty { margin-bottom: 8px !importa
 @media (min-width: 768px) {
     html:root body.type-category #content .pincl-empty { margin-bottom: 24px !important; }
 }
+
+/* Popis produktu: Veterán s bublinou v kartě PDF pravidel */
+#pincl-product-template .pincl-says--pd .pincl-says__fig { width: 50px; }
+#pincl-product-template .pincl-says--pd .pincl-says__bubble { margin-bottom: 30px; }

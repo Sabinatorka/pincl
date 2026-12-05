@@ -17438,6 +17438,10 @@ html:root body.ordering-process:not(.in-kosik) #content .co-box .cart-toggle-uns
 /* bublina vždy na jeden řádek (jinak by řádek se štítkem po načtení poskočil) */
 .pincl-says--badge .pincl-says__bubble { white-space: nowrap; }
 .pincl-category-intro__card { container-type: inline-size; }
+/* do 991 px má karta menší horní odsazení – menší postavička, ať hlava nepřečuhuje */
+@media (max-width: 991px) {
+    .pincl-says--badge .pincl-says__fig { width: 44px; }
+}
 @container (max-width: 300px) {
     .pincl-cat-badgerow { gap: 4px; }
     .pincl-says--badge .pincl-says__fig { width: 38px; }

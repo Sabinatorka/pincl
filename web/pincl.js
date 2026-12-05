@@ -739,11 +739,14 @@
                 const tabLink = e.target.closest("[data-pincl-tab]");
                 if (tabLink) {
                     const id = tabLink.getAttribute("data-pincl-tab");
-                    const tab = document.querySelector('#p-detail-tabs a[href="#' + id + '"]');
+                    /* Shoptet záložky, které se nevejdou, přesouvá do skrytého menu „další“
+                       (ul.hidden-links) – hledáme proto odkaz kdekoli, viditelný má přednost. */
+                    const tabs = [...document.querySelectorAll('a.shp-tab-link[href="#' + id + '"], #p-detail-tabs a[href="#' + id + '"]')];
+                    const tab = tabs.find(function (a) { return a.offsetParent; }) || tabs[0];
                     if (!tab) return;
                     e.preventDefault();
                     tab.click();
-                    const target = document.getElementById("p-detail-tabs") || tab;
+                    const target = tab.closest(".shp-tabs-row") || document.getElementById("p-detail-tabs") || tab;
                     window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 120, behavior: "smooth" });
                 }
             });

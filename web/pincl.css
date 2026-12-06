@@ -17900,7 +17900,8 @@ body.type-product .p-detail .p-info-grid .shipping-options:hover {
     font-size: 12px !important; font-weight: 700 !important; letter-spacing: 0.06em !important; text-transform: uppercase !important;
     color: #0F7E86 !important; transform: none !important;
 }
-body.type-product .p-detail .p-info-grid .shipping-options::after { content: " →"; white-space: pre; transition: transform .18s ease; }
+body.type-product .p-detail .p-info-grid .shipping-options { display: inline !important; }
+body.type-product .p-detail .p-info-grid .shipping-options::after { content: "\00a0→"; }
 
 /* spodní polovina karty: množství + Přidat do košíku */
 body.type-product .p-detail .add-to-cart {

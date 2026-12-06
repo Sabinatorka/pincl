@@ -17841,3 +17841,116 @@ body.type-product .p-detail-tabs-wrapper .tab-pane:not(.active) > .detail-tab-co
     body.type-product #productDiscussion .pincl-tab-disc button[type="submit"] { width: 100% !important; }
     body.type-product .pincl-tab-peek .pincl-says__bubble { max-width: 9em; }
 }
+
+/* =========================================================
+   PINČL – DETAIL PRODUKTU: NÁKUPNÍ ČÁST VE STYLU POPISKU
+   Cena + dostupnost (.p-info-grid) a množství + košík (.add-to-cart)
+   tvoří jednu bílou kartu (horní a spodní polovina), popisky jako
+   v bloku Praktické info, tlačítka jako v popisku (pilulky).
+   Jen CSS – nic se nepřestavuje, takže nic neproblikne.
+   ========================================================= */
+body.type-product .p-detail .p-info-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 20px;
+    margin: 0 !important;
+    padding: 20px 24px 18px !important;
+    background: #fff;
+    border: 1.5px solid #E2E8E8;
+    border-bottom: 0;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 10px 24px rgba(30, 30, 30, 0.04);
+}
+body.type-product .p-detail .p-info-grid .detail-grid-item {
+    width: auto !important; max-width: none !important; float: none !important;
+    margin: 0 !important; padding: 0 !important;
+}
+body.type-product .p-detail .p-info-grid .detail-grid-title {
+    margin: 0 0 8px !important;
+    font-size: 10.5px !important; font-weight: 800 !important; letter-spacing: 0.12em !important;
+    text-transform: uppercase !important; color: #55595C !important;
+}
+body.type-product .p-detail .p-info-grid .price-final,
+body.type-product .p-detail .p-info-grid .price-final-holder {
+    font-size: 32px !important; font-weight: 850 !important; letter-spacing: -0.03em !important; line-height: 1.1 !important;
+}
+body.type-product .p-detail .p-info-grid .availability-value,
+body.type-product .p-detail .p-info-grid .availability-label {
+    font-size: 15px !important; text-transform: none !important; letter-spacing: 0 !important;
+}
+body.type-product .p-detail .p-info-grid .availability-amount { font-size: 14px !important; font-weight: 600 !important; color: #55595C !important; margin-left: 4px; }
+body.type-product .p-detail .p-info-grid .delivery-time-label {
+    display: block !important; margin: 14px 0 6px !important;
+    font-size: 10.5px !important; font-weight: 800 !important; letter-spacing: 0.12em !important; color: #55595C !important;
+}
+body.type-product .p-detail .p-info-grid .delivery-time {
+    min-height: 30px !important; padding: 6px 12px !important;
+    background: #EAF6F7 !important; border: 1.5px solid rgba(20, 157, 168, 0.3) !important;
+    font-size: 13px !important;
+}
+body.type-product .p-detail .p-info-grid .delivery-time span,
+body.type-product .p-detail .p-info-grid .delivery-time .show-tooltip,
+body.type-product .p-detail .p-info-grid .delivery-time .acronym { color: #0F7E86 !important; }
+body.type-product .p-detail .p-info-grid .shipping-options-block { margin-top: 10px !important; }
+body.type-product .p-detail .p-info-grid .shipping-options,
+body.type-product .p-detail .p-info-grid .shipping-options:hover {
+    font-size: 12px !important; font-weight: 700 !important; letter-spacing: 0.06em !important; text-transform: uppercase !important;
+    color: #0F7E86 !important; transform: none !important;
+}
+body.type-product .p-detail .p-info-grid .shipping-options::after { content: " →"; white-space: pre; transition: transform .18s ease; }
+
+/* spodní polovina karty: množství + Přidat do košíku */
+body.type-product .p-detail .add-to-cart {
+    gap: 12px !important;
+    margin: 0 0 20px !important;
+    padding: 18px 24px 22px !important;
+    background: #fff;
+    border: 1.5px solid #E2E8E8;
+    border-top: 1px solid #EEF1F1;
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 10px 24px rgba(30, 30, 30, 0.04);
+}
+body.type-product .p-detail .add-to-cart .quantity {
+    flex: 0 0 auto !important; width: 140px !important; min-width: 140px !important;
+    border: 2px solid #149DA8 !important; border-radius: 999px !important; box-shadow: none !important;
+}
+body.type-product .p-detail .add-to-cart .add-to-cart-button {
+    flex: 1 1 auto !important; min-width: 0 !important;
+    flex-direction: row !important; flex-wrap: nowrap !important; white-space: nowrap !important;
+    min-height: 52px !important; padding: 0 22px !important;
+    border-radius: 999px !important; box-shadow: none !important;
+    font-size: 15px !important; font-weight: 800 !important; letter-spacing: 0.04em !important; text-transform: uppercase !important;
+    transform: none !important;
+}
+body.type-product .p-detail .add-to-cart .add-to-cart-button:hover,
+body.type-product .p-detail .add-to-cart .add-to-cart-button:focus { background: #FFC908 !important; border-color: #FFC908 !important; box-shadow: none !important; transform: none !important; }
+
+/* Detailní informace: odkaz se šipkou jako „Možnosti doručení“ */
+body.type-product .p-detail a[href*="#detail"],
+body.type-product .p-detail .detail-information {
+    font-size: 12px !important; font-weight: 700 !important; letter-spacing: 0.06em !important; text-transform: uppercase !important;
+    color: #0F7E86 !important; transform: none !important;
+}
+
+/* Tisk / Zeptat se: obrysová tlačítka jako v popisku */
+body.type-product .p-detail .social-buttons-wrapper { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+body.type-product .p-detail .social-buttons-wrapper .link-icons { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+body.type-product .p-detail .social-buttons-wrapper .link-icon {
+    min-height: 40px !important; padding: 0 16px !important;
+    border: 2px solid #149DA8 !important; box-shadow: none !important;
+    font-size: 12px !important; font-weight: 700 !important; letter-spacing: 0.06em !important; text-transform: uppercase !important;
+    color: #0F7E86 !important; transform: none !important;
+    transition: background-color .18s ease, color .18s ease !important;
+}
+body.type-product .p-detail .social-buttons-wrapper .link-icon:hover { background: #149DA8 !important; background-color: #149DA8 !important; color: #fff !important; transform: none !important; }
+
+@media (max-width: 575px) {
+    body.type-product .p-detail .p-info-grid { padding: 16px 16px 14px !important; gap: 0 14px; }
+    body.type-product .p-detail .add-to-cart { padding: 14px 16px 18px !important; }
+    body.type-product .p-detail .p-info-grid .price-final,
+    body.type-product .p-detail .p-info-grid .price-final-holder { font-size: 28px !important; }
+    body.type-product .p-detail .add-to-cart .quantity { width: 100% !important; min-width: 0 !important; }
+}
+@media (max-width: 360px) {
+    body.type-product .p-detail .p-info-grid { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
+}

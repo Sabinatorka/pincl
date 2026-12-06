@@ -17861,6 +17861,9 @@ body.type-product .p-detail .p-info-grid {
     border-radius: 20px 20px 0 0;
     box-shadow: 0 10px 24px rgba(30, 30, 30, 0.04);
 }
+/* tabulka variant (u her bez variant prázdná) – přes celou šířku, prázdná pryč */
+body.type-product .p-detail .p-info-grid > .detail-parameters { grid-column: 1 / -1; width: 100% !important; margin: 0 0 14px !important; }
+body.type-product .p-detail .p-info-grid > .detail-parameters:not(:has(tr)) { display: none !important; }
 body.type-product .p-detail .p-info-grid .detail-grid-item {
     width: auto !important; max-width: none !important; float: none !important;
     margin: 0 !important; padding: 0 !important;
@@ -17914,7 +17917,7 @@ body.type-product .p-detail .add-to-cart .quantity {
     flex: 0 0 auto !important; width: 140px !important; min-width: 140px !important;
     border: 2px solid #149DA8 !important; border-radius: 999px !important; box-shadow: none !important;
 }
-body.type-product .p-detail .add-to-cart .add-to-cart-button {
+body.type-product .p-detail .add-to-cart .btn.btn-conversion.add-to-cart-button {
     flex: 1 1 auto !important; min-width: 0 !important;
     flex-direction: row !important; flex-wrap: nowrap !important; white-space: nowrap !important;
     min-height: 52px !important; padding: 0 22px !important;
@@ -17922,8 +17925,9 @@ body.type-product .p-detail .add-to-cart .add-to-cart-button {
     font-size: 15px !important; font-weight: 800 !important; letter-spacing: 0.04em !important; text-transform: uppercase !important;
     transform: none !important;
 }
-body.type-product .p-detail .add-to-cart .add-to-cart-button:hover,
-body.type-product .p-detail .add-to-cart .add-to-cart-button:focus { background: #FFC908 !important; border-color: #FFC908 !important; box-shadow: none !important; transform: none !important; }
+body.type-product .p-detail .add-to-cart .btn.btn-conversion.add-to-cart-button * { text-transform: uppercase !important; letter-spacing: inherit !important; white-space: nowrap !important; }
+body.type-product .p-detail .add-to-cart .btn.btn-conversion.add-to-cart-button:hover,
+body.type-product .p-detail .add-to-cart .btn.btn-conversion.add-to-cart-button:focus { background: #FFC908 !important; border-color: #FFC908 !important; box-shadow: none !important; transform: none !important; }
 
 /* Detailní informace: odkaz se šipkou jako „Možnosti doručení“ */
 body.type-product .p-detail a[href*="#detail"],

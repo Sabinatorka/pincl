@@ -1871,6 +1871,90 @@
        Stejný styl jako prázdná kategorie: pinčlíci s nákupem (kostka, knížka,
        balík, meč), štítek, nadpis, text, 3 dlaždice hlavních kategorií
        a tlačítko Zpět do obchodu. Vzhled v pincl.css (KOŠÍK). */
+    /* PINČL – DETAIL PRODUKTU: ZÁLOŽKY PARAMETRY, SOUBORY A CO ŘÍKAJÍ HRÁČI
+       ve stejném stylu jako bloky popisku: štítek, nadpis, úvodní věta, bílé karty
+       a postavička. Krátký popis vedle obrázku se nemění. */
+    function enhanceProductTabs() {
+        if (!document.body.classList.contains("type-product")) return;
+
+        function addHead(pane, label, title, intro) {
+            const box = pane && pane.querySelector(".detail-tab-content");
+            if (!box || box.querySelector(".pincl-tab-head")) return null;
+            const head = document.createElement("div");
+            head.className = "pincl-tab-head";
+            head.innerHTML = '<div class="pincl-tab-label">' + label + '</div>' +
+                '<h2 class="pincl-tab-title">' + title + '</h2>' +
+                (intro ? '<p class="pincl-tab-intro">' + intro + '</p>' : '');
+            box.prepend(head);
+            box.classList.add("pincl-tab-box");
+            return box;
+        }
+        function peek(key, say) {
+            const el = document.createElement("span");
+            el.className = "pincl-tab-peek";
+            el.innerHTML = pinclSays(key, say, "pincl-says--pd");
+            return el;
+        }
+
+        /* Parametry: tabulka v bílé kartě, kategorie jako odkazy */
+        const params = document.getElementById("productParameter");
+        const pBox = addHead(params, "Do detailu", "Parametry hry", "Všechny údaje o hře přehledně na jednom místě.");
+        if (pBox) {
+            const table = pBox.querySelector("table.detail-parameters");
+            if (table) {
+                const card = document.createElement("div");
+                card.className = "pincl-tab-card pincl-tab-params";
+                table.parentNode.insertBefore(card, table);
+                card.appendChild(table);
+                card.appendChild(peek("strateg", "Čísla nelžou."));
+            }
+            const links = [...pBox.querySelectorAll(".category-link")];
+            if (links.length) {
+                const wrap = document.createElement("div");
+                wrap.className = "pincl-tab-cats";
+                links[0].parentNode.insertBefore(wrap, links[0]);
+                links.forEach(function (l) { wrap.appendChild(l); });
+            }
+        }
+
+        /* Související soubory: řádky jako odkazy v popisku, se štítkem typu souboru */
+        const files = document.getElementById("relatedFiles");
+        const fBox = addHead(files, "Ke stažení", "Pravidla a soubory", "Otevři si pravidla a projdi si hru vlastním tempem.");
+        if (fBox) {
+            const list = fBox.querySelector("ul");
+            if (list) {
+                const card = document.createElement("div");
+                card.className = "pincl-tab-card pincl-tab-files";
+                list.parentNode.insertBefore(card, list);
+                card.appendChild(list);
+                list.querySelectorAll("li > a[href]").forEach(function (a) {
+                    const text = a.textContent.trim();
+                    const m = text.match(/^(.*?)\s*\(([^)]+)\)$/);
+                    const ext = ((a.getAttribute("href").split("?")[0].match(/\.([a-z0-9]{2,4})$/i) || [])[1] || "soubor").toUpperCase();
+                    a.classList.add("pincl-tab-file");
+                    a.innerHTML = '<span class="pincl-tab-file__ico">' + escapeHtml(ext) + '</span>' +
+                        '<span class="pincl-tab-file__name">' + escapeHtml(m ? m[1] : text) +
+                        '<small>' + escapeHtml(ext + (m ? " · " + m[2] : "")) + '</small></span>';
+                });
+                card.appendChild(peek("novacek", "Tohle si vytisknu!"));
+            }
+        }
+
+        /* Co říkají hráči: jednotná hlavička, formulář v bílé kartě */
+        const disc = document.getElementById("productDiscussion");
+        const dBox = addHead(disc, "Co říkají hráči", "Jak se ti hrálo?", "Napiš, co tě na hře překvapilo a komu by udělala radost, nebo se zeptej. Tvoje zkušenost může někomu pomoct objevit novou oblíbenou deskovku.");
+        if (dBox) {
+            const wrapper = dBox.querySelector("#discussionWrapper");
+            if (wrapper) {
+                wrapper.classList.add("pincl-tab-card", "pincl-tab-disc");
+                const h = wrapper.querySelector(":scope > h2");
+                if (h) h.textContent = "Napiš svůj dojem nebo otázku";
+                wrapper.appendChild(peek("srdcar", "Každý dojem se počítá."));
+            }
+        }
+        pinclSaysAnimate();
+    }
+
     function enhanceEmptyCart() {
         const box = document.querySelector("body.in-kosik .cart-inner.cart-empty");
         if (!box || box.classList.contains("pincl-empty")) return;
@@ -2035,6 +2119,7 @@
         enhanceListingControls();
         enhanceEmptyCategory();
         enhanceEmptyCart();
+        enhanceProductTabs();
         /* hotovo – pincl.css přestane skrývat části, které skript přestavuje (bez probliknutí) */
         document.documentElement.classList.add("pincl-ready");
     }

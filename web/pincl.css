@@ -17626,3 +17626,173 @@ html:root body.type-category #content .pincl-empty { margin-bottom: 8px !importa
 /* Popis produktu: Veterán s bublinou v kartě PDF pravidel */
 #pincl-product-template .pincl-says--pd .pincl-says__fig { width: 50px; }
 #pincl-product-template .pincl-says--pd .pincl-says__bubble { margin-bottom: 30px; }
+
+/* =========================================================
+   PINČL – DETAIL PRODUKTU: ZÁLOŽKY PARAMETRY, SOUBORY, CO ŘÍKAJÍ HRÁČI
+   Stejné prvky jako bloky popisku (štítek, nadpis, úvod, bílé karty,
+   řádky odkazů, postavička vykukující zpoza karty). Hlavičku a karty
+   doplní enhanceProductTabs() v pincl.js.
+   ========================================================= */
+body.type-product .pincl-tab-box {
+    padding: 20px 28px 32px;
+    background: #FBFCFC;
+    font-family: 'Poppins', Arial, sans-serif;
+    text-align: left;
+}
+body.type-product .pincl-tab-head { margin: 0 0 18px; text-align: left; }
+body.type-product .pincl-tab-label {
+    display: inline-block; margin: 0 0 16px; padding: 10px 18px 9px;
+    border: 2px solid #149DA8; border-radius: 999px; background: #fff;
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; line-height: 1;
+    color: #0F7E86;
+}
+body.type-product .pincl-tab-box h2.pincl-tab-title {
+    margin: 0 0 6px; padding: 0;
+    font-family: 'Poppins', Arial, sans-serif; font-size: clamp(26px, 3.2vw, 36px); font-weight: 800;
+    line-height: 1.1; letter-spacing: -0.03em; text-transform: none; text-align: left; color: #1E1E1E;
+}
+body.type-product .pincl-tab-box p.pincl-tab-intro { margin: 0; font-size: 15px; line-height: 1.55; color: #55595C; text-align: left; }
+body.type-product .pincl-tab-card {
+    position: relative;
+    padding: 4px 24px;
+    background: #fff;
+    border: 1.5px solid #E2E8E8;
+    border-radius: 20px;
+    box-shadow: 0 10px 24px rgba(30, 30, 30, 0.04);
+}
+/* postavička vykukuje zpoza spodního okraje karty, bublina nad hlavou */
+body.type-product .pincl-tab-peek { display: flex; justify-content: flex-end; margin: 6px -4px -4px 0; }
+body.type-product .pincl-tab-peek .pincl-says { flex-direction: column-reverse; align-items: flex-end; }
+body.type-product .pincl-tab-peek .pincl-says__fig { width: 58px; height: 44px; }
+body.type-product .pincl-tab-peek .pincl-says__bubble { margin: 0 16px 4px 0; max-width: 13em; }
+body.type-product .pincl-tab-peek .pincl-says__bubble::before { left: auto; right: 12px; bottom: -6px; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+
+/* Parametry: řádky štítek – hodnota, od 992 px ve dvou sloupcích */
+body.type-product .pincl-tab-box .extended-description > h3 { display: none !important; }
+body.type-product .pincl-tab-params table.detail-parameters { display: block; width: 100%; margin: 0; border: 0; background: none; }
+body.type-product .pincl-tab-params table.detail-parameters tbody { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 40px; }
+body.type-product .pincl-tab-params table.detail-parameters tr {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+    padding: 14px 0; border: 0; border-bottom: 1px solid #EEF1F1; background: none !important;
+}
+body.type-product .pincl-tab-params table.detail-parameters th,
+body.type-product .pincl-tab-params table.detail-parameters td { display: block; padding: 0; border: 0; background: none; }
+body.type-product .pincl-tab-params table.detail-parameters th {
+    min-width: 0; font-size: 10.5px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #55595C; text-align: left;
+}
+body.type-product .pincl-tab-params table.detail-parameters th .row-header-label-colon { display: none; }
+body.type-product .pincl-tab-params table.detail-parameters td {
+    flex: 0 1 auto; font-size: 15px; font-weight: 800; line-height: 1.35; color: #1E1E1E; text-align: right; overflow-wrap: anywhere;
+}
+body.type-product .pincl-tab-params table.detail-parameters td * { font-size: inherit; font-weight: inherit; color: inherit; }
+body.type-product .pincl-tab-params .pincl-tab-peek { margin-top: 8px; }
+@media (min-width: 992px) {
+    body.type-product .pincl-tab-params table.detail-parameters tbody { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* kategorie produktu: popisek a odkazy jako tlačítka s obrysem */
+body.type-product .pincl-tab-box .extended-description > h4 {
+    margin: 22px 0 10px; padding: 0; font-size: 10.5px; font-weight: 800; letter-spacing: 0.12em;
+    text-transform: uppercase; text-align: left; color: #1E1E1E;
+}
+body.type-product .pincl-tab-cats { display: flex; flex-wrap: wrap; gap: 8px; }
+body.type-product .pincl-tab-cats .category-link { display: contents; }
+body.type-product .pincl-tab-cats .category-link__icon { display: none; }
+body.type-product .pincl-tab-cats .category-link a {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 18px;
+    border: 2px solid #149DA8; border-radius: 999px; background: #fff;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    color: #0F7E86 !important; text-decoration: none !important;
+    transition: background-color .18s ease, color .18s ease;
+}
+body.type-product .pincl-tab-cats .category-link a::after { content: "→"; }
+body.type-product .pincl-tab-cats .category-link a:hover { background: #149DA8; color: #fff !important; }
+
+/* Související soubory */
+body.type-product .pincl-tab-box > h3 { display: none !important; }
+body.type-product .pincl-tab-files { padding: 20px 24px 4px; }
+body.type-product .pincl-tab-files ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+body.type-product .pincl-tab-files li { margin: 0; padding: 0; list-style: none; }
+body.type-product .pincl-tab-files li::before { content: none !important; }
+body.type-product .pincl-tab-files li > img { display: none; }
+body.type-product .pincl-tab-files a.pincl-tab-file {
+    display: flex; align-items: center; gap: 14px;
+    padding: 12px 16px;
+    border: 1.5px solid #E2E8E8; border-radius: 14px; background: #fff;
+    font-size: 14px; font-weight: 700; line-height: 1.35; text-align: left;
+    color: #1E1E1E !important; text-decoration: none !important;
+    transition: border-color .18s ease, color .18s ease;
+}
+body.type-product .pincl-tab-files a.pincl-tab-file::after {
+    content: "→"; flex: 0 0 auto; margin-left: auto; color: #149DA8; font-weight: 800; transition: transform .18s ease;
+}
+body.type-product .pincl-tab-file__ico {
+    display: flex; flex: 0 0 44px; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: #FFF4F6; border: 1.5px solid rgba(209, 75, 75, 0.25);
+    font-size: 10px; font-weight: 800; letter-spacing: 0.04em; color: #D14B4B;
+}
+body.type-product .pincl-tab-file__name { min-width: 0; }
+body.type-product .pincl-tab-file__name small { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 500; color: #55595C; }
+@media (hover: hover) {
+    body.type-product .pincl-tab-files a.pincl-tab-file:hover { border-color: #149DA8; color: #0F7E86 !important; }
+    body.type-product .pincl-tab-files a.pincl-tab-file:hover::after { transform: translateX(3px); }
+}
+
+/* Co říkají hráči: hlavička nahrazuje původní nadpis, hvězdy i úvodní text */
+body.type-product .pincl-tab-box > h3,
+body.type-product .pincl-tab-box > .pincl-player-stars,
+body.type-product .pincl-tab-box .pincl-discussion-intro { display: none !important; }
+body.type-product #productDiscussion .pincl-tab-disc { max-width: 820px; padding: 22px 24px 4px; margin: 0; }
+body.type-product #productDiscussion .pincl-tab-disc > h2 {
+    margin: 0 0 14px; padding: 0;
+    font-family: 'Poppins', Arial, sans-serif; font-size: 19px; font-weight: 800; line-height: 1.25;
+    text-transform: none; text-align: left; color: #1E1E1E;
+}
+body.type-product #productDiscussion .pincl-tab-disc .discussionContainer > p:empty { display: none; }
+body.type-product #productDiscussion .pincl-tab-disc form.discussion-form {
+    display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 16px; margin: 0; padding: 0; border: 0; background: none;
+}
+body.type-product #productDiscussion .pincl-tab-disc form.discussion-form > * { grid-column: 1 / -1; }
+body.type-product #productDiscussion .pincl-tab-disc .form-legend { margin: 0 0 8px; font-size: 12px; color: #55595C; text-align: left; }
+body.type-product #productDiscussion .pincl-tab-disc .form-group { margin: 0 0 14px; }
+body.type-product #productDiscussion .pincl-tab-disc label,
+body.type-product #productDiscussion .pincl-tab-disc .smart-label-wrapper label {
+    display: block; margin: 0 0 6px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.12em;
+    text-transform: uppercase; color: #1E1E1E; text-align: left;
+}
+body.type-product #productDiscussion .pincl-tab-disc .form-control {
+    width: 100%; min-height: 46px; padding: 10px 14px;
+    border: 1.5px solid #E2E8E8 !important; border-radius: 12px !important; background: #fff !important;
+    font-family: 'Poppins', Arial, sans-serif; font-size: 15px; color: #1E1E1E; box-shadow: none;
+}
+body.type-product #productDiscussion .pincl-tab-disc textarea.form-control { min-height: 140px; resize: vertical; }
+body.type-product #productDiscussion .pincl-tab-disc .consents .label { margin: 0; font-size: 13px; line-height: 1.5; color: #55595C; text-align: left; }
+body.type-product #productDiscussion .pincl-tab-disc .consents a { color: #0F7E86; }
+body.type-product #productDiscussion .pincl-tab-disc button[type="submit"] {
+    min-height: 52px !important; padding: 0 28px !important;
+    border: 2px solid #FFBB00 !important; border-radius: 999px !important;
+    background: #FFBB00 !important; background-color: #FFBB00 !important; box-shadow: none !important;
+    font-size: 15px !important; font-weight: 800 !important; letter-spacing: 0.04em !important; text-transform: uppercase !important;
+    color: #1E1E1E !important; transform: none !important;
+}
+body.type-product #productDiscussion .pincl-tab-disc button[type="submit"]:hover,
+body.type-product #productDiscussion .pincl-tab-disc button[type="submit"]:focus { background: #FFC908 !important; background-color: #FFC908 !important; border-color: #FFC908 !important; }
+body.type-product #productDiscussion .pincl-tab-disc .pincl-tab-peek { margin-top: -30px; pointer-events: none; }
+@media (min-width: 768px) {
+    body.type-product #productDiscussion .pincl-tab-disc form.discussion-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    body.type-product #productDiscussion .pincl-tab-disc form.discussion-form > .form-group:nth-of-type(1),
+    body.type-product #productDiscussion .pincl-tab-disc form.discussion-form > .form-group:nth-of-type(2) { grid-column: auto; }
+}
+
+@media (max-width: 991px) {
+    body.type-product .pincl-tab-box { padding: 16px 16px 28px; }
+}
+@media (max-width: 575px) {
+    body.type-product .pincl-tab-card { padding: 2px 16px; }
+    body.type-product .pincl-tab-files,
+    body.type-product #productDiscussion .pincl-tab-disc { padding: 16px 16px 4px; }
+    body.type-product .pincl-tab-params table.detail-parameters tr { flex-direction: column; gap: 3px; }
+    body.type-product .pincl-tab-params table.detail-parameters td { text-align: left; }
+    body.type-product #productDiscussion .pincl-tab-disc button[type="submit"] { width: 100% !important; }
+    body.type-product .pincl-tab-peek .pincl-says__bubble { max-width: 9em; }
+}

@@ -17824,6 +17824,8 @@ body.type-product #productDiscussion .pincl-tab-disc button[data-testid="buttonA
 @media (max-width: 991px) {
     body.type-product .p-detail-tabs-wrapper .tab-pane > .detail-tab-content.pincl-tab-box { padding: 16px 16px 24px; }
 }
+/* zavřená záložka (na telefonu sbalený pruh): bez vnitřních okrajů, jinak pod nadpisem zůstane prázdné místo */
+body.type-product .p-detail-tabs-wrapper .tab-pane:not(.active) > .detail-tab-content.pincl-tab-box { padding: 0 !important; }
 /* telefon a tablet: záložky jako rozbalovací pruhy – nižší, ať nejsou tak „tlusté“,
    a méně vnořených okrajů kolem obsahu */
 @media (max-width: 767px) {

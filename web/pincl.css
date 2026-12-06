@@ -17952,3 +17952,26 @@ body.type-product .p-detail .social-buttons-wrapper .social-buttons { display: f
     body.type-product .p-detail .p-info-grid .delivery-time { flex: 0 0 100%; }
     body.type-product .p-detail .p-info-grid .delivery-time::before { content: "Doručíme do\00a0"; }
 }
+
+/* Detailní informace + sevřenější pravá část (Sabina: „hrozně roztáhlé“):
+   menší svislé mezery a tlačítko košíku jen tak široké, jak potřebuje */
+body.type-product .p-info-wrapper a[data-external][href="#description"],
+body.type-product .p-info-wrapper a[data-external][href="#description"]:hover {
+    display: inline-flex !important; align-items: center; gap: 4px;
+    font-size: 13px !important; font-weight: 700 !important; letter-spacing: 0 !important; text-transform: none !important;
+    color: #0F7E86 !important; text-decoration: none !important; transform: none !important;
+}
+body.type-product .p-info-wrapper a[data-external][href="#description"]:hover { color: #D14B4B !important; }
+body.type-product .p-info-wrapper a[data-external][href="#description"]::after { margin-left: 2px; }
+body.type-product .p-info-wrapper :has(> a[data-external][href="#description"]) { margin: 10px 0 14px !important; }
+body.type-product .p-info-wrapper .p-info-headline { margin-bottom: 16px !important; }
+body.type-product .p-info-wrapper .p-short-description-block { margin-bottom: 0 !important; }
+body.type-product .p-detail .p-info-grid { margin-top: 0 !important; }
+body.type-product .p-detail .p-info-grid .detail-availability-block { margin-top: 6px !important; }
+body.type-product .p-detail .p-info-grid .shipping-options-block { margin-top: 4px !important; }
+body.type-product .p-detail .add-to-cart { margin: 16px 0 12px !important; }
+body.type-product .p-detail .add-to-cart .btn.btn-conversion.add-to-cart-button { flex: 0 1 auto !important; padding: 0 32px !important; }
+body.type-product .p-detail .social-buttons-wrapper { margin: 0 !important; padding: 0 !important; }
+@media (max-width: 575px) {
+    body.type-product .p-detail .add-to-cart .btn.btn-conversion.add-to-cart-button { flex: 1 1 100% !important; }
+}

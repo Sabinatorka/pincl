@@ -1917,16 +1917,22 @@
             }
         }
 
-        /* Související soubory: řádky jako odkazy v popisku, se štítkem typu souboru */
+        /* Související soubory: každý soubor jako samostatná bílá karta s ikonou typu,
+           názvem, velikostí a tlačítkem; Nováček stojí vedle štítku */
         const files = document.getElementById("relatedFiles");
         const fBox = addHead(files, "Ke stažení", "Pravidla a soubory", "Otevři si pravidla a projdi si hru vlastním tempem.");
         if (fBox) {
+            const label = fBox.querySelector(".pincl-tab-label");
+            if (label) {
+                const row = document.createElement("div");
+                row.className = "pincl-tab-label-row";
+                label.parentNode.insertBefore(row, label);
+                row.appendChild(label);
+                row.insertAdjacentHTML("beforeend", pinclSays("novacek", "Tohle si vytisknu!", "pincl-says--tab"));
+            }
             const list = fBox.querySelector("ul");
             if (list) {
-                const card = document.createElement("div");
-                card.className = "pincl-tab-card pincl-tab-files";
-                list.parentNode.insertBefore(card, list);
-                card.appendChild(list);
+                list.classList.add("pincl-tab-files");
                 list.querySelectorAll("li > a[href]").forEach(function (a) {
                     const text = a.textContent.trim();
                     const m = text.match(/^(.*?)\s*\(([^)]+)\)$/);
@@ -1934,9 +1940,9 @@
                     a.classList.add("pincl-tab-file");
                     a.innerHTML = '<span class="pincl-tab-file__ico">' + escapeHtml(ext) + '</span>' +
                         '<span class="pincl-tab-file__name">' + escapeHtml(m ? m[1] : text) +
-                        '<small>' + escapeHtml(ext + (m ? " · " + m[2] : "")) + '</small></span>';
+                        '<small>' + escapeHtml(ext + (m ? " · " + m[2] : "")) + '</small></span>' +
+                        '<span class="pincl-tab-file__btn">Otevřít</span>';
                 });
-                card.appendChild(peek("novacek", "Tohle si vytisknu!"));
             }
         }
 

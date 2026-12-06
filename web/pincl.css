@@ -17714,16 +17714,19 @@ body.type-product .pincl-tab-files ul { display: grid; gap: 8px; margin: 0; padd
 body.type-product .pincl-tab-files li { margin: 0; padding: 0; list-style: none; }
 body.type-product .pincl-tab-files li::before { content: none !important; }
 body.type-product .pincl-tab-files li > img { display: none; }
-body.type-product .pincl-tab-files a.pincl-tab-file {
-    display: flex; align-items: center; gap: 14px;
-    padding: 12px 16px;
+body.type-product #relatedFiles .pincl-tab-files li a.pincl-tab-file {
+    position: relative !important; display: flex !important; align-items: center; gap: 14px; width: 100% !important;
+    padding: 12px 16px !important;
     border: 1.5px solid #E2E8E8; border-radius: 14px; background: #fff;
     font-size: 14px; font-weight: 700; line-height: 1.35; text-align: left;
     color: #1E1E1E !important; text-decoration: none !important;
     transition: border-color .18s ease, color .18s ease;
 }
-body.type-product .pincl-tab-files a.pincl-tab-file::after {
-    content: "→"; flex: 0 0 auto; margin-left: auto; color: #149DA8; font-weight: 800; transition: transform .18s ease;
+/* šablona sem dává ikonu složky (font apollo) – přebíjíme šipkou jako u odkazů v popisku */
+body.type-product #relatedFiles .pincl-tab-files li a.pincl-tab-file::after {
+    content: "→" !important; position: static !important; flex: 0 0 auto; width: auto !important; height: auto !important; margin-left: auto !important;
+    font-family: 'Poppins', Arial, sans-serif !important; font-size: 14px !important; color: #149DA8 !important; font-weight: 800 !important;
+    transform: none; transition: transform .18s ease;
 }
 body.type-product .pincl-tab-file__ico {
     display: flex; flex: 0 0 44px; align-items: center; justify-content: center;
@@ -17734,15 +17737,18 @@ body.type-product .pincl-tab-file__ico {
 body.type-product .pincl-tab-file__name { min-width: 0; }
 body.type-product .pincl-tab-file__name small { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 500; color: #55595C; }
 @media (hover: hover) {
-    body.type-product .pincl-tab-files a.pincl-tab-file:hover { border-color: #149DA8; color: #0F7E86 !important; }
-    body.type-product .pincl-tab-files a.pincl-tab-file:hover::after { transform: translateX(3px); }
+    body.type-product #relatedFiles .pincl-tab-files li a.pincl-tab-file:hover { border-color: #149DA8; color: #0F7E86 !important; }
+    body.type-product #relatedFiles .pincl-tab-files li a.pincl-tab-file:hover::after { transform: translateX(3px); }
 }
 
 /* Co říkají hráči: hlavička nahrazuje původní nadpis, hvězdy i úvodní text */
 body.type-product .pincl-tab-box > h3,
 body.type-product .pincl-tab-box > .pincl-player-stars,
 body.type-product .pincl-tab-box .pincl-discussion-intro { display: none !important; }
-body.type-product #productDiscussion .pincl-tab-disc { max-width: 820px; padding: 22px 24px 4px; margin: 0; }
+body.type-product #productDiscussion .pincl-tab-disc { max-width: none; padding: 22px 24px 4px; margin: 0; }
+/* prázdný obal formuláře ze šablony (formulář leží vedle něj) – jen by kreslil čáru */
+body.type-product #productDiscussion .pincl-tab-disc div.discussion-form.vote-form { padding: 0 !important; margin: 0 !important; border: 0 !important; }
+body.type-product #productDiscussion .pincl-tab-disc .discussionContainer { margin-bottom: 0; }
 body.type-product #productDiscussion .pincl-tab-disc > h2 {
     margin: 0 0 14px; padding: 0;
     font-family: 'Poppins', Arial, sans-serif; font-size: 19px; font-weight: 800; line-height: 1.25;
@@ -17750,11 +17756,11 @@ body.type-product #productDiscussion .pincl-tab-disc > h2 {
 }
 body.type-product #productDiscussion .pincl-tab-disc .discussionContainer > p:empty { display: none; }
 body.type-product #productDiscussion .pincl-tab-disc form.discussion-form {
-    display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 16px; margin: 0; padding: 0; border: 0; background: none;
+    display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 16px; max-width: none; margin: 0; padding: 0; border: 0; background: none;
 }
 body.type-product #productDiscussion .pincl-tab-disc form.discussion-form > * { grid-column: 1 / -1; }
 body.type-product #productDiscussion .pincl-tab-disc .form-legend { margin: 0 0 8px; font-size: 12px; color: #55595C; text-align: left; }
-body.type-product #productDiscussion .pincl-tab-disc .form-group { margin: 0 0 14px; }
+body.type-product #productDiscussion .pincl-tab-disc .form-group { margin: 0 0 14px; padding: 0 !important; }
 body.type-product #productDiscussion .pincl-tab-disc label,
 body.type-product #productDiscussion .pincl-tab-disc .smart-label-wrapper label {
     display: block; margin: 0 0 6px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.12em;
@@ -17777,7 +17783,7 @@ body.type-product #productDiscussion .pincl-tab-disc button[type="submit"] {
 }
 body.type-product #productDiscussion .pincl-tab-disc button[type="submit"]:hover,
 body.type-product #productDiscussion .pincl-tab-disc button[type="submit"]:focus { background: #FFC908 !important; background-color: #FFC908 !important; border-color: #FFC908 !important; }
-body.type-product #productDiscussion .pincl-tab-disc .pincl-tab-peek { margin-top: -30px; pointer-events: none; }
+body.type-product #productDiscussion .pincl-tab-disc .pincl-tab-peek { margin-top: -60px; pointer-events: none; }
 @media (min-width: 768px) {
     body.type-product #productDiscussion .pincl-tab-disc form.discussion-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     body.type-product #productDiscussion .pincl-tab-disc form.discussion-form > .form-group:nth-of-type(1),

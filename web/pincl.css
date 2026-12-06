@@ -17947,3 +17947,8 @@ body.type-product .p-detail .social-buttons-wrapper .social-buttons { display: f
     body.type-product .p-detail .p-info-grid .price-final-holder { font-size: 30px !important; }
     body.type-product .p-detail .add-to-cart .quantity { width: 100% !important; min-width: 0 !important; }
 }
+/* úzký telefon: doručení na vlastním řádku, bez tečky na začátku */
+@media (max-width: 400px) {
+    body.type-product .p-detail .p-info-grid .delivery-time { flex: 0 0 100%; }
+    body.type-product .p-detail .p-info-grid .delivery-time::before { content: "Doručíme do\00a0"; }
+}

@@ -17845,72 +17845,70 @@ body.type-product .p-detail-tabs-wrapper .tab-pane:not(.active) > .detail-tab-co
 }
 
 /* =========================================================
-   PINČL – DETAIL PRODUKTU: NÁKUPNÍ ČÁST VE STYLU POPISKU
-   Cena + dostupnost (.p-info-grid) a množství + košík (.add-to-cart)
-   bez rámečku (Sabina: rámeček ne), popisky jako v bloku Praktické info,
-   tlačítka jako v popisku (pilulky).
+   PINČL – DETAIL PRODUKTU: NÁKUPNÍ ČÁST
+   Bez rámečku (Sabina: rámeček ne). Jeden sloupec: cena, pod ní
+   „● Skladem (1 ks) · Doručíme do …“ obyčejným textem a odkaz
+   Možnosti doručení; pak množství + žluté Přidat do košíku.
+   Tisk / Zeptat se / Sdílet jako drobné textové odkazy v jednom řádku.
    Jen CSS – nic se nepřestavuje, takže nic neproblikne.
    ========================================================= */
 body.type-product .p-detail .p-info-grid {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 24px;
-    margin: 4px 0 0 !important;
+    display: block !important;
+    margin: 6px 0 0 !important;
     padding: 0 !important;
-    background: none;
-    border: 0;
-    box-shadow: none;
+    background: none; border: 0; box-shadow: none;
 }
-/* tabulka variant (u her bez variant prázdná) – přes celou šířku, prázdná pryč */
-body.type-product .p-detail .p-info-grid > .detail-parameters { grid-column: 1 / -1; width: 100% !important; margin: 0 0 14px !important; }
+/* tabulka variant (u her bez variant prázdná) – nad cenou, prázdná pryč */
+body.type-product .p-detail .p-info-grid > .detail-parameters { display: table; width: 100% !important; margin: 0 0 14px !important; }
 body.type-product .p-detail .p-info-grid > .detail-parameters:not(:has(tr)) { display: none !important; }
 body.type-product .p-detail .p-info-grid .detail-grid-item {
     width: auto !important; max-width: none !important; float: none !important;
-    margin: 0 !important; padding: 0 !important;
+    margin: 0 !important; padding: 0 !important; text-align: left !important;
 }
-body.type-product .p-detail .p-info-grid .detail-grid-title {
-    margin: 0 0 8px !important;
-    font-size: 10.5px !important; font-weight: 800 !important; letter-spacing: 0.12em !important;
-    text-transform: uppercase !important; color: #55595C !important;
-}
+/* popisky Cena / Dostupnost / Můžeme doručit do – pryč, obsah mluví sám */
+body.type-product .p-detail .p-info-grid .detail-grid-title,
+body.type-product .p-detail .p-info-grid .delivery-time-label { display: none !important; }
 body.type-product .p-detail .p-info-grid .price-final,
 body.type-product .p-detail .p-info-grid .price-final-holder {
-    font-size: 32px !important; font-weight: 850 !important; letter-spacing: -0.03em !important; line-height: 1.1 !important;
+    font-size: 34px !important; font-weight: 850 !important; letter-spacing: -0.03em !important; line-height: 1.1 !important;
 }
+/* dostupnost a doručení v jednom řádku */
+body.type-product .p-detail .p-info-grid .detail-availability-block {
+    display: flex !important; flex-wrap: wrap; align-items: baseline; gap: 4px 0; margin-top: 8px !important;
+}
+body.type-product .p-detail .p-info-grid .detail-availability-block .delivery-time-block,
+body.type-product .p-detail .p-info-grid .detail-availability-block .delivery-time-block td { display: contents !important; }
 body.type-product .p-detail .p-info-grid .availability-value,
 body.type-product .p-detail .p-info-grid .availability-label {
     font-size: 15px !important; text-transform: none !important; letter-spacing: 0 !important;
 }
-body.type-product .p-detail .p-info-grid .availability-amount { font-size: 14px !important; font-weight: 600 !important; color: #55595C !important; margin-left: 4px; }
-body.type-product .p-detail .p-info-grid .delivery-time-label {
-    display: block !important; margin: 14px 0 6px !important;
-    font-size: 10.5px !important; font-weight: 800 !important; letter-spacing: 0.12em !important; color: #55595C !important;
-}
+body.type-product .p-detail .p-info-grid .availability-amount { font-size: 15px !important; font-weight: 500 !important; color: #55595C !important; margin-left: 4px; }
 body.type-product .p-detail .p-info-grid .delivery-time {
-    min-height: 30px !important; padding: 6px 12px !important;
-    background: #EAF6F7 !important; border: 1.5px solid rgba(20, 157, 168, 0.3) !important;
-    font-size: 13px !important;
+    display: inline !important; min-height: 0 !important; padding: 0 !important; margin: 0 !important;
+    background: none !important; border: 0 !important; border-radius: 0 !important;
+    font-size: 15px !important; font-weight: 500 !important; color: #55595C !important;
 }
+body.type-product .p-detail .p-info-grid .delivery-time::before { content: "\00a0·\00a0 Doručíme do\00a0"; }
 body.type-product .p-detail .p-info-grid .delivery-time span,
 body.type-product .p-detail .p-info-grid .delivery-time .show-tooltip,
-body.type-product .p-detail .p-info-grid .delivery-time .acronym { color: #0F7E86 !important; }
-body.type-product .p-detail .p-info-grid .shipping-options-block { margin-top: 10px !important; }
+body.type-product .p-detail .p-info-grid .delivery-time .acronym {
+    font-size: 15px !important; font-weight: 800 !important; color: #1E1E1E !important; text-decoration: none !important;
+}
+body.type-product .p-detail .p-info-grid .shipping-options-block { flex: 0 0 100%; margin: 6px 0 0 !important; }
 body.type-product .p-detail .p-info-grid .shipping-options,
 body.type-product .p-detail .p-info-grid .shipping-options:hover {
-    font-size: 12px !important; font-weight: 700 !important; letter-spacing: 0.06em !important; text-transform: uppercase !important;
+    display: inline !important;
+    font-size: 13px !important; font-weight: 700 !important; letter-spacing: 0 !important; text-transform: none !important;
     color: #0F7E86 !important; transform: none !important;
 }
-body.type-product .p-detail .p-info-grid .shipping-options { display: inline !important; }
 body.type-product .p-detail .p-info-grid .shipping-options::after { content: "\00a0→"; }
 
-/* množství + Přidat do košíku v jednom řádku, bez rámečku */
+/* množství + Přidat do košíku v jednom řádku */
 body.type-product .p-detail .add-to-cart {
     gap: 12px !important;
-    margin: 22px 0 20px !important;
+    margin: 22px 0 18px !important;
     padding: 0 !important;
-    background: none;
-    border: 0;
-    box-shadow: none;
+    background: none; border: 0; box-shadow: none;
 }
 body.type-product .p-detail .add-to-cart .quantity {
     flex: 0 0 auto !important; width: 140px !important; min-width: 140px !important;
@@ -17928,32 +17926,24 @@ body.type-product .p-detail .add-to-cart .btn.btn-conversion.add-to-cart-button 
 body.type-product .p-detail .add-to-cart .btn.btn-conversion.add-to-cart-button:hover,
 body.type-product .p-detail .add-to-cart .btn.btn-conversion.add-to-cart-button:focus { background: #FFC908 !important; border-color: #FFC908 !important; box-shadow: none !important; transform: none !important; }
 
-/* Detailní informace: odkaz se šipkou jako „Možnosti doručení“ */
-body.type-product .p-detail a[href*="#detail"],
-body.type-product .p-detail .detail-information {
-    font-size: 12px !important; font-weight: 700 !important; letter-spacing: 0.06em !important; text-transform: uppercase !important;
-    color: #0F7E86 !important; transform: none !important;
+/* Tisk / Zeptat se / Sdílet: drobné textové odkazy v jednom řádku */
+body.type-product .p-detail .social-buttons-wrapper {
+    display: flex !important; flex-wrap: wrap; align-items: center; justify-content: flex-start !important; gap: 8px 20px;
 }
-
-/* Tisk / Zeptat se: obrysová tlačítka jako v popisku */
-body.type-product .p-detail .social-buttons-wrapper { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
-body.type-product .p-detail .social-buttons-wrapper .link-icons { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+body.type-product .p-detail .social-buttons-wrapper .link-icons { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin: 0 !important; padding: 0 !important; }
 body.type-product .p-detail .social-buttons-wrapper .link-icon {
-    min-height: 40px !important; padding: 0 16px !important;
-    border: 2px solid #149DA8 !important; box-shadow: none !important;
-    font-size: 12px !important; font-weight: 700 !important; letter-spacing: 0.06em !important; text-transform: uppercase !important;
+    min-height: 0 !important; padding: 0 !important; gap: 6px !important;
+    border: 0 !important; border-radius: 0 !important; background: none !important; background-color: transparent !important; box-shadow: none !important;
+    font-size: 13px !important; font-weight: 700 !important; letter-spacing: 0 !important; text-transform: none !important;
     color: #0F7E86 !important; transform: none !important;
-    transition: background-color .18s ease, color .18s ease !important;
+    transition: color .18s ease !important;
 }
-body.type-product .p-detail .social-buttons-wrapper .link-icon:hover { background: #149DA8 !important; background-color: #149DA8 !important; color: #fff !important; transform: none !important; }
+body.type-product .p-detail .social-buttons-wrapper .link-icon:hover { color: #D14B4B !important; background: none !important; transform: none !important; }
+body.type-product .p-detail .social-buttons-wrapper .social-buttons { display: flex; align-items: center; gap: 8px; margin: 0 !important; }
 
 @media (max-width: 575px) {
-    body.type-product .p-detail .p-info-grid { gap: 0 14px; }
     body.type-product .p-detail .add-to-cart { margin-top: 18px !important; }
     body.type-product .p-detail .p-info-grid .price-final,
-    body.type-product .p-detail .p-info-grid .price-final-holder { font-size: 28px !important; }
+    body.type-product .p-detail .p-info-grid .price-final-holder { font-size: 30px !important; }
     body.type-product .p-detail .add-to-cart .quantity { width: 100% !important; min-width: 0 !important; }
-}
-@media (max-width: 360px) {
-    body.type-product .p-detail .p-info-grid { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
 }

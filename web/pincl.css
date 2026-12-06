@@ -17678,11 +17678,11 @@ body.type-product .pincl-tab-params table.detail-parameters tr {
 body.type-product .pincl-tab-params table.detail-parameters th,
 body.type-product .pincl-tab-params table.detail-parameters td { display: block; padding: 0; border: 0; background: none; }
 body.type-product .pincl-tab-params table.detail-parameters th {
-    flex: 1 1 auto; width: auto !important; max-width: none !important; min-width: 0; font-size: 10.5px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #55595C; text-align: left;
+    flex: 1 1 0; width: auto !important; max-width: none !important; min-width: 0; font-size: 10.5px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #55595C; text-align: left;
 }
 body.type-product .pincl-tab-params table.detail-parameters th .row-header-label-colon { display: none; }
 body.type-product .pincl-tab-params table.detail-parameters td {
-    flex: 0 1 auto; font-size: 15px; font-weight: 800; line-height: 1.35; color: #1E1E1E; text-align: right; overflow-wrap: anywhere;
+    flex: 0 1 auto; max-width: 65%; font-size: 15px; font-weight: 800; line-height: 1.35; color: #1E1E1E; text-align: right; overflow-wrap: anywhere;
 }
 body.type-product .pincl-tab-params table.detail-parameters td * { font-size: inherit; font-weight: inherit; color: inherit; }
 body.type-product .pincl-tab-params .pincl-tab-peek { margin-top: 8px; }

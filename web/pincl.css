@@ -17806,7 +17806,9 @@ body.type-product #productDiscussion .pincl-tab-disc button[type="submit"]:hover
 body.type-product #productDiscussion .pincl-tab-disc button[type="submit"]:focus { background: #FFC908 !important; background-color: #FFC908 !important; border-color: #FFC908 !important; }
 body.type-product #productDiscussion .pincl-tab-disc .pincl-tab-peek { margin-top: 4px; pointer-events: none; }
 /* když je formulář rozbalený, postavička stojí vedle tlačítka Odeslat */
-body.type-product #productDiscussion .pincl-tab-disc:has(form.visible-permanent) .pincl-tab-peek { margin-top: -60px; }
+@media (min-width: 768px) {
+    body.type-product #productDiscussion .pincl-tab-disc:has(form.visible-permanent) .pincl-tab-peek { margin-top: -60px; }
+}
 /* tlačítko „Přidat komentář“ (sbalený formulář) jako obrysové tlačítko v popisku */
 body.type-product #productDiscussion .pincl-tab-disc button[data-testid="buttonAddComment"] {
     min-height: 44px !important; padding: 0 22px !important;
@@ -17845,21 +17847,19 @@ body.type-product .p-detail-tabs-wrapper .tab-pane:not(.active) > .detail-tab-co
 /* =========================================================
    PINČL – DETAIL PRODUKTU: NÁKUPNÍ ČÁST VE STYLU POPISKU
    Cena + dostupnost (.p-info-grid) a množství + košík (.add-to-cart)
-   tvoří jednu bílou kartu (horní a spodní polovina), popisky jako
-   v bloku Praktické info, tlačítka jako v popisku (pilulky).
+   bez rámečku (Sabina: rámeček ne), popisky jako v bloku Praktické info,
+   tlačítka jako v popisku (pilulky).
    Jen CSS – nic se nepřestavuje, takže nic neproblikne.
    ========================================================= */
 body.type-product .p-detail .p-info-grid {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 20px;
-    margin: 0 !important;
-    padding: 20px 24px 18px !important;
-    background: #fff;
-    border: 1.5px solid #E2E8E8;
-    border-bottom: 0;
-    border-radius: 20px 20px 0 0;
-    box-shadow: 0 10px 24px rgba(30, 30, 30, 0.04);
+    gap: 0 24px;
+    margin: 4px 0 0 !important;
+    padding: 0 !important;
+    background: none;
+    border: 0;
+    box-shadow: none;
 }
 /* tabulka variant (u her bez variant prázdná) – přes celou šířku, prázdná pryč */
 body.type-product .p-detail .p-info-grid > .detail-parameters { grid-column: 1 / -1; width: 100% !important; margin: 0 0 14px !important; }
@@ -17903,16 +17903,14 @@ body.type-product .p-detail .p-info-grid .shipping-options:hover {
 body.type-product .p-detail .p-info-grid .shipping-options { display: inline !important; }
 body.type-product .p-detail .p-info-grid .shipping-options::after { content: "\00a0→"; }
 
-/* spodní polovina karty: množství + Přidat do košíku */
+/* množství + Přidat do košíku v jednom řádku, bez rámečku */
 body.type-product .p-detail .add-to-cart {
     gap: 12px !important;
-    margin: 0 0 20px !important;
-    padding: 18px 24px 22px !important;
-    background: #fff;
-    border: 1.5px solid #E2E8E8;
-    border-top: 1px solid #EEF1F1;
-    border-radius: 0 0 20px 20px;
-    box-shadow: 0 10px 24px rgba(30, 30, 30, 0.04);
+    margin: 22px 0 20px !important;
+    padding: 0 !important;
+    background: none;
+    border: 0;
+    box-shadow: none;
 }
 body.type-product .p-detail .add-to-cart .quantity {
     flex: 0 0 auto !important; width: 140px !important; min-width: 140px !important;
@@ -17950,8 +17948,8 @@ body.type-product .p-detail .social-buttons-wrapper .link-icon {
 body.type-product .p-detail .social-buttons-wrapper .link-icon:hover { background: #149DA8 !important; background-color: #149DA8 !important; color: #fff !important; transform: none !important; }
 
 @media (max-width: 575px) {
-    body.type-product .p-detail .p-info-grid { padding: 16px 16px 14px !important; gap: 0 14px; }
-    body.type-product .p-detail .add-to-cart { padding: 14px 16px 18px !important; }
+    body.type-product .p-detail .p-info-grid { gap: 0 14px; }
+    body.type-product .p-detail .add-to-cart { margin-top: 18px !important; }
     body.type-product .p-detail .p-info-grid .price-final,
     body.type-product .p-detail .p-info-grid .price-final-holder { font-size: 28px !important; }
     body.type-product .p-detail .add-to-cart .quantity { width: 100% !important; min-width: 0 !important; }

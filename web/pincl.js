@@ -1990,8 +1990,19 @@
        Štítky se berou z popisku (#pincl-product-template), nic se nepíše dvakrát. */
     function enhanceShortDescription() {
         if (!document.body.classList.contains("type-product")) return;
-        const block = document.querySelector(".p-short-description-block");
-        if (!block || block.querySelector(".pincl-sd")) return;
+        let block = document.querySelector(".p-short-description-block");
+        /* prázdný krátký popis: Shoptet blok vůbec nevykreslí a „Detailní informace“
+           dá až pod košík – vytvoříme blok pod nadpisem a odkaz vrátíme do něj */
+        if (!block) {
+            const head = document.querySelector(".p-info-wrapper .p-info-headline");
+            if (!head) return;
+            block = document.createElement("div");
+            block.className = "p-short-description-block pincl-sd-block";
+            head.insertAdjacentElement("afterend", block);
+            const di = [...document.querySelectorAll('.p-info-wrapper a[href="#description"][data-external]')][0];
+            if (di && di.parentElement && di.parentElement.tagName === "P") block.appendChild(di.parentElement);
+        }
+        if (block.querySelector(".pincl-sd")) return;
         const sd = block.querySelector(".p-short-description");
         const tpl = document.getElementById("pincl-product-template");
 

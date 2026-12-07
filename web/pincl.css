@@ -18422,3 +18422,5 @@ body:has(#pincl-terms) .pageArticleDetail > header { display: none !important; }
     #pincl-terms .op-tip--who { gap: 10px; padding: 14px; }
     #pincl-terms .op-who { flex-basis: 36px; width: 36px; }
 }
+/* úvodní text obchodních podmínek přes celou šířku (nezalamovat na 760 px) */
+#pincl-terms .op-intro { max-width: none; }

@@ -1974,8 +1974,8 @@
     /* PINČL – DETAIL PRODUKTU: KRÁTKÝ POPIS (zkušebně, cesta A)
        Místo bloku výhod obchodu (#pincl-short-benefits, ten skrývá pincl.css):
        1–2 věty o hře + štítky (hráči, délka, věk, náročnost).
-       Věta: obyčejný text z krátkého popisu v administraci; když tam je jen starý
-       blok výhod, vezme se text u „Typ hry“ z bloku Praktické info.
+       Věta: jen obyčejný text, který Sabina napíše do krátkého popisu v administraci
+       (žádné přebírání odjinud). Dokud tam je jen starý blok, ukážou se jen štítky.
        Štítky se berou z popisku (#pincl-product-template), nic se nepíše dvakrát. */
     function enhanceShortDescription() {
         if (!document.body.classList.contains("type-product")) return;
@@ -2002,10 +2002,6 @@
                 text: (f.querySelector(".pincl-pd-fact-text") || {}).textContent || "",
                 icon: img ? img.getAttribute("src") : ""
             };
-        }
-        if (!pitch) {
-            const t = fact(/typ hry/i);
-            if (t) pitch = t.text.trim();
         }
 
         const chips = [];

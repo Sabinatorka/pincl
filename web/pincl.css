@@ -18209,3 +18209,74 @@ body.mobile #footer.pincl-footer .pincl-footer-social { margin-top: 14px !import
 @media (max-width: 767.98px) {
     html body #footer.pincl-footer .custom-footer__contact { padding-top: 16px !important; }
 }
+
+/* =========================================================
+   PINČL – JEDNOTNÁ TLAČÍTKA (dohodnuté dva druhy, všude stejně)
+   HLAVNÍ: žlutá pilulka #FFBB00, tmavý text, VELKÁ PÍSMENA, tučně.
+     běžná 44 px / 13 px, velká (hlavní výzva sekce) 52 px / 15 px.
+   VEDLEJŠÍ: bílá pilulka s tyrkysovým obrysem 2 px, text #0F7E86,
+     VELKÁ PÍSMENA 12 px; po najetí vyplněná tyrkysovou, bílý text.
+   Nesahá se na: Hledat (součást pole), ikony v hlavičce, filtry/řazení,
+   stránkování, „Nahoru“ (to jsou ovládací prvky, ne tlačítka).
+   ========================================================= */
+/* HLAVNÍ – běžná */
+html body #content .btn.btn-primary,
+html body #content button.btn.btn-primary,
+html body .pincl-btn.pincl-btn-yellow,
+html body a.pincl-about-btn,
+html body.ordering-process #content .btn.btn-conversion {
+    display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 8px !important;
+    min-height: 44px !important; height: auto !important; padding: 0 24px !important;
+    border: 2px solid #FFBB00 !important; border-radius: 999px !important;
+    background: #FFBB00 !important; background-color: #FFBB00 !important; background-image: none !important;
+    box-shadow: none !important; transform: none !important;
+    font-family: 'Poppins', Arial, sans-serif !important; font-size: 13px !important; font-weight: 800 !important;
+    line-height: 1.1 !important; letter-spacing: 0.05em !important; text-transform: uppercase !important;
+    color: #1E1E1E !important; text-decoration: none !important;
+    transition: background-color .18s ease, border-color .18s ease !important;
+}
+/* HLAVNÍ – velká (hlavní výzva sekce) */
+html body .pincl-hero__btn,
+html body .pincl-club__btn,
+html body .pincl-review__btn,
+html body .pincl-news__btn,
+html body.ordering-process #content .next-step .btn.btn-conversion {
+    min-height: 52px !important; height: auto !important; padding: 0 28px !important;
+    border: 2px solid #FFBB00 !important; border-radius: 999px !important;
+    background: #FFBB00 !important; background-color: #FFBB00 !important; background-image: none !important;
+    box-shadow: none !important;
+    font-family: 'Poppins', Arial, sans-serif !important; font-size: 15px !important; font-weight: 800 !important;
+    letter-spacing: 0.04em !important; text-transform: uppercase !important; color: #1E1E1E !important;
+}
+html body #content .btn.btn-primary:hover, html body #content .btn.btn-primary:focus-visible,
+html body .pincl-btn.pincl-btn-yellow:hover, html body a.pincl-about-btn:hover,
+html body.ordering-process #content .btn.btn-conversion:hover,
+html body .pincl-hero__btn:hover, html body .pincl-club__btn:hover,
+html body .pincl-review__btn:hover, html body .pincl-news__btn:hover {
+    background: #FFC908 !important; background-color: #FFC908 !important; border-color: #FFC908 !important;
+    color: #1E1E1E !important; box-shadow: none !important; transform: none !important;
+}
+/* VEDLEJŠÍ – obrysová */
+html body .pincl-btn.pincl-btn-outline,
+html body #content .loadMore__button,
+html body .news-item-detail .next-prev .btn,
+html body.ordering-process #content .next-step .btn.next-step-back {
+    display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 8px !important;
+    min-height: 44px !important; height: auto !important; padding: 0 22px !important;
+    border: 2px solid #149DA8 !important; border-radius: 999px !important;
+    background: #fff !important; background-color: #fff !important; background-image: none !important;
+    box-shadow: none !important; transform: none !important;
+    font-family: 'Poppins', Arial, sans-serif !important; font-size: 12px !important; font-weight: 700 !important;
+    line-height: 1.1 !important; letter-spacing: 0.06em !important; text-transform: uppercase !important;
+    color: #0F7E86 !important; text-decoration: none !important;
+    transition: background-color .18s ease, color .18s ease !important;
+}
+html body .pincl-btn.pincl-btn-outline:hover,
+html body #content .loadMore__button:hover,
+html body .news-item-detail .next-prev .btn:hover,
+html body.ordering-process #content .next-step .btn.next-step-back:hover {
+    background: #149DA8 !important; background-color: #149DA8 !important; color: #fff !important; transform: none !important;
+}
+html body .pincl-btn.pincl-btn-outline:hover *, html body .news-item-detail .next-prev .btn:hover * { color: #fff !important; }
+/* patička: Kontaktní formulář = vedlejší (tam je .btn-primary, ale obrysová podoba je dohodnutá) */
+html body #footer .btn.btn-primary { min-height: 42px !important; }

@@ -18042,7 +18042,7 @@ body.type-product .p-detail .add-to-cart .quantity .decrease::before { width: 32
    Pravá část je do pincl-ready skrytá (BEZ PROBLIKNUTÍ), takže starý blok nebliká.
    ========================================================= */
 body.type-product #pincl-short-benefits { display: none !important; }
-body.type-product .p-short-description:not(:has(:not(style):not(#pincl-short-benefits))) { display: none !important; }
+body.type-product .p-short-description:not(:has(> :not(style):not(#pincl-short-benefits))) { margin: 0 !important; }
 body.type-product .pincl-sd { margin: 0; text-align: left; }
 body.type-product .pincl-sd-pitch { margin: 0 0 12px !important; font-size: 15px; line-height: 1.6; color: #4A4A4A; text-align: left; }
 body.type-product .p-short-description { margin: 0 0 12px; font-size: 15px; line-height: 1.6; color: #4A4A4A; text-align: left; }

@@ -18283,3 +18283,97 @@ html body #footer .btn.btn-primary { min-height: 42px !important; }
 
 /* OBCHODNÍ PODMÍNKY (#pincl-terms z administrace): vlastní nadpis – Shoptetí nadpis stránky schovat */
 body:has(#pincl-terms) .pageArticleDetail > header { display: none !important; }
+
+/* =========================================================
+   OBCHODNÍ PODMÍNKY (#pincl-terms, obsah z administrace: administrace/obchodni-podminky.html)
+   Hlavička jako v popisku hry, údaje o prodávajícím jako Parametry hry,
+   přehled kapitol vlevo (jede s posouváním), kapitoly jako bílé karty s číslem,
+   „Prakticky“ v kartě se žlutým rámečkem, Veterán u odstoupení.
+   Značky návrhu: ins.op-nove (žlutě), del.op-pryc (přeškrtnuté), .op-legenda.
+   ========================================================= */
+#pincl-terms { --op-petrol: #149DA8; --op-petrol-dark: #0F7E86; --op-text: #1E1E1E; --op-soft: #55595C; --op-line: #E2E8E8;
+  font-family: 'Poppins', Arial, Helvetica, sans-serif; color: var(--op-text); text-align: left; }
+#pincl-terms * { box-sizing: border-box; }
+#pincl-terms .op-wrap { max-width: 1240px; margin: 0 auto; }
+
+/* hlavička jako v popisku hry: štítek, nadpis, úvod */
+#pincl-terms .op-label { display: inline-block; margin: 0 0 16px; padding: 10px 18px 9px; border: 2px solid var(--op-petrol); border-radius: 999px; background: #fff;
+  font-size: 11.5px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; line-height: 1; color: var(--op-petrol-dark); }
+#pincl-terms h1.op-title, #pincl-terms .op-title { margin: 0 0 8px; padding: 0; font-size: clamp(30px, 4vw, 44px); font-weight: 800; line-height: 1.08; letter-spacing: -.03em; text-transform: none; text-align: left; color: var(--op-text); }
+#pincl-terms .op-intro { max-width: 760px; margin: 0 0 24px; font-size: 15px; line-height: 1.65; color: var(--op-soft); }
+
+/* značky změn */
+#pincl-terms ins.op-nove { text-decoration: none; background: #FFF1B8; box-shadow: 0 0 0 2px #FFF1B8; border-radius: 3px; }
+#pincl-terms del.op-pryc { color: #B2151F; text-decoration: line-through; opacity: .75; }
+#pincl-terms .op-legenda { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; margin: 0 0 20px; padding: 12px 16px;
+  border: 1.5px dashed #F2B705; border-radius: 14px; background: #FFFCF0; font-size: 13px; line-height: 1.5; color: var(--op-text); }
+#pincl-terms .op-legenda strong { font-weight: 800; }
+
+/* údaje o prodávajícím – řádky jako Parametry hry */
+#pincl-terms .op-seller { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 40px; margin: 0 0 28px; padding: 4px 24px;
+  background: #fff; border: 1.5px solid var(--op-line); border-radius: 20px; box-shadow: 0 10px 24px rgba(30,30,30,.04); }
+#pincl-terms .op-seller-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #EEF1F1; }
+#pincl-terms .op-seller-row:last-child { border-bottom: 0; }
+#pincl-terms .op-seller-row span { flex: 1 1 0; font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--op-soft); }
+#pincl-terms .op-seller-row b { max-width: 70%; font-size: 15px; font-weight: 800; text-align: right; overflow-wrap: anywhere; }
+#pincl-terms .op-seller-row a { color: var(--op-petrol-dark); text-decoration: none; }
+
+/* rozložení: na počítači přehled kapitol vlevo (jede s posouváním), text vpravo */
+#pincl-terms .op-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+#pincl-terms .op-toc { padding: 18px 20px; background: #FBFCFC; border: 1.5px solid #EEF1F1; border-radius: 20px; }
+#pincl-terms .op-toc-title { margin: 0 0 10px; font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--op-soft); }
+#pincl-terms .op-toc ol { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; counter-reset: op; }
+#pincl-terms .op-toc li { margin: 0; padding: 0; list-style: none; }
+#pincl-terms .op-toc li::before { content: none; }
+#pincl-terms .op-toc a { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border: 1.5px solid var(--op-line); border-radius: 999px; background: #fff;
+  font-size: 13px; font-weight: 600; line-height: 1.25; color: var(--op-text) !important; text-decoration: none !important; transition: border-color .18s ease, color .18s ease; }
+#pincl-terms .op-toc a i { font-style: normal; font-weight: 800; color: var(--op-petrol-dark); }
+#pincl-terms .op-toc a:hover { border-color: var(--op-petrol); color: var(--op-petrol-dark) !important; }
+@media (min-width: 992px) {
+  #pincl-terms .op-layout { grid-template-columns: 270px minmax(0, 1fr); gap: 28px; align-items: start; }
+  #pincl-terms .op-toc { position: sticky; top: 130px; }
+  #pincl-terms .op-toc ol { display: grid; gap: 2px; }
+  #pincl-terms .op-toc a { display: flex; padding: 7px 10px; border-color: transparent; background: none; }
+  #pincl-terms .op-toc a:hover { background: #fff; }
+}
+
+/* kapitoly – bílé karty s číslem v kroužku */
+#pincl-terms .op-ch { scroll-margin-top: 130px; margin: 0 0 16px; padding: 22px 24px 20px; background: #fff; border: 1.5px solid var(--op-line); border-radius: 20px; box-shadow: 0 10px 24px rgba(30,30,30,.04); }
+#pincl-terms .op-ch-head { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; }
+#pincl-terms .op-num { display: flex; flex: 0 0 44px; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%;
+  background: #EAF6F7; border: 1.5px solid rgba(20,157,168,.3); font-size: 16px; font-weight: 800; color: var(--op-petrol-dark); }
+#pincl-terms .op-ch h2 { margin: 0; padding: 0; font-size: clamp(19px, 2vw, 23px); font-weight: 800; line-height: 1.2; letter-spacing: -.02em; text-transform: none; text-align: left; color: var(--op-text); }
+#pincl-terms .op-ch p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.7; color: #3F4447; text-align: left; }
+#pincl-terms .op-ch p b.op-p { margin-right: 4px; font-weight: 800; color: var(--op-petrol-dark); }
+#pincl-terms .op-ch a { color: var(--op-petrol-dark); font-weight: 600; }
+
+/* „Prakticky:“ – lidské shrnutí v kartě se žlutým rámečkem */
+#pincl-terms .op-tip { position: relative; margin: 14px 0 0; padding: 14px 18px; background: #fff; border: 1.5px solid rgba(242,183,5,.45); border-radius: 16px; }
+#pincl-terms .op-tip p { margin: 0; color: var(--op-text); }
+#pincl-terms .op-tip-label { display: block; margin: 0 0 4px; font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #B07F00; }
+#pincl-terms .op-tip--char { padding-right: 120px; min-height: 96px; }
+#pincl-terms .op-peek { position: absolute; right: 12px; bottom: -1.5px; display: flex; }
+#pincl-terms .op-peek .pincl-says { flex-direction: column-reverse; align-items: flex-end; }
+#pincl-terms .op-peek .pincl-says__fig { width: 52px; height: 40px; }
+#pincl-terms .op-peek .pincl-says__bubble { margin: 0 14px 4px 0; max-width: 9em; }
+#pincl-terms .op-peek .pincl-says__bubble::before { left: auto; right: 12px; bottom: -6px; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+
+/* závěr: kam pro vrácení zboží */
+#pincl-terms .op-end { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; align-items: center; margin: 8px 0 0; padding: 22px 24px; background: #FBFCFC; border: 1.5px solid #EEF1F1; border-radius: 20px; }
+#pincl-terms .op-end h2 { margin: 0 0 4px; font-size: 19px; font-weight: 800; text-transform: none; text-align: left; color: var(--op-text); }
+#pincl-terms .op-end p { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--op-soft); }
+#pincl-terms .op-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 22px; border: 2px solid var(--op-petrol); border-radius: 999px; background: #fff;
+  font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; color: var(--op-petrol-dark) !important; text-decoration: none !important; transition: background-color .18s ease, color .18s ease; }
+#pincl-terms .op-btn:hover { background: var(--op-petrol); color: #fff !important; }
+@media (min-width: 768px) {
+  #pincl-terms .op-seller { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px 28px; }
+  #pincl-terms .op-end { grid-template-columns: minmax(0,1fr) auto; }
+}
+@media (max-width: 575px) {
+  #pincl-terms .op-ch { padding: 18px 16px 16px; }
+  #pincl-terms .op-seller { padding: 2px 16px; }
+  #pincl-terms .op-seller-row { flex-direction: column; gap: 2px; }
+  #pincl-terms .op-seller-row b { max-width: none; text-align: left; }
+  #pincl-terms .op-tip--char { padding-right: 18px; padding-bottom: 64px; }
+  #pincl-terms .op-btn { width: 100%; }
+}

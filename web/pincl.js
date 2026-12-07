@@ -708,16 +708,17 @@
        - [data-pincl-category] s href="#"      → odkaz do kategorie hry (poslední v drobečkové navigaci)
        - [data-pincl-tab="relatedFiles"]       → otevře záložku a doroluje k ní */
     function enhanceProductDescription() {
-        const root = document.getElementById("pincl-product-template");
-        if (!root) return;
-
-        root.querySelectorAll("[data-pincl-char]:not(.is-ready)").forEach(function (el) {
+        /* postavičky z administrace (popisek hry i stránky jako obchodní podmínky):
+           <span data-pincl-char="veteran" data-pincl-say="…">&nbsp;</span> */
+        document.querySelectorAll("#pincl-product-template [data-pincl-char]:not(.is-ready), .pincl-page [data-pincl-char]:not(.is-ready)").forEach(function (el) {
             const key = el.getAttribute("data-pincl-char");
             if (!PINCL_CHARS[key]) return;
             const say = el.getAttribute("data-pincl-say");
             el.innerHTML = say ? pinclSays(key, escapeHtml(say), "pincl-says--pd") : pinclCharSvg(key);
             el.classList.add("is-ready");
         });
+        const root = document.getElementById("pincl-product-template");
+        if (!root) { pinclSaysAnimate(); return; }
 
         /* hodnocení BGG: <a class="pincl-pd-link" data-pincl-bgg="7.8" …> → malý kruh s číslem na začátku řádku
            (číslo se píše ručně, BGG API bez registrace nepustí; barva podle stupnice BGG) */
@@ -2111,7 +2112,7 @@
         if (window.pinclTapBound) return;
         window.pinclTapBound = true;
         const sel = "#pincl-product-template .pincl-pd-fact, #pincl-product-template .pincl-pd-fit-card, " +
-            "#pincl-product-template .pincl-says, .pincl-pd-benefit";
+            "#pincl-product-template .pincl-says, .pincl-page .pincl-says, .pincl-pd-benefit";
         document.addEventListener("click", function (e) {
             if (!window.matchMedia("(hover: none)").matches) return;
             const el = e.target.closest(sel);

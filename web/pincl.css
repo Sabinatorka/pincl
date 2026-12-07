@@ -18157,9 +18157,9 @@ body.type-product .pincl-pd-benefits.is-side .pincl-pd-benefit__fig { width: 36p
     body.type-product #pincl-product-template .pincl-pd-fit-card.is-tap .pincl-buddy { transform: translateY(-4px) rotate(-4deg); }
 }
 @media (hover: none) and (prefers-reduced-motion: no-preference) {
-    body.type-product .pincl-says.is-tap .pincl-buddy__body { animation: pincl-buddy-hop 0.9s ease-in-out 2 !important; }
-    body.type-product .pincl-says.is-tap .pincl-buddy__shadow { animation: pincl-buddy-shadow 0.9s ease-in-out 2 !important; }
-    body.type-product .pincl-says.is-tap .pincl-buddy__arm-r { animation: pincl-buddy-wave 0.45s ease-in-out 4 alternate !important; }
+    .pincl-says.is-tap .pincl-buddy__body { animation: pincl-buddy-hop 0.9s ease-in-out 2 !important; }
+    .pincl-says.is-tap .pincl-buddy__shadow { animation: pincl-buddy-shadow 0.9s ease-in-out 2 !important; }
+    .pincl-says.is-tap .pincl-buddy__arm-r { animation: pincl-buddy-wave 0.45s ease-in-out 4 alternate !important; }
 }
 
 /* POPISEK – Užitečné odkazy: hodnocení BGG v malém kruhu na začátku řádku (doplní pincl.js z data-pincl-bgg) */
@@ -18280,3 +18280,6 @@ html body.ordering-process #cart-wrapper .next-step .btn.next-step-back:hover {
 html body .pincl-btn.pincl-btn-outline:hover *, html body .news-item-detail .next-prev .btn:hover * { color: #fff !important; }
 /* patička: Kontaktní formulář = vedlejší (tam je .btn-primary, ale obrysová podoba je dohodnutá) */
 html body #footer .btn.btn-primary { min-height: 42px !important; }
+
+/* OBCHODNÍ PODMÍNKY (#pincl-terms z administrace): vlastní nadpis – Shoptetí nadpis stránky schovat */
+body:has(#pincl-terms) .pageArticleDetail > header { display: none !important; }

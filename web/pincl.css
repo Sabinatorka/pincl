@@ -18205,3 +18205,7 @@ html body .listingControls .pincl-list-progress { margin-bottom: 0 !important; }
     html body #footer.pincl-footer .pincl-footer-pay { padding-top: 16px !important; padding-bottom: 16px !important; }
 }
 body.mobile #footer.pincl-footer .pincl-footer-social { margin-top: 14px !important; }
+/* telefon: Kontakt je v patičce první – kus níž, ať bublina „ahoj!“ nad pajdulákem nesahá na linku */
+@media (max-width: 767.98px) {
+    html body #footer.pincl-footer .custom-footer__contact { padding-top: 16px !important; }
+}

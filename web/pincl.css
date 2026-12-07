@@ -18116,3 +18116,23 @@ body.type-product .pincl-pd-benefit__fig { transform-origin: center bottom; tran
 body.type-product .pincl-pd-benefits.is-side { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 28px 0 0; }
 body.type-product .pincl-pd-benefits.is-side .pincl-pd-benefit { padding: 12px 14px; grid-template-columns: 36px minmax(0, 1fr); gap: 10px; }
 body.type-product .pincl-pd-benefits.is-side .pincl-pd-benefit__fig { width: 36px; }
+
+/* výhody na dotykových zařízeních (bez hoveru): pajdulák při dojetí na obrazovku dvakrát poskočí
+   a zamává (postupně jeden po druhém), při klepnutí se dlaždice chová jako při najetí myší */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+    body.type-product .pincl-pd-benefit.is-in .pincl-buddy__body { animation: pincl-buddy-hop 0.9s ease-in-out 2; }
+    body.type-product .pincl-pd-benefit.is-in .pincl-buddy__shadow { animation: pincl-buddy-shadow 0.9s ease-in-out 2; }
+    body.type-product .pincl-pd-benefit.is-in .pincl-buddy__arm-r { animation: pincl-buddy-wave 0.45s ease-in-out 4 alternate; }
+    body.type-product .pincl-pd-benefit.is-in .pincl-buddy__arm-l { animation: pincl-buddy-wave-l 0.45s ease-in-out 4 alternate; }
+    body.type-product .pincl-pd-benefit:nth-child(2).is-in :is(.pincl-buddy__body, .pincl-buddy__shadow, .pincl-buddy__arm-r, .pincl-buddy__arm-l) { animation-delay: .2s; }
+    body.type-product .pincl-pd-benefit:nth-child(3).is-in :is(.pincl-buddy__body, .pincl-buddy__shadow, .pincl-buddy__arm-r, .pincl-buddy__arm-l) { animation-delay: .4s; }
+    body.type-product .pincl-pd-benefit:nth-child(4).is-in :is(.pincl-buddy__body, .pincl-buddy__shadow, .pincl-buddy__arm-r, .pincl-buddy__arm-l) { animation-delay: .6s; }
+}
+@media (hover: none) {
+    body.type-product .pincl-pd-benefit:active {
+        transform: translateY(-3px); background: #fff;
+        border-color: color-mix(in srgb, var(--pincl-c, #149DA8) 55%, #fff);
+        box-shadow: 0 14px 30px color-mix(in srgb, var(--pincl-c, #149DA8) 14%, transparent);
+    }
+    body.type-product .pincl-pd-benefit:active .pincl-pd-benefit__fig { transform: translateY(-2px) rotate(-3deg); }
+}

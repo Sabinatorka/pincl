@@ -2067,6 +2067,18 @@
             inner.insertAdjacentElement("afterend", sec);
         }
         sec.classList.toggle("is-side", !!target);
+        /* telefon/tablet (bez myši): když dlaždice dojede na obrazovku, pajdulák jednou poskočí a zamává */
+        if (!sec.dataset.pinclIo && "IntersectionObserver" in window) {
+            sec.dataset.pinclIo = "1";
+            const io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (en) {
+                    if (!en.isIntersecting) return;
+                    en.target.classList.add("is-in");
+                    io.unobserve(en.target);
+                });
+            }, { threshold: 0.8 });
+            sec.querySelectorAll(".pincl-pd-benefit").forEach(function (el) { io.observe(el); });
+        }
         if (!window.pinclBenefitsMq) {
             window.pinclBenefitsMq = window.matchMedia("(min-width: 1440px)");
             window.pinclBenefitsMq.addEventListener("change", addProductBenefits);

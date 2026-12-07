@@ -18351,11 +18351,11 @@ body:has(#pincl-terms) .pageArticleDetail > header { display: none !important; }
 #pincl-terms .op-tip { position: relative; margin: 14px 0 0; padding: 14px 18px; background: #fff; border: 1.5px solid rgba(242,183,5,.45); border-radius: 16px; }
 #pincl-terms .op-tip p { margin: 0; color: var(--op-text); }
 #pincl-terms .op-tip-label { display: block; margin: 0 0 4px; font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #B07F00; }
-#pincl-terms .op-tip--char { padding-right: 120px; min-height: 96px; }
+#pincl-terms .op-tip--char { padding-right: 210px; min-height: 100px; }
 #pincl-terms .op-peek { position: absolute; right: 12px; bottom: -1.5px; display: flex; }
 #pincl-terms .op-peek .pincl-says { flex-direction: column-reverse; align-items: flex-end; }
 #pincl-terms .op-peek .pincl-says__fig { width: 52px; height: 40px; }
-#pincl-terms .op-peek .pincl-says__bubble { margin: 0 14px 4px 0; max-width: 9em; }
+#pincl-terms .op-peek .pincl-says__bubble { margin: 0 14px 4px 0; max-width: 8em; }
 #pincl-terms .op-peek .pincl-says__bubble::before { left: auto; right: 12px; bottom: -6px; clip-path: polygon(0 0, 100% 0, 100% 100%); }
 
 /* závěr: kam pro vrácení zboží */
@@ -18374,6 +18374,6 @@ body:has(#pincl-terms) .pageArticleDetail > header { display: none !important; }
   #pincl-terms .op-seller { padding: 2px 16px; }
   #pincl-terms .op-seller-row { flex-direction: column; gap: 2px; }
   #pincl-terms .op-seller-row b { max-width: none; text-align: left; }
-  #pincl-terms .op-tip--char { padding-right: 18px; padding-bottom: 64px; }
+  #pincl-terms .op-tip--char { padding-right: 18px; padding-bottom: 104px; }
   #pincl-terms .op-btn { width: 100%; }
 }

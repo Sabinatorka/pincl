@@ -4218,9 +4218,9 @@ body.type-product .p-detail-info .link-icon,
 body.type-product .detail-grid .link-icon,
 body.type-product a[data-testid="buttonQuestion"],
 body.type-product a[data-testid="buttonAsk"],
-body.type-product a[href*="dotaz"],
-body.type-product a[href*="question"],
-body.type-product a[href*="kontakt"] {
+body.type-product .p-detail a[href*="dotaz"],
+body.type-product .p-detail a[href*="question"],
+body.type-product .p-detail a[href*="kontakt"] {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -4275,9 +4275,9 @@ body.type-product .p-detail-info .link-icon:hover,
 body.type-product .detail-grid .link-icon:hover,
 body.type-product a[data-testid="buttonQuestion"]:hover,
 body.type-product a[data-testid="buttonAsk"]:hover,
-body.type-product a[href*="dotaz"]:hover,
-body.type-product a[href*="question"]:hover,
-body.type-product a[href*="kontakt"]:hover {
+body.type-product .p-detail a[href*="dotaz"]:hover,
+body.type-product .p-detail a[href*="question"]:hover,
+body.type-product .p-detail a[href*="kontakt"]:hover {
     color: var(--pincl-petrol-dark) !important;
     text-decoration: none !important;
     border-color: rgba(20, 157, 168, 0.38) !important;

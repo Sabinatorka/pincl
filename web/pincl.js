@@ -2098,7 +2098,10 @@
             if (!window.matchMedia("(hover: none)").matches) return;
             const el = e.target.closest(sel);
             if (!el) return;
-            el.classList.remove("is-tap", "is-in"); /* bez animace na chvilku, aby se dala spustit znovu */
+            el.classList.remove("is-tap");
+            /* výhody: zrušit úvodní poskok, aby se animace dala spustit znovu
+               (u postaviček s bublinou is-in nechat – drží je viditelné) */
+            if (el.classList.contains("pincl-pd-benefit")) el.classList.remove("is-in");
             void el.offsetWidth;
             el.classList.add("is-tap");
             clearTimeout(el.pinclTapTimer);

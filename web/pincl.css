@@ -15770,6 +15770,7 @@ html:not(.pincl-ready) body.type-index #content > :not(.footer-banners):not(.ban
 html:not(.pincl-ready) body.type-category .category-top .products-top-wrapper,
 html:not(.pincl-ready) body.type-category .category-content-wrapper,
 html:not(.pincl-ready) #p-detail-tabs a[href="#productDiscussion"],
+html:not(.pincl-ready) body.type-product .p-detail .delivery-time,
 html:not(.pincl-ready) #footer {
     visibility: hidden;
     animation: pincl-reveal 0s linear 3s forwards;
@@ -17997,3 +17998,8 @@ body.type-product .p-detail .add-to-cart .btn.btn-conversion.add-to-cart-button:
     body.type-product .p-detail .add-to-cart .quantity { width: 100% !important; min-width: 0 !important; }
     body.type-product .p-detail .add-to-cart .btn.btn-conversion.add-to-cart-button { height: 48px !important; min-height: 48px !important; }
 }
+
+/* nadpis hry zarovnaný vlevo jako vše pod ním; cena s viditelnou mezerou (1 050 Kč) */
+body.type-product .p-info-wrapper .p-info-headline h1 { text-align: left !important; }
+body.type-product .p-detail .p-info-grid .price-final,
+body.type-product .p-detail .p-info-grid .price-final-holder { letter-spacing: -0.01em !important; word-spacing: 0.08em; }

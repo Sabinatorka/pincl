@@ -1961,6 +1961,16 @@
         pinclSaysAnimate();
     }
 
+    /* PINČL – DETAIL PRODUKTU: datum doručení česky s mezerami (10.12.2026 → 10. 12. 2026).
+       Do přepsání je datum skryté v bloku BEZ PROBLIKNUTÍ v pincl.css. */
+    function formatDeliveryDate() {
+        document.querySelectorAll(".p-detail .delivery-time .show-tooltip, .p-detail .delivery-time > span").forEach(function (el) {
+            if (el.children.length) return;
+            const m = el.textContent.trim().match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+            if (m) el.textContent = m[1] + ".\u00a0" + m[2] + ".\u00a0" + m[3];
+        });
+    }
+
     function enhanceEmptyCart() {
         const box = document.querySelector("body.in-kosik .cart-inner.cart-empty");
         if (!box || box.classList.contains("pincl-empty")) return;
@@ -2126,6 +2136,7 @@
         enhanceEmptyCategory();
         enhanceEmptyCart();
         enhanceProductTabs();
+        formatDeliveryDate();
         /* hotovo – pincl.css přestane skrývat části, které skript přestavuje (bez probliknutí) */
         document.documentElement.classList.add("pincl-ready");
     }

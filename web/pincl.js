@@ -719,6 +719,17 @@
             el.classList.add("is-ready");
         });
 
+        /* hodnocení BGG: <a class="pincl-pd-link" data-pincl-bgg="7.8" …> → malý kruh s číslem na začátku řádku
+           (číslo se píše ručně, BGG API bez registrace nepustí; barva podle stupnice BGG) */
+        root.querySelectorAll(".pincl-pd-link[data-pincl-bgg]:not(.has-bgg)").forEach(function (a) {
+            const v = parseFloat(String(a.getAttribute("data-pincl-bgg")).replace(",", "."));
+            if (!(v > 0 && v <= 10)) return;
+            const c = v >= 8 ? "#186B40" : v >= 7 ? "#1D804C" : v >= 6 ? "#1978B3" : v >= 5 ? "#5369A2" : "#B2151F";
+            a.classList.add("has-bgg");
+            a.insertAdjacentHTML("afterbegin", '<span class="pincl-pd-bgg" style="--bgg:' + c + '" title="Hodnocení hráčů na BoardGameGeek">' +
+                v.toFixed(1).replace(".", ",") + '</span>');
+        });
+
         const crumbs = [...document.querySelectorAll(".breadcrumbs a[href], [itemprop='itemListElement'] a[href]")]
             .filter(function (a) { return a.pathname !== "/" && a.pathname !== location.pathname; });
         const cat = crumbs.length ? crumbs[crumbs.length - 1].getAttribute("href") : "";

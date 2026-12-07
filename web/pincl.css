@@ -18161,3 +18161,13 @@ body.type-product .pincl-pd-benefits.is-side .pincl-pd-benefit__fig { width: 36p
     body.type-product .pincl-says.is-tap .pincl-buddy__shadow { animation: pincl-buddy-shadow 0.9s ease-in-out 2 !important; }
     body.type-product .pincl-says.is-tap .pincl-buddy__arm-r { animation: pincl-buddy-wave 0.45s ease-in-out 4 alternate !important; }
 }
+
+/* POPISEK – Užitečné odkazy: hodnocení BGG v malém kruhu na začátku řádku (doplní pincl.js z data-pincl-bgg) */
+#pincl-product-template .pincl-pd-link.has-bgg { justify-content: flex-start !important; }
+#pincl-product-template .pincl-pd-link.has-bgg::after { margin-left: auto; }
+#pincl-product-template .pincl-pd-bgg {
+    display: inline-flex; flex: 0 0 38px; align-items: center; justify-content: center;
+    width: 38px; height: 38px; margin: -6px 0; border-radius: 50%;
+    background: var(--bgg, #1D804C); box-shadow: 0 4px 10px color-mix(in srgb, var(--bgg, #1D804C) 25%, transparent);
+    font-size: 13px; font-weight: 800; letter-spacing: -0.02em; color: #fff;
+}

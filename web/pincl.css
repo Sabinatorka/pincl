@@ -18105,3 +18105,14 @@ body.type-product .pincl-pd-benefit__fig { transform-origin: center bottom; tran
     body.type-product .pincl-pd-benefit:hover .pincl-buddy__arm-l { animation: pincl-buddy-wave-l 0.45s ease-in-out infinite alternate; }
     body.type-product .pincl-pd-benefit:hover .pincl-buddy__eyes { animation: pincl-buddy-blink 0.9s infinite; }
 }
+
+/* výhody: rámeček při najetí v barvě pajduláka; od 992 px vpravo pod nákupní částí ve 2 × 2 */
+@media (hover: hover) {
+    body.type-product .pincl-pd-benefit:hover {
+        border-color: color-mix(in srgb, var(--pincl-c, #149DA8) 55%, #fff);
+        box-shadow: 0 14px 30px color-mix(in srgb, var(--pincl-c, #149DA8) 14%, transparent);
+    }
+}
+body.type-product .pincl-pd-benefits.is-side { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 28px 0 0; }
+body.type-product .pincl-pd-benefits.is-side .pincl-pd-benefit { padding: 12px 14px; grid-template-columns: 36px minmax(0, 1fr); gap: 10px; }
+body.type-product .pincl-pd-benefits.is-side .pincl-pd-benefit__fig { width: 36px; }

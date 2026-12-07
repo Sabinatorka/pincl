@@ -2041,20 +2041,36 @@
     function addProductBenefits() {
         if (!document.body.classList.contains("type-product")) return;
         const inner = document.querySelector(".p-detail-inner");
-        if (!inner || document.querySelector(".pincl-pd-benefits")) return;
-        const items = [
-            ["nerd", "Vlastní popisky", "Nepřebíráme cizí texty, píšeme po svém."],
-            ["strateg", "Rychlý přehled", "To důležité najdeš bez lovení po celé stránce."],
-            ["novacek", "Výběr podle tebe", "Pomůžeme najít hru, která ti sedne ke stolu."],
-            ["srdcar", "Tvůj první tah", "Vybereš, objednáš, rozbalíš. O zbytek se postaráme."]
-        ];
-        const sec = document.createElement("div");
-        sec.className = "pincl-pd-benefits";
-        sec.innerHTML = items.map(function (it) {
-            return '<div class="pincl-pd-benefit"><span class="pincl-pd-benefit__fig">' + pinclCharSvg(it[0]) + '</span>' +
-                '<span class="pincl-pd-benefit__txt"><strong>' + it[1] + '</strong>' + it[2] + '</span></div>';
-        }).join("");
-        inner.insertAdjacentElement("afterend", sec);
+        const info = document.querySelector(".p-info-wrapper");
+        if (!inner) return;
+        let sec = document.querySelector(".pincl-pd-benefits");
+        if (!sec) {
+            const items = [
+                ["nerd", "Vlastní popisky", "Nepřebíráme cizí texty, píšeme po svém."],
+                ["strateg", "Rychlý přehled", "To důležité najdeš bez lovení po celé stránce."],
+                ["novacek", "Výběr podle tebe", "Pomůžeme najít hru, která ti sedne ke stolu."],
+                ["srdcar", "Tvůj první tah", "Vybereš, objednáš, rozbalíš. O zbytek se postaráme."]
+            ];
+            sec = document.createElement("div");
+            sec.className = "pincl-pd-benefits";
+            sec.innerHTML = items.map(function (it) {
+                return '<div class="pincl-pd-benefit" style="--pincl-c:' + PINCL_CHARS[it[0]].color + '"><span class="pincl-pd-benefit__fig">' + pinclCharSvg(it[0]) + '</span>' +
+                    '<span class="pincl-pd-benefit__txt"><strong>' + it[1] + '</strong>' + it[2] + '</span></div>';
+            }).join("");
+        }
+        /* od 992 px v prázdném místě pod nákupní částí (vpravo), jinak pruh nad záložkami */
+        const wide = window.matchMedia("(min-width: 992px)").matches && info;
+        const target = wide ? info : null;
+        if (wide) {
+            if (sec.parentNode !== info) info.appendChild(sec);
+        } else if (sec.previousElementSibling !== inner) {
+            inner.insertAdjacentElement("afterend", sec);
+        }
+        sec.classList.toggle("is-side", !!target);
+        if (!window.pinclBenefitsMq) {
+            window.pinclBenefitsMq = window.matchMedia("(min-width: 992px)");
+            window.pinclBenefitsMq.addEventListener("change", addProductBenefits);
+        }
     }
 
     function enhanceEmptyCart() {

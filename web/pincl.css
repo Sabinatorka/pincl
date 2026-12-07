@@ -18171,3 +18171,25 @@ body.type-product .pincl-pd-benefits.is-side .pincl-pd-benefit__fig { width: 36p
     background: var(--bgg, #1D804C); box-shadow: 0 4px 10px color-mix(in srgb, var(--bgg, #1D804C) 25%, transparent);
     font-size: 13px; font-weight: 800; letter-spacing: -0.02em; color: #fff;
 }
+
+/* =========================================================
+   PINČL – PATIČKA: jednotné mezery na všech stránkách (Sabina: menší, konzistentní)
+   Nad linkou patičky 40 px (telefon 28 px) od posledního obsahu stránky,
+   od linky k nadpisům sloupců 32 px (telefon 24 px).
+   ========================================================= */
+html body #content-wrapper.content-wrapper { margin-bottom: 0 !important; padding-bottom: 0 !important; }
+html body main#content.content { margin-bottom: 0 !important; padding-bottom: 0 !important; }
+html body main#content.content > :last-child,
+html body main#content.content > :last-child > :last-child { margin-bottom: 0 !important; }
+html body.type-product .p-detail-tabs-wrapper { margin-bottom: 0 !important; }
+html body #footer.pincl-footer,
+html body.type-index #footer.pincl-footer { margin-top: 40px !important; }
+html body #footer.pincl-footer .footer-rows,
+html body.type-index #footer.pincl-footer .footer-rows { padding-top: 32px !important; }
+html body #footer.pincl-footer .custom-footer { padding-top: 0 !important; }
+@media (max-width: 767.98px) {
+    html body #footer.pincl-footer,
+    html body.type-index #footer.pincl-footer { margin-top: 28px !important; }
+    html body #footer.pincl-footer .footer-rows,
+    html body.type-index #footer.pincl-footer .footer-rows { padding-top: 24px !important; }
+}

@@ -15772,6 +15772,7 @@ html:not(.pincl-ready) body.type-category .category-content-wrapper,
 html:not(.pincl-ready) #p-detail-tabs a[href="#productDiscussion"],
 html:not(.pincl-ready) body.type-product .p-detail .delivery-time,
 html:not(.pincl-ready) body.type-product .p-info-wrapper,
+html:not(.pincl-ready) body.type-product .p-detail-tabs-wrapper,
 html:not(.pincl-ready) #footer {
     visibility: hidden;
     animation: pincl-reveal 0s linear 3s forwards;

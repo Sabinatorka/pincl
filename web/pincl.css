@@ -18424,3 +18424,66 @@ body:has(#pincl-terms) .pageArticleDetail > header { display: none !important; }
 }
 /* úvodní text obchodních podmínek přes celou šířku (nezalamovat na 760 px) */
 #pincl-terms .op-intro { max-width: none; }
+
+/* =========================================================
+   VRÁCENÍ ZBOŽÍ A REKLAMACE (#pincl-terms.pincl-ret, obsah: administrace/vraceni-zbozi.html)
+   Stejné prvky jako obchodní podmínky + volba vrátit/reklamovat, kroky, FAQ, formuláře.
+   ========================================================= */
+#pincl-terms.pincl-ret .op-ch h2::before { content: none; }
+#pincl-terms.pincl-ret .ret-choice { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin: 0 0 20px; }
+#pincl-terms.pincl-ret .ret-card { padding: 24px; background: #fff; border: 1.5px solid var(--op-line); border-radius: 20px; box-shadow: 0 10px 24px rgba(30,30,30,.04); }
+#pincl-terms.pincl-ret .ret-card--return { border-color: rgba(242,183,5,.55); border-width: 2px; }
+#pincl-terms.pincl-ret .ret-kicker { display: block; margin: 0 0 6px; font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #C85A2E; }
+#pincl-terms.pincl-ret .ret-card h2 { margin: 0 0 8px; padding: 0; font-size: clamp(22px, 2.4vw, 28px); font-weight: 800; line-height: 1.15; letter-spacing: -.02em; text-transform: none; text-align: left; color: var(--op-text); }
+#pincl-terms.pincl-ret .ret-card p { margin: 0 0 16px; font-size: 14.5px; line-height: 1.65; color: #3F4447; }
+#pincl-terms.pincl-ret .ret-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+#pincl-terms.pincl-ret .ret-actions ins { text-decoration: none; background: none; box-shadow: none; }
+#pincl-terms.pincl-ret .ret-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 24px; border: 2px solid #FFBB00; border-radius: 999px; background: #FFBB00;
+  font-size: 13px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: #1E1E1E !important; text-decoration: none !important; white-space: nowrap; transition: background-color .18s ease, border-color .18s ease; }
+#pincl-terms.pincl-ret .ret-btn:hover { background: #FFC908; border-color: #FFC908; }
+#pincl-terms.pincl-ret .ret-btn--outline { background: #fff; border-color: #149DA8; color: #0F7E86 !important; font-size: 12px; font-weight: 700; letter-spacing: .06em; }
+#pincl-terms.pincl-ret .ret-btn--outline:hover { background: #149DA8; color: #fff !important; }
+#pincl-terms.pincl-ret .ret-online { margin: 6px 0 14px; }
+#pincl-terms.pincl-ret .ret-note { display: inline-block; margin-left: 10px; font-size: 12.5px; color: #B2151F; }
+#pincl-terms.pincl-ret .ret-sub { margin: 18px 0 10px; padding: 0; font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; text-align: left; color: var(--op-soft); }
+/* kroky: číslo v terakotovém kolečku, název tučně, popis pod ním */
+#pincl-terms.pincl-ret .ret-steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0 0 6px; padding: 0; list-style: none; counter-reset: retstep; }
+#pincl-terms.pincl-ret .ret-steps li { position: relative; margin: 0; padding: 14px 16px 14px 58px; background: #FBFCFC; border: 1px solid #EEF1F1; border-radius: 14px; list-style: none; counter-increment: retstep; text-align: left; }
+#pincl-terms.pincl-ret .ret-steps li::before { content: counter(retstep); position: absolute; left: 14px; top: 14px; display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%;
+  background: #FFF1EA; border: 1.5px solid rgba(221,106,58,.4); font-size: 14px; font-weight: 800; color: #C85A2E; }
+#pincl-terms.pincl-ret .ret-steps b { display: block; margin: 4px 0 2px; font-size: 15px; font-weight: 800; color: var(--op-text); }
+#pincl-terms.pincl-ret .ret-steps span { display: block; font-size: 14px; line-height: 1.6; color: #3F4447; }
+#pincl-terms.pincl-ret .ret-list { margin: 0 0 6px; padding: 0; list-style: none; }
+#pincl-terms.pincl-ret .ret-list li { position: relative; margin: 0 0 6px; padding: 0 0 0 22px; font-size: 14.5px; line-height: 1.65; color: #3F4447; list-style: none; text-align: left; }
+#pincl-terms.pincl-ret .ret-list li::before { content: ""; position: absolute; left: 4px; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: #DD6A3A; }
+/* formuláře ke stažení */
+#pincl-terms.pincl-ret .ret-forms { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 6px 0 14px; }
+#pincl-terms.pincl-ret .ret-form { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: #fff; border: 1.5px solid var(--op-line); border-radius: 16px; }
+#pincl-terms.pincl-ret .ret-form > div { flex: 1 1 auto; min-width: 0; }
+#pincl-terms.pincl-ret .ret-form b { display: block; font-size: 15px; font-weight: 800; color: var(--op-text); }
+#pincl-terms.pincl-ret .ret-form span:not(.ret-form-ico) { display: block; font-size: 13px; line-height: 1.5; color: var(--op-soft); }
+#pincl-terms.pincl-ret .ret-form-ico { display: flex; flex: 0 0 44px; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: #FFF4F6; border: 1.5px solid rgba(209,75,75,.25); font-size: 10px; font-weight: 800; color: #D14B4B; }
+#pincl-terms.pincl-ret .ret-address { padding: 12px 16px; background: #FBFCFC; border: 1px solid #EEF1F1; border-radius: 14px; }
+/* časté otázky */
+#pincl-terms.pincl-ret .ret-faq { display: grid; gap: 8px; }
+#pincl-terms.pincl-ret .ret-faq details { background: #FBFCFC; border: 1px solid #EEF1F1; border-radius: 14px; }
+#pincl-terms.pincl-ret .ret-faq summary { position: relative; padding: 13px 44px 13px 16px; font-size: 15px; font-weight: 700; color: var(--op-text); cursor: pointer; list-style: none; }
+#pincl-terms.pincl-ret .ret-faq summary::-webkit-details-marker { display: none; }
+#pincl-terms.pincl-ret .ret-faq summary::after { content: "+"; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 20px; font-weight: 700; color: #C85A2E; }
+#pincl-terms.pincl-ret .ret-faq details[open] summary::after { content: "–"; }
+#pincl-terms.pincl-ret .ret-faq details p { margin: 0; padding: 0 16px 14px; }
+@media (min-width: 768px) {
+    #pincl-terms.pincl-ret .ret-choice { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #pincl-terms.pincl-ret .ret-forms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 992px) {
+    #pincl-terms.pincl-ret .ret-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 575px) {
+    #pincl-terms.pincl-ret .ret-card { padding: 18px 16px; }
+    #pincl-terms.pincl-ret .ret-actions a, #pincl-terms.pincl-ret .ret-actions ins { flex: 1 1 100%; }
+    #pincl-terms.pincl-ret .ret-actions .ret-btn, #pincl-terms.pincl-ret .ret-actions .op-btn { width: 100%; }
+    #pincl-terms.pincl-ret .ret-form { flex-wrap: wrap; }
+    #pincl-terms.pincl-ret .ret-form .op-btn { width: 100%; }
+    #pincl-terms.pincl-ret .ret-note { display: block; margin: 8px 0 0; }
+}

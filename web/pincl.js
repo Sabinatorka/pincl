@@ -2260,7 +2260,25 @@
         });
     }
 
+    /* PINČL – NÁHLED NÁVRHU STRÁNKY (jen vývojová verze)
+       Návrh obsahu stránky (např. nové obchodní podmínky) se uloží do localStorage
+       pod klíčem „pinclNahled:/cesta/“ a tady se zobrazí místo obsahu z administrace.
+       Návštěvníci bez vývojové verze nic nevidí. Zrušení: localStorage.removeItem(klíč). */
+    function applyDevPreview() {
+        if (!window.pinclDev) return;
+        let html = null;
+        try { html = localStorage.getItem("pinclNahled:" + location.pathname); } catch (e) { return; }
+        if (!html) return;
+        const box = document.querySelector(".pageArticleDetail");
+        if (!box || box.querySelector("[data-pincl-nahled]")) return;
+        const target = [...box.children].find(function (x) { return x.tagName !== "HEADER"; });
+        if (!target) return;
+        target.innerHTML = html;
+        target.setAttribute("data-pincl-nahled", "1");
+    }
+
     function runPinclScripts() {
+        applyDevPreview();
         enhanceHeader();
         enhanceFilters();
         enhanceSorting();

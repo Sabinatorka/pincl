@@ -18223,7 +18223,7 @@ body.mobile #footer.pincl-footer .pincl-footer-social { margin-top: 14px !import
 html body #content .btn.btn-primary,
 html body #content button.btn.btn-primary,
 html body .pincl-btn.pincl-btn-yellow,
-html body a.pincl-about-btn,
+html body #pincl-about-page a.pincl-about-btn,
 html body.ordering-process #content .btn.btn-conversion {
     display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 8px !important;
     min-height: 44px !important; height: auto !important; padding: 0 24px !important;
@@ -18240,7 +18240,7 @@ html body .pincl-hero__btn,
 html body .pincl-club__btn,
 html body .pincl-review__btn,
 html body .pincl-news__btn,
-html body.ordering-process #content .next-step .btn.btn-conversion {
+html body.ordering-process #cart-wrapper .next-step .btn.btn-conversion.next-step-forward {
     min-height: 52px !important; height: auto !important; padding: 0 28px !important;
     border: 2px solid #FFBB00 !important; border-radius: 999px !important;
     background: #FFBB00 !important; background-color: #FFBB00 !important; background-image: none !important;
@@ -18249,7 +18249,7 @@ html body.ordering-process #content .next-step .btn.btn-conversion {
     letter-spacing: 0.04em !important; text-transform: uppercase !important; color: #1E1E1E !important;
 }
 html body #content .btn.btn-primary:hover, html body #content .btn.btn-primary:focus-visible,
-html body .pincl-btn.pincl-btn-yellow:hover, html body a.pincl-about-btn:hover,
+html body .pincl-btn.pincl-btn-yellow:hover, html body #pincl-about-page a.pincl-about-btn:hover,
 html body.ordering-process #content .btn.btn-conversion:hover,
 html body .pincl-hero__btn:hover, html body .pincl-club__btn:hover,
 html body .pincl-review__btn:hover, html body .pincl-news__btn:hover {
@@ -18260,7 +18260,7 @@ html body .pincl-review__btn:hover, html body .pincl-news__btn:hover {
 html body .pincl-btn.pincl-btn-outline,
 html body #content .loadMore__button,
 html body .news-item-detail .next-prev .btn,
-html body.ordering-process #content .next-step .btn.next-step-back {
+html body.ordering-process #cart-wrapper .next-step .btn.next-step-back {
     display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 8px !important;
     min-height: 44px !important; height: auto !important; padding: 0 22px !important;
     border: 2px solid #149DA8 !important; border-radius: 999px !important;
@@ -18274,7 +18274,7 @@ html body.ordering-process #content .next-step .btn.next-step-back {
 html body .pincl-btn.pincl-btn-outline:hover,
 html body #content .loadMore__button:hover,
 html body .news-item-detail .next-prev .btn:hover,
-html body.ordering-process #content .next-step .btn.next-step-back:hover {
+html body.ordering-process #cart-wrapper .next-step .btn.next-step-back:hover {
     background: #149DA8 !important; background-color: #149DA8 !important; color: #fff !important; transform: none !important;
 }
 html body .pincl-btn.pincl-btn-outline:hover *, html body .news-item-detail .next-prev .btn:hover * { color: #fff !important; }

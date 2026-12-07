@@ -2086,8 +2086,8 @@
                 if (!window.matchMedia("(hover: none)").matches) return;
                 const tile = e.target.closest(".pincl-pd-benefit");
                 if (!tile) return;
-                tile.classList.remove("is-tap");
-                void tile.offsetWidth; /* restart animace při dalším klepnutí */
+                tile.classList.remove("is-tap", "is-in"); /* bez animace na chvilku, aby se dala spustit znovu */
+                void tile.offsetWidth;
                 tile.classList.add("is-tap");
                 clearTimeout(tile.pinclTapTimer);
                 tile.pinclTapTimer = setTimeout(function () { tile.classList.remove("is-tap"); }, 1600);

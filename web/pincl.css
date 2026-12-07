@@ -17975,3 +17975,25 @@ body.type-product .p-detail .social-buttons-wrapper { margin: 0 !important; padd
 @media (max-width: 575px) {
     body.type-product .p-detail .add-to-cart .btn.btn-conversion.add-to-cart-button { flex: 1 1 100% !important; }
 }
+
+/* menší tlačítka v nákupní části (blíž „Do košíku“ na kartách her): výška 44 px */
+body.type-product .p-detail .add-to-cart .quantity {
+    width: 124px !important; min-width: 124px !important; height: 44px !important; min-height: 44px !important;
+}
+body.type-product .p-detail .add-to-cart .quantity input.amount,
+body.type-product .p-detail .add-to-cart .quantity .increase,
+body.type-product .p-detail .add-to-cart .quantity .decrease {
+    height: 40px !important; min-height: 40px !important; line-height: 40px !important;
+}
+body.type-product .p-detail .add-to-cart .quantity .increase,
+body.type-product .p-detail .add-to-cart .quantity .decrease { flex: 0 0 38px !important; width: 38px !important; min-width: 38px !important; }
+body.type-product .p-detail .add-to-cart .btn.btn-conversion.add-to-cart-button {
+    min-height: 44px !important; height: 44px !important; padding: 0 24px !important; gap: 8px !important;
+    font-size: 13px !important; letter-spacing: 0.06em !important;
+}
+body.type-product .p-detail .add-to-cart .btn.btn-conversion.add-to-cart-button::before,
+body.type-product .p-detail .add-to-cart .btn.btn-conversion.add-to-cart-button::after { font-size: 16px !important; }
+@media (max-width: 575px) {
+    body.type-product .p-detail .add-to-cart .quantity { width: 100% !important; min-width: 0 !important; }
+    body.type-product .p-detail .add-to-cart .btn.btn-conversion.add-to-cart-button { height: 48px !important; min-height: 48px !important; }
+}

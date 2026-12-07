@@ -18305,7 +18305,7 @@ body:has(#pincl-terms) .pageArticleDetail > header { display: none !important; }
 /* značky změn */
 #pincl-terms ins.op-nove { text-decoration: none; background: #FFF1B8; box-shadow: 0 0 0 2px #FFF1B8; border-radius: 3px; }
 #pincl-terms del.op-pryc { color: #B2151F; text-decoration: line-through; opacity: .75; }
-#pincl-terms .op-legenda { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; margin: 0 0 20px; padding: 12px 16px;
+#pincl-terms .op-legenda { display: block; margin: 0 0 20px; padding: 12px 16px;
   border: 1.5px dashed #F2B705; border-radius: 14px; background: #FFFCF0; font-size: 13px; line-height: 1.5; color: var(--op-text); }
 #pincl-terms .op-legenda strong { font-weight: 800; }
 
@@ -18372,8 +18372,8 @@ body:has(#pincl-terms) .pageArticleDetail > header { display: none !important; }
 @media (max-width: 575px) {
   #pincl-terms .op-ch { padding: 18px 16px 16px; }
   #pincl-terms .op-seller { padding: 2px 16px; }
-  #pincl-terms .op-seller-row { flex-direction: column; gap: 2px; }
-  #pincl-terms .op-seller-row b { max-width: none; text-align: left; }
+  #pincl-terms .op-seller-row { padding: 11px 0; }
+  #pincl-terms .op-seller-row b { max-width: 65%; font-size: 14px; }
   #pincl-terms .op-tip--char { padding-right: 18px; padding-bottom: 104px; }
   #pincl-terms .op-btn { width: 100%; }
 }

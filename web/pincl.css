@@ -18197,3 +18197,11 @@ html body #footer.pincl-footer .custom-footer { padding-top: 0 !important; }
 html body .news-item-detail .next-prev,
 html body .news-item-detail .next-prev .btn { margin-bottom: 0 !important; }
 html body .listingControls .pincl-list-progress { margin-bottom: 0 !important; }
+/* patička na telefonu: menší mezery mezi bloky (Kontakt, Co bys měl vědět, Sleduj nás, Platby) */
+@media (max-width: 767.98px) {
+    html body #footer.pincl-footer .custom-footer { padding-bottom: 12px !important; }
+    html body #footer.pincl-footer .custom-footer__contact { margin-bottom: 16px !important; }
+    html body #footer.pincl-footer .pincl-footer-social { margin-top: 14px !important; padding-bottom: 0 !important; }
+    html body #footer.pincl-footer .pincl-footer-pay { padding-top: 16px !important; padding-bottom: 16px !important; }
+}
+body.mobile #footer.pincl-footer .pincl-footer-social { margin-top: 14px !important; }

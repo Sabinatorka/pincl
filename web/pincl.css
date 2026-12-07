@@ -18019,3 +18019,10 @@ body.type-product .p-detail .p-info-grid .price-final-holder { letter-spacing: -
     body.type-product .p-detail .add-to-cart .btn.btn-conversion.add-to-cart-button::before,
     body.type-product .p-detail .add-to-cart .btn.btn-conversion.add-to-cart-button::after { display: none !important; }
 }
+/* menší tablet / velký telefon (576–767 px): starší pravidlo dávalo košík na nový řádek přes celou šířku */
+@media (min-width: 576px) and (max-width: 767px) {
+    body.type-product .p-detail .add-to-cart { flex-wrap: nowrap !important; }
+    body.type-product .p-detail .add-to-cart .btn.btn-conversion.add-to-cart-button {
+        flex: 0 1 auto !important; width: auto !important; height: 44px !important; min-height: 44px !important; padding: 0 24px !important;
+    }
+}

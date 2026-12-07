@@ -2058,8 +2058,8 @@
                     '<span class="pincl-pd-benefit__txt"><strong>' + it[1] + '</strong>' + it[2] + '</span></div>';
             }).join("");
         }
-        /* od 992 px v prázdném místě pod nákupní částí (vpravo), jinak pruh nad záložkami */
-        const wide = window.matchMedia("(min-width: 992px)").matches && info;
+        /* od 1440 px v prázdném místě pod nákupní částí (vpravo) – tam se vejde vedle obrázku; užší šířky: pruh nad záložkami */
+        const wide = window.matchMedia("(min-width: 1440px)").matches && info;
         const target = wide ? info : null;
         if (wide) {
             if (sec.parentNode !== info) info.appendChild(sec);
@@ -2068,7 +2068,7 @@
         }
         sec.classList.toggle("is-side", !!target);
         if (!window.pinclBenefitsMq) {
-            window.pinclBenefitsMq = window.matchMedia("(min-width: 992px)");
+            window.pinclBenefitsMq = window.matchMedia("(min-width: 1440px)");
             window.pinclBenefitsMq.addEventListener("change", addProductBenefits);
         }
     }

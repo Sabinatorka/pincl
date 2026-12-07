@@ -18106,7 +18106,7 @@ body.type-product .pincl-pd-benefit__fig { transform-origin: center bottom; tran
     body.type-product .pincl-pd-benefit:hover .pincl-buddy__eyes { animation: pincl-buddy-blink 0.9s infinite; }
 }
 
-/* výhody: rámeček při najetí v barvě pajduláka; od 992 px vpravo pod nákupní částí ve 2 × 2 */
+/* výhody: rámeček při najetí v barvě pajduláka; od 1440 px vpravo pod nákupní částí ve 2 × 2 */
 @media (hover: hover) {
     body.type-product .pincl-pd-benefit:hover {
         border-color: color-mix(in srgb, var(--pincl-c, #149DA8) 55%, #fff);

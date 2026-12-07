@@ -2043,9 +2043,9 @@
         const inner = document.querySelector(".p-detail-inner");
         if (!inner || document.querySelector(".pincl-pd-benefits")) return;
         const items = [
-            ["strateg", "Vlastní popisky", "Nepřebíráme cizí texty, píšeme po svém."],
-            ["prcek", "Rychlý přehled", "To důležité najdeš bez lovení po celé stránce."],
-            ["chaotik", "Výběr podle tebe", "Pomůžeme najít hru, která ti sedne ke stolu."],
+            ["nerd", "Vlastní popisky", "Nepřebíráme cizí texty, píšeme po svém."],
+            ["strateg", "Rychlý přehled", "To důležité najdeš bez lovení po celé stránce."],
+            ["novacek", "Výběr podle tebe", "Pomůžeme najít hru, která ti sedne ke stolu."],
             ["srdcar", "Tvůj první tah", "Vybereš, objednáš, rozbalíš. O zbytek se postaráme."]
         ];
         const sec = document.createElement("div");

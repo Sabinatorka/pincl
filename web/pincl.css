@@ -18086,3 +18086,22 @@ body.type-product .pincl-pd-benefit__txt strong { display: block; margin-bottom:
 @media (max-width: 400px) {
     body.type-product .pincl-pd-benefits { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* výhody: hover jako ve starém krátkém popisu (karta se zvedne, rámeček do tyrkysova)
+   a pajdulák poskočí a zamává */
+body.type-product .pincl-pd-benefit { transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease, background-color .22s ease; }
+body.type-product .pincl-pd-benefit__fig { transform-origin: center bottom; transition: transform .22s ease; }
+@media (hover: hover) {
+    body.type-product .pincl-pd-benefit:hover {
+        transform: translateY(-3px); background: #fff;
+        border-color: rgba(20, 157, 168, 0.26); box-shadow: 0 14px 30px rgba(30, 30, 30, 0.055);
+    }
+    body.type-product .pincl-pd-benefit:hover .pincl-pd-benefit__fig { transform: translateY(-2px) rotate(-3deg); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    body.type-product .pincl-pd-benefit:hover .pincl-buddy__body { animation: pincl-buddy-hop 0.9s ease-in-out infinite; }
+    body.type-product .pincl-pd-benefit:hover .pincl-buddy__shadow { animation: pincl-buddy-shadow 0.9s ease-in-out infinite; }
+    body.type-product .pincl-pd-benefit:hover .pincl-buddy__arm-r { animation: pincl-buddy-wave 0.45s ease-in-out infinite alternate; }
+    body.type-product .pincl-pd-benefit:hover .pincl-buddy__arm-l { animation: pincl-buddy-wave-l 0.45s ease-in-out infinite alternate; }
+    body.type-product .pincl-pd-benefit:hover .pincl-buddy__eyes { animation: pincl-buddy-blink 0.9s infinite; }
+}

@@ -1971,6 +1971,90 @@
         });
     }
 
+    /* PINČL – DETAIL PRODUKTU: KRÁTKÝ POPIS (zkušebně, cesta A)
+       Místo bloku výhod obchodu (#pincl-short-benefits, ten skrývá pincl.css):
+       1–2 věty o hře + štítky (hráči, délka, věk, náročnost).
+       Věta: obyčejný text z krátkého popisu v administraci; když tam je jen starý
+       blok výhod, vezme se text u „Typ hry“ z bloku Praktické info.
+       Štítky se berou z popisku (#pincl-product-template), nic se nepíše dvakrát. */
+    function enhanceShortDescription() {
+        if (!document.body.classList.contains("type-product")) return;
+        const block = document.querySelector(".p-short-description-block");
+        if (!block || block.querySelector(".pincl-sd")) return;
+        const sd = block.querySelector(".p-short-description");
+        const tpl = document.getElementById("pincl-product-template");
+
+        let pitch = "";
+        if (sd) {
+            const clone = sd.cloneNode(true);
+            clone.querySelectorAll("style, script, #pincl-short-benefits").forEach(function (e) { e.remove(); });
+            pitch = clone.textContent.replace(/\s+/g, " ").trim();
+        }
+        const facts = tpl ? [...tpl.querySelectorAll(".pincl-pd-fact")] : [];
+        function fact(re) {
+            const f = facts.find(function (x) { const l = x.querySelector(".pincl-pd-fact-label"); return l && re.test(l.textContent); });
+            if (!f) return null;
+            const img = f.querySelector(".pincl-pd-fact-ico img");
+            return {
+                value: (f.querySelector("strong") || {}).textContent || "",
+                text: (f.querySelector(".pincl-pd-fact-text") || {}).textContent || "",
+                icon: img ? img.getAttribute("src") : ""
+            };
+        }
+        if (!pitch) {
+            const t = fact(/typ hry/i);
+            if (t) pitch = t.text.trim();
+        }
+
+        const chips = [];
+        const players = fact(/počet hráčů/i);
+        if (players && players.value) chips.push({ icon: players.icon, text: players.value.trim() + " hráči" });
+        const time = fact(/délka/i);
+        if (time && time.value) chips.push({ icon: time.icon, text: time.value.trim() });
+        const age = fact(/věk/i);
+        if (age && age.value) chips.push({ icon: age.icon, text: "od " + age.value.trim().replace("+", "") + " let" });
+        let diffHtml = "";
+        const num = tpl && tpl.querySelector(".pincl-difficulty-score-number span");
+        const lab = tpl && tpl.querySelector(".pincl-difficulty-score-label");
+        if (num) {
+            const n = parseInt(num.textContent, 10) || 0;
+            let dots = "";
+            for (let i = 1; i <= 4; i++) dots += '<i class="' + (i <= n ? "is-on" : "") + '"></i>';
+            diffHtml = '<span class="pincl-sd-chip pincl-sd-chip--diff"><span class="pincl-sd-dots" aria-hidden="true">' + dots + '</span>' +
+                escapeHtml(lab ? lab.textContent.trim() : "Náročnost " + n + "/4") + '</span>';
+        }
+        if (!pitch && !chips.length && !diffHtml) return;
+
+        const box = document.createElement("div");
+        box.className = "pincl-sd";
+        box.innerHTML = (pitch ? '<p class="pincl-sd-pitch">' + escapeHtml(pitch) + '</p>' : "") +
+            ((chips.length || diffHtml) ? '<div class="pincl-sd-chips">' + chips.map(function (c) {
+                return '<span class="pincl-sd-chip">' + (c.icon ? '<img src="' + escapeHtml(c.icon) + '" alt="" width="18" height="18">' : "") + escapeHtml(c.text) + '</span>';
+            }).join("") + diffHtml + '</div>' : "");
+        if (sd) sd.insertAdjacentElement("afterend", box); else block.prepend(box);
+    }
+
+    /* PINČL – DETAIL PRODUKTU: VÝHODY OBCHODU jako pruh pod horní částí (nad záložkami),
+       s pajduláky, bez poskakování. Text je jednou tady, ne v každé hře. */
+    function addProductBenefits() {
+        if (!document.body.classList.contains("type-product")) return;
+        const inner = document.querySelector(".p-detail-inner");
+        if (!inner || document.querySelector(".pincl-pd-benefits")) return;
+        const items = [
+            ["strateg", "Vlastní popisky", "Nepřebíráme cizí texty, píšeme po svém."],
+            ["prcek", "Rychlý přehled", "To důležité najdeš bez lovení po celé stránce."],
+            ["chaotik", "Výběr podle tebe", "Pomůžeme najít hru, která ti sedne ke stolu."],
+            ["srdcar", "Tvůj první tah", "Vybereš, objednáš, rozbalíš. O zbytek se postaráme."]
+        ];
+        const sec = document.createElement("div");
+        sec.className = "pincl-pd-benefits";
+        sec.innerHTML = items.map(function (it) {
+            return '<div class="pincl-pd-benefit"><span class="pincl-pd-benefit__fig">' + pinclCharSvg(it[0]) + '</span>' +
+                '<span class="pincl-pd-benefit__txt"><strong>' + it[1] + '</strong>' + it[2] + '</span></div>';
+        }).join("");
+        inner.insertAdjacentElement("afterend", sec);
+    }
+
     function enhanceEmptyCart() {
         const box = document.querySelector("body.in-kosik .cart-inner.cart-empty");
         if (!box || box.classList.contains("pincl-empty")) return;
@@ -2137,6 +2221,8 @@
         enhanceEmptyCart();
         enhanceProductTabs();
         formatDeliveryDate();
+        enhanceShortDescription();
+        addProductBenefits();
         /* hotovo – pincl.css přestane skrývat části, které skript přestavuje (bez probliknutí) */
         document.documentElement.classList.add("pincl-ready");
     }

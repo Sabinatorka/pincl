@@ -15771,6 +15771,7 @@ html:not(.pincl-ready) body.type-category .category-top .products-top-wrapper,
 html:not(.pincl-ready) body.type-category .category-content-wrapper,
 html:not(.pincl-ready) #p-detail-tabs a[href="#productDiscussion"],
 html:not(.pincl-ready) body.type-product .p-detail .delivery-time,
+html:not(.pincl-ready) body.type-product .p-info-wrapper,
 html:not(.pincl-ready) #footer {
     visibility: hidden;
     animation: pincl-reveal 0s linear 3s forwards;
@@ -18033,3 +18034,55 @@ body.type-product .p-detail .add-to-cart .quantity .increase,
 body.type-product .p-detail .add-to-cart .quantity .decrease { flex: 0 0 32px !important; width: 32px !important; min-width: 32px !important; font-size: 14px !important; }
 body.type-product .p-detail .add-to-cart .quantity .increase::before,
 body.type-product .p-detail .add-to-cart .quantity .decrease::before { width: 32px !important; font-size: 13px !important; }
+
+/* =========================================================
+   PINČL – DETAIL PRODUKTU: KRÁTKÝ POPIS (zkušebně) – věta o hře + štítky
+   Starý blok výhod obchodu se skrývá, výhody jsou v pruhu nad záložkami.
+   Pravá část je do pincl-ready skrytá (BEZ PROBLIKNUTÍ), takže starý blok nebliká.
+   ========================================================= */
+body.type-product #pincl-short-benefits { display: none !important; }
+body.type-product .p-short-description:not(:has(:not(style):not(#pincl-short-benefits))) { display: none !important; }
+body.type-product .pincl-sd { margin: 0; text-align: left; }
+body.type-product .pincl-sd-pitch { margin: 0 0 12px !important; font-size: 15px; line-height: 1.6; color: #4A4A4A; text-align: left; }
+body.type-product .p-short-description { margin: 0 0 12px; font-size: 15px; line-height: 1.6; color: #4A4A4A; text-align: left; }
+body.type-product .p-short-description:has(+ .pincl-sd .pincl-sd-pitch) + .pincl-sd .pincl-sd-pitch { display: none; }
+body.type-product .pincl-sd-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+body.type-product .pincl-sd-chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    min-height: 34px; padding: 5px 13px 5px 9px;
+    border: 1.5px solid #E2E8E8; border-radius: 999px; background: #fff;
+    font-size: 13px; font-weight: 700; line-height: 1.2; color: #1E1E1E; white-space: nowrap;
+}
+body.type-product .pincl-sd-chip img { width: 18px; height: 18px; flex: 0 0 18px; }
+body.type-product .pincl-sd-chip--diff { padding-left: 12px; border-color: rgba(221, 106, 58, 0.35); }
+body.type-product .pincl-sd-dots { display: inline-flex; gap: 3px; }
+body.type-product .pincl-sd-dots i { width: 7px; height: 7px; border-radius: 50%; background: #F1E3DA; }
+body.type-product .pincl-sd-dots i.is-on { background: #DD6A3A; }
+
+/* VÝHODY OBCHODU – pruh pod horní částí detailu, nad záložkami */
+body.type-product .pincl-pd-benefits {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+    margin: 8px 0 36px;
+}
+body.type-product .pincl-pd-benefit {
+    display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: center;
+    padding: 14px 16px; background: #FBFCFC; border: 1.5px solid #EEF1F1; border-radius: 20px;
+    text-align: left;
+}
+body.type-product .pincl-pd-benefit__fig { display: block; width: 40px; line-height: 0; }
+body.type-product .pincl-pd-benefit__fig svg { width: 100%; height: auto; }
+body.type-product .pincl-pd-benefit__txt { font-size: 13px; line-height: 1.45; color: #55595C; }
+body.type-product .pincl-pd-benefit__txt strong { display: block; margin-bottom: 2px; font-size: 14px; font-weight: 800; color: #1E1E1E; }
+@media (max-width: 1199px) {
+    body.type-product .pincl-pd-benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 575px) {
+    body.type-product .pincl-pd-benefits { gap: 8px; margin: 4px 0 24px; }
+    body.type-product .pincl-pd-benefit { grid-template-columns: 32px minmax(0, 1fr); gap: 8px; padding: 12px; }
+    body.type-product .pincl-pd-benefit__fig { width: 32px; }
+    body.type-product .pincl-pd-benefit__txt { font-size: 12px; }
+    body.type-product .pincl-pd-benefit__txt strong { font-size: 13px; }
+}
+@media (max-width: 400px) {
+    body.type-product .pincl-pd-benefits { grid-template-columns: minmax(0, 1fr); }
+}

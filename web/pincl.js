@@ -1985,10 +1985,12 @@
         const tpl = document.getElementById("pincl-product-template");
 
         let pitch = "";
+        let ownText = false;
         if (sd) {
             const clone = sd.cloneNode(true);
             clone.querySelectorAll("style, script, #pincl-short-benefits").forEach(function (e) { e.remove(); });
             pitch = clone.textContent.replace(/\s+/g, " ").trim();
+            ownText = !!pitch; /* vlastní text z administrace se ukazuje sám (styl v pincl.css) */
         }
         const facts = tpl ? [...tpl.querySelectorAll(".pincl-pd-fact")] : [];
         function fact(re) {
@@ -2027,7 +2029,7 @@
 
         const box = document.createElement("div");
         box.className = "pincl-sd";
-        box.innerHTML = (pitch ? '<p class="pincl-sd-pitch">' + escapeHtml(pitch) + '</p>' : "") +
+        box.innerHTML = (pitch && !ownText ? '<p class="pincl-sd-pitch">' + escapeHtml(pitch) + '</p>' : "") +
             ((chips.length || diffHtml) ? '<div class="pincl-sd-chips">' + chips.map(function (c) {
                 return '<span class="pincl-sd-chip">' + (c.icon ? '<img src="' + escapeHtml(c.icon) + '" alt="" width="18" height="18">' : "") + escapeHtml(c.text) + '</span>';
             }).join("") + diffHtml + '</div>' : "");

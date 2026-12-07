@@ -18045,7 +18045,6 @@ body.type-product .p-short-description:not(:has(:not(style):not(#pincl-short-ben
 body.type-product .pincl-sd { margin: 0; text-align: left; }
 body.type-product .pincl-sd-pitch { margin: 0 0 12px !important; font-size: 15px; line-height: 1.6; color: #4A4A4A; text-align: left; }
 body.type-product .p-short-description { margin: 0 0 12px; font-size: 15px; line-height: 1.6; color: #4A4A4A; text-align: left; }
-body.type-product .p-short-description:has(+ .pincl-sd .pincl-sd-pitch) + .pincl-sd .pincl-sd-pitch { display: none; }
 body.type-product .pincl-sd-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 body.type-product .pincl-sd-chip {
     display: inline-flex; align-items: center; gap: 7px;

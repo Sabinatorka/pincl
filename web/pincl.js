@@ -2112,7 +2112,7 @@
         if (window.pinclTapBound) return;
         window.pinclTapBound = true;
         const sel = "#pincl-product-template .pincl-pd-fact, #pincl-product-template .pincl-pd-fit-card, " +
-            "#pincl-product-template .pincl-says, .pincl-page .pincl-says, .pincl-pd-benefit";
+            "#pincl-product-template .pincl-says, .pincl-page .pincl-says, .pincl-page .op-tip--who, .pincl-pd-benefit";
         document.addEventListener("click", function (e) {
             if (!window.matchMedia("(hover: none)").matches) return;
             const el = e.target.closest(sel);

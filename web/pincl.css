@@ -18400,3 +18400,25 @@ body:has(#pincl-terms) .pageArticleDetail > header { display: none !important; }
     #pincl-terms .op-toc ol { gap: 4px; }
     #pincl-terms .op-toc a { padding: 8px 12px; }
 }
+/* „X radí“ – varianta C: pinčlík vlevo, nadpis „Veterán radí“, rada v jeho hlase; žlutý rámeček zůstává.
+   Při najetí myší (na telefonu klepnutím) pinčlík poskočí a zamává. */
+#pincl-terms .op-tip--who { display: flex; align-items: flex-start; gap: 14px; padding: 16px 18px; border-width: 2px; border-color: rgba(242,183,5,.55); border-radius: 20px; }
+#pincl-terms .op-who { flex: 0 0 44px; width: 44px; line-height: 0; margin-top: 2px; }
+#pincl-terms .op-who svg { width: 100%; height: auto; }
+#pincl-terms .op-tip-body { min-width: 0; }
+#pincl-terms .op-tip--who .op-tip-label { color: #B07F00; }
+#pincl-terms .op-tip--who p { font-size: 14.5px; line-height: 1.65; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    #pincl-terms .op-tip--who:hover .pincl-buddy__body { animation: pincl-buddy-hop .9s ease-in-out infinite; }
+    #pincl-terms .op-tip--who:hover .pincl-buddy__shadow { animation: pincl-buddy-shadow .9s ease-in-out infinite; }
+    #pincl-terms .op-tip--who:hover .pincl-buddy__arm-r { animation: pincl-buddy-wave .45s ease-in-out infinite alternate; }
+}
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+    #pincl-terms .op-tip--who.is-tap .pincl-buddy__body { animation: pincl-buddy-hop .9s ease-in-out 2; }
+    #pincl-terms .op-tip--who.is-tap .pincl-buddy__shadow { animation: pincl-buddy-shadow .9s ease-in-out 2; }
+    #pincl-terms .op-tip--who.is-tap .pincl-buddy__arm-r { animation: pincl-buddy-wave .45s ease-in-out 4 alternate; }
+}
+@media (max-width: 575px) {
+    #pincl-terms .op-tip--who { gap: 10px; padding: 14px; }
+    #pincl-terms .op-who { flex-basis: 36px; width: 36px; }
+}

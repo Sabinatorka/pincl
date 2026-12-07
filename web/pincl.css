@@ -18026,3 +18026,10 @@ body.type-product .p-detail .p-info-grid .price-final-holder { letter-spacing: -
         flex: 0 1 auto !important; width: auto !important; height: 44px !important; min-height: 44px !important; padding: 0 24px !important;
     }
 }
+/* ukazatel množství menší a jemnější: užší, menší číslo i znaménka −/+ */
+body.type-product .p-detail .add-to-cart .quantity { width: 108px !important; min-width: 108px !important; flex: 0 0 108px !important; border-width: 1.5px !important; }
+body.type-product .p-detail .add-to-cart .quantity input.amount { font-size: 15px !important; font-weight: 700 !important; }
+body.type-product .p-detail .add-to-cart .quantity .increase,
+body.type-product .p-detail .add-to-cart .quantity .decrease { flex: 0 0 32px !important; width: 32px !important; min-width: 32px !important; font-size: 14px !important; }
+body.type-product .p-detail .add-to-cart .quantity .increase::before,
+body.type-product .p-detail .add-to-cart .quantity .decrease::before { width: 32px !important; font-size: 13px !important; }

@@ -2079,6 +2079,20 @@
             }, { threshold: 0.8 });
             sec.querySelectorAll(".pincl-pd-benefit").forEach(function (el) { io.observe(el); });
         }
+        /* klepnutí na dotykovém zařízení: dlaždice se zvedne a pajdulák poskakuje asi 1,5 s */
+        if (!sec.dataset.pinclTap) {
+            sec.dataset.pinclTap = "1";
+            sec.addEventListener("click", function (e) {
+                if (!window.matchMedia("(hover: none)").matches) return;
+                const tile = e.target.closest(".pincl-pd-benefit");
+                if (!tile) return;
+                tile.classList.remove("is-tap");
+                void tile.offsetWidth; /* restart animace při dalším klepnutí */
+                tile.classList.add("is-tap");
+                clearTimeout(tile.pinclTapTimer);
+                tile.pinclTapTimer = setTimeout(function () { tile.classList.remove("is-tap"); }, 1600);
+            });
+        }
         if (!window.pinclBenefitsMq) {
             window.pinclBenefitsMq = window.matchMedia("(min-width: 1440px)");
             window.pinclBenefitsMq.addEventListener("change", addProductBenefits);

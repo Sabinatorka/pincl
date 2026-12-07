@@ -18129,10 +18129,17 @@ body.type-product .pincl-pd-benefits.is-side .pincl-pd-benefit__fig { width: 36p
     body.type-product .pincl-pd-benefit:nth-child(4).is-in :is(.pincl-buddy__body, .pincl-buddy__shadow, .pincl-buddy__arm-r, .pincl-buddy__arm-l) { animation-delay: .6s; }
 }
 @media (hover: none) {
-    body.type-product .pincl-pd-benefit:active {
+    body.type-product .pincl-pd-benefit { -webkit-tap-highlight-color: transparent; cursor: pointer; }
+    body.type-product .pincl-pd-benefit.is-tap {
         transform: translateY(-3px); background: #fff;
         border-color: color-mix(in srgb, var(--pincl-c, #149DA8) 55%, #fff);
         box-shadow: 0 14px 30px color-mix(in srgb, var(--pincl-c, #149DA8) 14%, transparent);
     }
-    body.type-product .pincl-pd-benefit:active .pincl-pd-benefit__fig { transform: translateY(-2px) rotate(-3deg); }
+    body.type-product .pincl-pd-benefit.is-tap .pincl-pd-benefit__fig { transform: translateY(-2px) rotate(-3deg); }
+}
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+    body.type-product .pincl-pd-benefit.is-tap .pincl-buddy__body { animation: pincl-buddy-hop 0.8s ease-in-out 2 !important; animation-delay: 0s !important; }
+    body.type-product .pincl-pd-benefit.is-tap .pincl-buddy__shadow { animation: pincl-buddy-shadow 0.8s ease-in-out 2 !important; animation-delay: 0s !important; }
+    body.type-product .pincl-pd-benefit.is-tap .pincl-buddy__arm-r { animation: pincl-buddy-wave 0.4s ease-in-out 4 alternate !important; animation-delay: 0s !important; }
+    body.type-product .pincl-pd-benefit.is-tap .pincl-buddy__arm-l { animation: pincl-buddy-wave-l 0.4s ease-in-out 4 alternate !important; animation-delay: 0s !important; }
 }

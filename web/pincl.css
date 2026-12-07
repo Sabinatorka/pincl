@@ -18003,3 +18003,19 @@ body.type-product .p-detail .add-to-cart .btn.btn-conversion.add-to-cart-button:
 body.type-product .p-info-wrapper .p-info-headline h1 { text-align: left !important; }
 body.type-product .p-detail .p-info-grid .price-final,
 body.type-product .p-detail .p-info-grid .price-final-holder { letter-spacing: -0.01em !important; word-spacing: 0.08em; }
+
+/* telefon: množství a košík vedle sebe v jednom řádku (ne dva pruhy přes celou šířku) */
+@media (max-width: 575px) {
+    body.type-product .p-detail .add-to-cart { flex-wrap: nowrap !important; gap: 10px !important; }
+    body.type-product .p-detail .add-to-cart .quantity { flex: 0 0 112px !important; width: 112px !important; min-width: 112px !important; }
+    body.type-product .p-detail .add-to-cart .quantity .increase,
+    body.type-product .p-detail .add-to-cart .quantity .decrease { flex: 0 0 34px !important; width: 34px !important; min-width: 34px !important; }
+    body.type-product .p-detail .add-to-cart .btn.btn-conversion.add-to-cart-button {
+        flex: 1 1 auto !important; width: auto !important; height: 44px !important; min-height: 44px !important; padding: 0 14px !important;
+    }
+}
+@media (max-width: 359px) {
+    body.type-product .p-detail .add-to-cart .btn.btn-conversion.add-to-cart-button { letter-spacing: 0.02em !important; font-size: 12px !important; padding: 0 10px !important; }
+    body.type-product .p-detail .add-to-cart .btn.btn-conversion.add-to-cart-button::before,
+    body.type-product .p-detail .add-to-cart .btn.btn-conversion.add-to-cart-button::after { display: none !important; }
+}

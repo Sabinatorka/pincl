@@ -18377,3 +18377,26 @@ body:has(#pincl-terms) .pageArticleDetail > header { display: none !important; }
   #pincl-terms .op-tip--char { padding-right: 18px; padding-bottom: 104px; }
   #pincl-terms .op-btn { width: 100%; }
 }
+
+/* Sabina: bez petrolejových kroužků a pilulek – návrat k terakotovému stylu původní stránky
+   (štítek a nadpisy kapitol terakotově velkými písmeny s číslem, přehled jako dlaždice) */
+#pincl-terms .op-label { border-color: rgba(221, 106, 58, .55); color: #C85A2E; }
+#pincl-terms .op-num { display: none; }
+#pincl-terms .op-ch-head { margin: 0 0 16px; }
+#pincl-terms .op-ch h2 { font-size: clamp(19px, 2vw, 23px); font-weight: 900; letter-spacing: -.01em; text-transform: uppercase; color: #C85A2E; }
+#pincl-terms .op-chapters { counter-reset: opch; }
+#pincl-terms .op-ch { counter-increment: opch; }
+#pincl-terms .op-ch h2::before { content: counter(opch) ". "; }
+#pincl-terms .op-ch p b.op-p { color: var(--op-text); }
+#pincl-terms .op-toc { background: #fff; border-color: var(--op-line); }
+#pincl-terms .op-toc ol { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+#pincl-terms .op-toc a { display: flex; gap: 8px; padding: 11px 14px; border: 1px solid #EEF1F1; border-radius: 14px; background: #FBFCFC; font-weight: 700; }
+#pincl-terms .op-toc a i { color: #C85A2E; }
+#pincl-terms .op-toc a:hover { border-color: rgba(221, 106, 58, .45); color: #C85A2E !important; background: #fff; }
+@media (min-width: 576px) and (max-width: 991px) {
+    #pincl-terms .op-toc ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 992px) {
+    #pincl-terms .op-toc ol { gap: 4px; }
+    #pincl-terms .op-toc a { padding: 8px 12px; }
+}

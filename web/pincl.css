@@ -18143,3 +18143,21 @@ body.type-product .pincl-pd-benefits.is-side .pincl-pd-benefit__fig { width: 36p
     body.type-product .pincl-pd-benefit.is-tap .pincl-buddy__arm-r { animation: pincl-buddy-wave 0.4s ease-in-out 4 alternate !important; animation-delay: 0s !important; }
     body.type-product .pincl-pd-benefit.is-tap .pincl-buddy__arm-l { animation: pincl-buddy-wave-l 0.4s ease-in-out 4 alternate !important; animation-delay: 0s !important; }
 }
+
+/* DOTYKOVÁ ZAŘÍZENÍ – popisek hry: klepnutí (.is-tap, přidá pincl.js) = stejný efekt jako hover na počítači */
+@media (hover: none) {
+    body.type-product #pincl-product-template .pincl-pd-fact,
+    body.type-product #pincl-product-template .pincl-pd-fit-card { -webkit-tap-highlight-color: transparent; cursor: pointer; }
+    body.type-product #pincl-product-template .pincl-pd-fact.is-tap .pincl-pd-fact-ico {
+        background: #FDE3E8; border-color: rgba(209, 75, 75, 0.45); transform: scale(1.08) rotate(-6deg);
+    }
+    body.type-product #pincl-product-template .pincl-pd-fit-card { transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+    body.type-product #pincl-product-template .pincl-pd-fit-card .pincl-buddy { transition: transform .22s ease; }
+    body.type-product #pincl-product-template .pincl-pd-fit-card.is-tap { border-color: #149DA8; transform: translateY(-3px); box-shadow: 0 14px 28px rgba(30, 30, 30, 0.08); }
+    body.type-product #pincl-product-template .pincl-pd-fit-card.is-tap .pincl-buddy { transform: translateY(-4px) rotate(-4deg); }
+}
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+    body.type-product .pincl-says.is-tap .pincl-buddy__body { animation: pincl-buddy-hop 0.9s ease-in-out 2 !important; }
+    body.type-product .pincl-says.is-tap .pincl-buddy__shadow { animation: pincl-buddy-shadow 0.9s ease-in-out 2 !important; }
+    body.type-product .pincl-says.is-tap .pincl-buddy__arm-r { animation: pincl-buddy-wave 0.45s ease-in-out 4 alternate !important; }
+}

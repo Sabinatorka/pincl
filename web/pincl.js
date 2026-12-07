@@ -2079,24 +2079,31 @@
             }, { threshold: 0.8 });
             sec.querySelectorAll(".pincl-pd-benefit").forEach(function (el) { io.observe(el); });
         }
-        /* klepnutí na dotykovém zařízení: dlaždice se zvedne a pajdulák poskakuje asi 1,5 s */
-        if (!sec.dataset.pinclTap) {
-            sec.dataset.pinclTap = "1";
-            sec.addEventListener("click", function (e) {
-                if (!window.matchMedia("(hover: none)").matches) return;
-                const tile = e.target.closest(".pincl-pd-benefit");
-                if (!tile) return;
-                tile.classList.remove("is-tap", "is-in"); /* bez animace na chvilku, aby se dala spustit znovu */
-                void tile.offsetWidth;
-                tile.classList.add("is-tap");
-                clearTimeout(tile.pinclTapTimer);
-                tile.pinclTapTimer = setTimeout(function () { tile.classList.remove("is-tap"); }, 1600);
-            });
-        }
         if (!window.pinclBenefitsMq) {
             window.pinclBenefitsMq = window.matchMedia("(min-width: 1440px)");
             window.pinclBenefitsMq.addEventListener("change", addProductBenefits);
         }
+    }
+
+    /* PINČL – DOTYKOVÁ ZAŘÍZENÍ: náhrada hoveru na detailu hry.
+       Klepnutí na dlaždici, která nikam nevede (řádek Praktické info, karta „Sedne ti
+       ke stolu?“, výhoda obchodu, postavička s bublinou), přidá na 1,6 s třídu is-tap
+       – pincl.css ji v @media (hover: none) kreslí stejně jako najetí myší na počítači. */
+    function bindTouchTaps() {
+        if (window.pinclTapBound) return;
+        window.pinclTapBound = true;
+        const sel = "#pincl-product-template .pincl-pd-fact, #pincl-product-template .pincl-pd-fit-card, " +
+            "#pincl-product-template .pincl-says, .pincl-pd-benefit";
+        document.addEventListener("click", function (e) {
+            if (!window.matchMedia("(hover: none)").matches) return;
+            const el = e.target.closest(sel);
+            if (!el) return;
+            el.classList.remove("is-tap", "is-in"); /* bez animace na chvilku, aby se dala spustit znovu */
+            void el.offsetWidth;
+            el.classList.add("is-tap");
+            clearTimeout(el.pinclTapTimer);
+            el.pinclTapTimer = setTimeout(function () { el.classList.remove("is-tap"); }, 1600);
+        });
     }
 
     function enhanceEmptyCart() {
@@ -2267,6 +2274,7 @@
         formatDeliveryDate();
         enhanceShortDescription();
         addProductBenefits();
+        bindTouchTaps();
         /* hotovo – pincl.css přestane skrývat části, které skript přestavuje (bez probliknutí) */
         document.documentElement.classList.add("pincl-ready");
     }

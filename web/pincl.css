@@ -18193,3 +18193,7 @@ html body #footer.pincl-footer .custom-footer { padding-top: 0 !important; }
     html body #footer.pincl-footer .footer-rows,
     html body.type-index #footer.pincl-footer .footer-rows { padding-top: 24px !important; }
 }
+/* článek: tlačítka Předchozí/Další na konci bez spodního okraje (mezera k patičce jako jinde) */
+html body .news-item-detail .next-prev,
+html body .news-item-detail .next-prev .btn { margin-bottom: 0 !important; }
+html body .listingControls .pincl-list-progress { margin-bottom: 0 !important; }

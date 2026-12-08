@@ -18553,5 +18553,6 @@ body:has(#pincl-terms) .pageArticleDetail > header { display: none !important; }
 @media (max-width: 575px) {
     #pincl-terms.pincl-dp .dp-nav .op-btn { width: auto; flex: 1 1 calc(50% - 4px); padding: 0 12px; }
     #pincl-terms.pincl-dp .dp-card { padding: 18px 16px; }
-    #pincl-terms.pincl-dp .dp-track .ret-form .op-btn { width: 100%; }
+    #pincl-terms.pincl-dp .dp-track .ret-form > div { flex: 1 1 0; }
+    #pincl-terms.pincl-dp .dp-track .ret-form .op-btn { flex: 1 1 100%; width: 100%; }
 }

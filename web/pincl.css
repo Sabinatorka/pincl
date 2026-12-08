@@ -18514,3 +18514,44 @@ body:has(#pincl-terms) .pageArticleDetail > header { display: none !important; }
     #pincl-terms .op-rows { padding: 2px 14px; }
     #pincl-terms .op-row { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 11px 0; }
 }
+
+/* =========================================================
+   DOPRAVA A PLATBA (#pincl-terms.pincl-dp, obsah: administrace/doprava-a-platba.html)
+   Navazuje na .pincl-ret (kroky, FAQ, řádky .ret-form) – navíc přehled, karty dopravců a plateb.
+   ========================================================= */
+#pincl-terms.pincl-dp .dp-facts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0 0 16px; padding: 0; list-style: none; }
+#pincl-terms.pincl-dp .dp-facts li { display: flex; align-items: center; gap: 14px; margin: 0; padding: 14px 16px; background: #fff; border: 1.5px solid var(--op-line); border-radius: 16px; list-style: none; text-align: left; }
+#pincl-terms.pincl-dp .dp-facts li::before { content: none; }
+#pincl-terms.pincl-dp .dp-facts img { flex: 0 0 34px; width: 34px; height: 34px; object-fit: contain; }
+#pincl-terms.pincl-dp .dp-facts b { display: block; font-size: 15px; font-weight: 800; line-height: 1.3; color: var(--op-text); }
+#pincl-terms.pincl-dp .dp-facts span { font-size: 13px; line-height: 1.5; color: var(--op-soft); }
+#pincl-terms.pincl-dp .dp-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
+#pincl-terms.pincl-dp .dp-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin: 8px 0 16px; }
+#pincl-terms.pincl-dp .dp-card { display: flex; flex-direction: column; min-width: 0; padding: 20px; background: #fff; border: 1.5px solid var(--op-line); border-radius: 18px; box-shadow: 0 10px 24px rgba(30,30,30,.04); }
+#pincl-terms.pincl-dp .dp-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 12px; }
+#pincl-terms.pincl-dp .dp-logo { display: flex; flex: 0 0 52px; align-items: center; justify-content: center; width: 52px; height: 52px; background: #fff; border: 1.5px solid #EEF1F1; border-radius: 14px; }
+#pincl-terms.pincl-dp .dp-logo img { display: block; max-width: 38px; max-height: 38px; object-fit: contain; }
+#pincl-terms.pincl-dp .dp-kind { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; line-height: 1.3; text-transform: uppercase; text-align: right; color: #C85A2E; }
+#pincl-terms.pincl-dp .dp-card h3 { margin: 0 0 6px; padding: 0; font-size: 17px; font-weight: 800; line-height: 1.3; letter-spacing: 0; text-transform: none; text-align: left; color: var(--op-text); }
+#pincl-terms.pincl-dp .dp-card p { margin: 0 0 12px; font-size: 14px; line-height: 1.6; color: #3F4447; }
+#pincl-terms.pincl-dp .dp-meta { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid #EEF1F1; font-size: 13px; line-height: 1.5; color: var(--op-soft); }
+#pincl-terms.pincl-dp .dp-meta b { min-width: 0; font-size: 14px; font-weight: 700; text-align: right; overflow-wrap: anywhere; color: var(--op-text); }
+#pincl-terms.pincl-dp .dp-price { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 12px; border-top: 1px solid #EEF1F1; font-size: 13px; color: var(--op-soft); }
+#pincl-terms.pincl-dp .dp-meta + .dp-price { margin-top: 0; }
+#pincl-terms.pincl-dp .dp-price b { font-size: 20px; font-weight: 800; line-height: 1.2; text-align: right; color: #C85A2E; }
+#pincl-terms.pincl-dp .dp-price .op-note { font-size: 12.5px; }
+#pincl-terms.pincl-dp .dp-track { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 6px 0 14px; }
+#pincl-terms.pincl-dp .dp-track .op-btn { flex: 0 0 auto; }
+@media (min-width: 768px) {
+    #pincl-terms.pincl-dp .dp-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #pincl-terms.pincl-dp .dp-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1200px) {
+    #pincl-terms.pincl-dp .dp-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #pincl-terms.pincl-dp .dp-track { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 575px) {
+    #pincl-terms.pincl-dp .dp-nav .op-btn { width: auto; flex: 1 1 calc(50% - 4px); padding: 0 12px; }
+    #pincl-terms.pincl-dp .dp-card { padding: 18px 16px; }
+    #pincl-terms.pincl-dp .dp-track .ret-form .op-btn { width: 100%; }
+}

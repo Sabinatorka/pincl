@@ -2277,6 +2277,47 @@
         target.setAttribute("data-pincl-nahled", "1");
     }
 
+    /* Formulář Shoptetu „Moje objednávka / odstoupení“ (#TEMPLATE[code=myOrder]#) je ve shadow DOM –
+       vnější CSS dovnitř nesahá (kromě proměnných), proto vložíme vlastní <style> přímo do shadow rootu. */
+    function styleOrderWithdraw() {
+        var host = document.getElementById("order-withdraw");
+        if (!host) return;
+        var css =
+            ".reactWidget-orderWithdraw__wrapper{padding:0!important;font-family:'Poppins',Arial,sans-serif!important}" +
+            ".layout,.layout *{font-family:'Poppins',Arial,sans-serif!important}" +
+            ".layout__login{max-width:460px!important;margin:0!important;padding:0!important;background:transparent!important;border-radius:0!important}" +
+            ".layout h1{font-size:17px!important;line-height:1.3!important;font-weight:800!important;letter-spacing:-.01em!important;margin:0 0 6px!important;color:#1E1E1E!important}" +
+            ".layout p{font-size:14px!important;line-height:1.55!important;color:#55595C!important;margin:0 0 14px!important}" +
+            "form{gap:12px!important}.form-field{gap:5px!important;margin:0 0 12px!important}" +
+            ".form-label{font-size:13px!important;font-weight:600!important;color:#1E1E1E!important;letter-spacing:0!important}" +
+            ".form-label__asterisk{color:#C85A2E!important}" +
+            ".form-input{height:44px!important;padding:0 16px!important;font-size:15px!important;border:1.5px solid #E2E8E8!important;border-radius:12px!important;background:#fff!important;transition:border-color .2s,box-shadow .2s!important}" +
+            ".form-input:focus{border-color:#149DA8!important;box-shadow:0 0 0 3px rgba(20,157,168,.15)!important}" +
+            ".form-field--invalid .form-input{border-color:#D33A36!important}" +
+            ".form-description{font-size:12px!important;color:#7A7E80!important;letter-spacing:0!important}" +
+            ".button{min-height:44px!important;padding:0 24px!important;border-radius:999px!important;font-size:13px!important;font-weight:800!important;letter-spacing:.06em!important;text-transform:uppercase!important;line-height:1!important;transition:background-color .2s,border-color .2s!important}" +
+            ".button__primary{background:#FFBB00!important;border:2px solid #FFBB00!important;color:#1E1E1E!important}" +
+            ".button__primary:hover{background:#FFC908!important;border-color:#FFC908!important}" +
+            ".button__full{width:auto!important;margin-top:4px!important}" +
+            "@media (max-width:575px){.button__full{width:100%!important}}";
+        var tries = 0;
+        (function inject() {
+            var root = host.shadowRoot;
+            if (root) {
+                if (!root.getElementById("pincl-ow")) {
+                    var st = document.createElement("style");
+                    st.id = "pincl-ow";
+                    st.textContent = css;
+                    root.appendChild(st);
+                }
+                host.classList.add("pincl-ow-ready");
+                return;
+            }
+            if (++tries < 60) setTimeout(inject, 100);
+            else host.classList.add("pincl-ow-ready");
+        })();
+    }
+
     function runPinclScripts() {
         applyDevPreview();
         enhanceHeader();
@@ -2315,6 +2356,7 @@
         enhanceShortDescription();
         addProductBenefits();
         bindTouchTaps();
+        styleOrderWithdraw();
         /* hotovo – pincl.css přestane skrývat části, které skript přestavuje (bez probliknutí) */
         document.documentElement.classList.add("pincl-ready");
     }

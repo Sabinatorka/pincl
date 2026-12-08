@@ -18491,6 +18491,10 @@ body:has(#pincl-terms) .pageArticleDetail > header { display: none !important; }
 /* VRÁCENÍ – značka změn podle ChatGPT (modře) + místo pro formulář Shoptetu (Moje objednávka) */
 #pincl-terms ins.op-gpt { text-decoration: none; background: #D6ECFF; box-shadow: 0 0 0 2px #D6ECFF; border-radius: 3px; }
 #pincl-terms del.op-pryc-gpt { color: #1F5FA8; text-decoration: line-through; opacity: .75; }
-#pincl-terms.pincl-ret .ret-myorder { margin: 14px 0 16px; padding: 18px 20px; border: 2px solid #E8DCCB; border-radius: 18px; background: #fff; max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; }
+#pincl-terms.pincl-ret .ret-myorder { margin: 14px 0 16px; padding: 20px 22px; border: 1.5px solid #E8DCCB; border-radius: 18px; background: #FFF8F1; max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; }
+/* formulář Shoptetu je ve shadow DOM: barvy přes proměnné (bez probliknutí), zbytek vkládá pincl.js (styleOrderWithdraw) */
+#pincl-terms.pincl-ret #order-withdraw { display: block; min-height: 250px; --theme-font-body: 'Poppins', Arial, sans-serif; --theme-font-heading: 'Poppins', Arial, sans-serif;
+  --Global-Backgrounds-Button-Primary: #FFBB00; --Global-Backgrounds-Button-Primary_Hover: #FFC908; --theme-action-foreground: #1E1E1E; --theme-field-radius: 12px; --Corner-Radius: 999px; }
+#pincl-terms.pincl-ret #order-withdraw:not(.pincl-ow-ready) { visibility: hidden; animation: pincl-reveal 0s 3s forwards; }
 #pincl-terms.pincl-ret .ret-myorder input[type="text"], #pincl-terms.pincl-ret .ret-myorder input[type="email"] { max-width: 100%; }
 @media (max-width: 575px) { #pincl-terms.pincl-ret .ret-myorder { padding: 14px; } }

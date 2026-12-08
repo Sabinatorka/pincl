@@ -2269,9 +2269,10 @@
         let html = null;
         try { html = localStorage.getItem("pinclNahled:" + location.pathname); } catch (e) { return; }
         if (!html) return;
-        const box = document.querySelector(".pageArticleDetail");
+        const box = document.querySelector(".pageArticleDetail") || document.querySelector(".news-item-detail");
         if (!box || box.querySelector("[data-pincl-nahled]")) return;
-        const target = [...box.children].find(function (x) { return x.tagName !== "HEADER"; });
+        const target = box.classList.contains("news-item-detail") ? box.querySelector(":scope > .text")
+            : [...box.children].find(function (x) { return x.tagName !== "HEADER"; });
         if (!target) return;
         target.innerHTML = html;
         target.setAttribute("data-pincl-nahled", "1");

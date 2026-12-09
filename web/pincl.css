@@ -18602,7 +18602,7 @@ body:has(#pincl-terms) .news-item-detail > h1, body:has(#pincl-terms) .news-item
 #pincl-terms.pincl-why .why-scene { position: relative; width: 100%; aspect-ratio: 520 / 330; overflow: hidden; background: transparent; container-type: inline-size; }
 #pincl-terms.pincl-why .why-scene__back, #pincl-terms.pincl-why .why-scene__table { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 #pincl-terms.pincl-why .why-scene__table { z-index: 2; }
-#pincl-terms.pincl-why .why-scene__back { transform: translateY(-5%); }
+#pincl-terms.pincl-why .why-scene__back { transform: translateY(-5.5%); }
 #pincl-terms.pincl-why .why-seat { position: absolute; z-index: 1; bottom: 29.4%; width: 23.5%; line-height: 0; }
 #pincl-terms.pincl-why .why-seat svg { display: block; width: 100%; height: auto; overflow: visible; }
 #pincl-terms.pincl-why .why-seat .pincl-buddy__shadow, #pincl-terms.pincl-why .why-seat .pincl-buddy__arm-r > g { display: none; }
@@ -18615,7 +18615,7 @@ body:has(#pincl-terms) .news-item-detail > h1, body:has(#pincl-terms) .news-item
 #pincl-terms.pincl-why .why-seat--3 { left: 50.1%; }
 #pincl-terms.pincl-why .why-seat--4 { left: 74.4%; }
 /* hlášky nad hlavami */
-#pincl-terms.pincl-why .why-say { position: absolute; z-index: 3; bottom: 69.5%; transform: translateX(var(--why-x, -50%)) scale(.6); transform-origin: 50% 120%; opacity: 0;
+#pincl-terms.pincl-why .why-say { position: absolute; z-index: 3; bottom: calc(69% + 9px); transform: translateX(var(--why-x, -50%)) scale(.6); transform-origin: 50% 120%; opacity: 0;
     padding: 4px 11px 3px; background: #F3F8F8; background: color-mix(in srgb, var(--why-c, #149DA8) 15%, #fff); border-radius: 12px;
     font-family: 'Caveat', cursive; font-size: clamp(15px, 3.8cqw, 19px); font-weight: 700; line-height: 1.05; white-space: nowrap; color: #1E1E1E; pointer-events: none; }
 #pincl-terms.pincl-why .why-say::after { content: ""; position: absolute; left: 50%; top: 100%; width: 12px; height: 7px; margin-left: -6px; background: inherit; clip-path: polygon(0 0, 100% 0, 50% 100%); }
@@ -18671,7 +18671,7 @@ body:has(#pincl-terms) .news-item-detail > h1, body:has(#pincl-terms) .news-item
 @keyframes why-jump {
     0%, 74%, 100% { transform: translateY(0) rotate(0) scale(1, 1); }
     78% { transform: translateY(0) scale(1.06, .92); }
-    84% { transform: translateY(-12px) rotate(-7deg) scale(.97, 1.04); }
+    84% { transform: translateY(-8px) rotate(-6deg) scale(.97, 1.04); }
     90% { transform: translateY(0) rotate(3deg) scale(1.04, .96); }
     95% { transform: translateY(0) rotate(0) scale(1, 1); }
 }

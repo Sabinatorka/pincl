@@ -18621,17 +18621,11 @@ body:has(#pincl-terms) .news-item-detail > h1, body:has(#pincl-terms) .news-item
     88% { transform: translateY(0) scale(1.03, .96); }
     94% { transform: translateY(0) scale(1, 1); }
 }
-@keyframes why-arm {
-    0%, 60%, 100% { transform: rotate(84deg); }
-    68% { transform: rotate(40deg); }
-    76% { transform: rotate(92deg); }
-    84% { transform: rotate(48deg); }
-    92% { transform: rotate(84deg); }
-}
-@keyframes why-arm-l {
-    0%, 20%, 50%, 100% { transform: rotate(-38deg); }
-    30% { transform: rotate(-10deg); }
-    40% { transform: rotate(-44deg); }
+@keyframes why-tap {
+    0%, 62%, 100% { transform: translateY(0); }
+    70% { transform: translateY(-4px); }
+    78% { transform: translateY(-11px); }
+    88% { transform: translateY(0); }
 }
 @keyframes why-die {
     0%, 74%, 100% { transform: translate(0, 0) rotate(0); }
@@ -18647,14 +18641,13 @@ body:has(#pincl-terms) .news-item-detail > h1, body:has(#pincl-terms) .news-item
 }
 @media (prefers-reduced-motion: no-preference) {
     #pincl-terms.pincl-why .why-seat .pincl-buddy__body { animation: why-turn 6s ease-in-out infinite; }
-    #pincl-terms.pincl-why .why-seat .pincl-buddy__arm-r { animation: why-arm 6s ease-in-out infinite; }
-    #pincl-terms.pincl-why .why-seat .pincl-buddy__arm-l { animation: why-arm-l 6s ease-in-out infinite; }
-    #pincl-terms.pincl-why .why-seat--1 .pincl-buddy__arm-l { animation-delay: -1s; }
-    #pincl-terms.pincl-why .why-seat--2 .pincl-buddy__arm-l { animation-delay: -4s; }
-    #pincl-terms.pincl-why .why-seat--3 .pincl-buddy__arm-l { animation-delay: -2.5s; }
-    #pincl-terms.pincl-why .why-seat--1 .pincl-buddy__body, #pincl-terms.pincl-why .why-seat--1 .pincl-buddy__arm-r { animation-delay: -4.5s; }
-    #pincl-terms.pincl-why .why-seat--2 .pincl-buddy__body, #pincl-terms.pincl-why .why-seat--2 .pincl-buddy__arm-r { animation-delay: -3s; }
-    #pincl-terms.pincl-why .why-seat--3 .pincl-buddy__body, #pincl-terms.pincl-why .why-seat--3 .pincl-buddy__arm-r { animation-delay: -1.5s; }
+    #pincl-terms.pincl-why .why-hands > g { animation: why-tap 6s ease-in-out infinite; }
+    #pincl-terms.pincl-why .why-hands--1 { animation-delay: -4.5s !important; }
+    #pincl-terms.pincl-why .why-hands--2 { animation-delay: -3s !important; }
+    #pincl-terms.pincl-why .why-hands--3 { animation-delay: -1.5s !important; }
+    #pincl-terms.pincl-why .why-seat--1 .pincl-buddy__body { animation-delay: -4.5s; }
+    #pincl-terms.pincl-why .why-seat--2 .pincl-buddy__body { animation-delay: -3s; }
+    #pincl-terms.pincl-why .why-seat--3 .pincl-buddy__body { animation-delay: -1.5s; }
     #pincl-terms.pincl-why .why-scene__die { transform-box: fill-box; transform-origin: center; animation: why-die 6s ease-in-out infinite; }
     #pincl-terms.pincl-why .why-scene__meeple { animation: why-meeple 6s ease-in-out infinite; animation-delay: -3s; }
 }

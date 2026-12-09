@@ -18593,3 +18593,4 @@ body:has(#pincl-terms) .news-item-detail > h1, body:has(#pincl-terms) .news-item
     #pincl-terms.pincl-why .why-card { grid-template-columns: minmax(0, 1fr); padding: 18px 16px; }
     #pincl-terms.pincl-why .why-card .op-who { grid-row: auto; width: 52px; flex-basis: 52px; margin: 0 0 10px; }
 }
+#pincl-terms.pincl-why .why-scene { display: block; width: 100%; height: auto; border-radius: 14px; }

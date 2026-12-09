@@ -18602,6 +18602,7 @@ body:has(#pincl-terms) .news-item-detail > h1, body:has(#pincl-terms) .news-item
 #pincl-terms.pincl-why .why-scene { position: relative; width: 100%; aspect-ratio: 520 / 330; overflow: hidden; background: transparent; container-type: inline-size; }
 #pincl-terms.pincl-why .why-scene__back, #pincl-terms.pincl-why .why-scene__table { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 #pincl-terms.pincl-why .why-scene__table { z-index: 2; }
+#pincl-terms.pincl-why .why-scene__back { transform: translateY(-5%); }
 #pincl-terms.pincl-why .why-seat { position: absolute; z-index: 1; bottom: 29.4%; width: 23.5%; line-height: 0; }
 #pincl-terms.pincl-why .why-seat svg { display: block; width: 100%; height: auto; overflow: visible; }
 #pincl-terms.pincl-why .why-seat .pincl-buddy__shadow, #pincl-terms.pincl-why .why-seat .pincl-buddy__arm-r > g { display: none; }

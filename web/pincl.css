@@ -18598,15 +18598,14 @@ body:has(#pincl-terms) .news-item-detail > h1, body:has(#pincl-terms) .news-item
     #pincl-terms.pincl-why .why-card { grid-template-columns: minmax(0, 1fr); padding: 18px 16px; }
     #pincl-terms.pincl-why .why-card .op-who { grid-row: auto; width: 52px; flex-basis: 52px; margin: 0 0 10px; }
 }
-/* Pětkrát proč – scéna: klasičtí pinčlíci (pincl.js) u stolu, střídají se v tazích */
-#pincl-terms.pincl-why .why-scene { position: relative; width: 100%; aspect-ratio: 520 / 330; overflow: hidden; background: transparent; }
+/* Pětkrát proč – scéna: klasičtí pinčlíci (pincl.js) u stolu; každý má svůj pohyb a hlášku, střídají se (8 s) */
+#pincl-terms.pincl-why .why-scene { position: relative; width: 100%; aspect-ratio: 520 / 330; overflow: hidden; background: transparent; container-type: inline-size; }
 #pincl-terms.pincl-why .why-scene__back, #pincl-terms.pincl-why .why-scene__table { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 #pincl-terms.pincl-why .why-scene__table { z-index: 2; }
 #pincl-terms.pincl-why .why-seat { position: absolute; z-index: 1; bottom: 29.4%; width: 23.5%; line-height: 0; }
 #pincl-terms.pincl-why .why-seat svg { display: block; width: 100%; height: auto; overflow: visible; }
 #pincl-terms.pincl-why .why-seat .pincl-buddy__shadow, #pincl-terms.pincl-why .why-seat .pincl-buddy__arm-r > g { display: none; }
-#pincl-terms.pincl-why .why-seat .pincl-buddy__arm-r { transform: rotate(84deg); }
-#pincl-terms.pincl-why .why-seat .pincl-buddy__arm-l { transform: rotate(-38deg); }
+#pincl-terms.pincl-why .why-seat .pincl-buddy__arm-r { transform: rotate(66deg); }
 #pincl-terms.pincl-why .why-seat .pincl-buddy__eyes { transform: translateY(1.6px); }
 #pincl-terms.pincl-why .op-end .op-btn { border-color: #FFBB00; background: #FFBB00; color: #1E1E1E !important; font-weight: 800; }
 #pincl-terms.pincl-why .op-end .op-btn:hover { border-color: #FFC908; background: #FFC908; color: #1E1E1E !important; }
@@ -18614,18 +18613,74 @@ body:has(#pincl-terms) .news-item-detail > h1, body:has(#pincl-terms) .news-item
 #pincl-terms.pincl-why .why-seat--2 { left: 25.8%; }
 #pincl-terms.pincl-why .why-seat--3 { left: 50.1%; }
 #pincl-terms.pincl-why .why-seat--4 { left: 74.4%; }
-@keyframes why-turn {
-    0%, 62%, 100% { transform: translateY(0) scale(1, 1); }
-    68% { transform: translateY(0) scale(1.05, .93); }
-    78% { transform: translateY(-9px) scale(.97, 1.04); }
-    88% { transform: translateY(0) scale(1.03, .96); }
-    94% { transform: translateY(0) scale(1, 1); }
+/* hlášky nad hlavami */
+#pincl-terms.pincl-why .why-say { position: absolute; z-index: 3; bottom: 66.5%; transform: translateX(-50%) scale(.6); transform-origin: 50% 120%; opacity: 0;
+    padding: .45em .8em; background: #fff; border: 2px solid var(--why-c, #E2E8E8); border-radius: 1em; box-shadow: 0 4px 12px rgba(30,30,30,.08);
+    font-size: max(10px, 3cqw); font-weight: 800; line-height: 1.2; white-space: nowrap; color: #1E1E1E; pointer-events: none; }
+#pincl-terms.pincl-why .why-say::after { content: ""; position: absolute; left: 50%; top: 100%; width: .7em; height: .7em; margin: -.36em 0 0 -.35em; background: #fff;
+    border-right: 2px solid var(--why-c, #E2E8E8); border-bottom: 2px solid var(--why-c, #E2E8E8); transform: rotate(45deg); }
+#pincl-terms.pincl-why .why-say--1 { left: 12.7%; --why-c: #149DA8; }
+#pincl-terms.pincl-why .why-say--2 { left: 37%; --why-c: #D9474B; }
+#pincl-terms.pincl-why .why-say--3 { left: 61.3%; --why-c: #2E8FD0; }
+#pincl-terms.pincl-why .why-say--4 { left: 85.6%; --why-c: #EE7B30; }
+@keyframes why-say {
+    0% { opacity: 0; transform: translateX(-50%) scale(.6); }
+    3%, 20% { opacity: 1; transform: translateX(-50%) scale(1); }
+    23%, 100% { opacity: 0; transform: translateX(-50%) scale(.9); }
 }
-@keyframes why-tap {
-    0%, 62%, 100% { transform: translateY(0); }
-    70% { transform: translateY(-4px); }
-    78% { transform: translateY(-11px); }
-    88% { transform: translateY(0); }
+/* 1 Stratég: přemýšlí – naklání hlavu, očima přejíždí po plánu */
+@keyframes why-think {
+    0%, 25%, 100% { transform: rotate(0); }
+    5%, 11% { transform: rotate(-6deg); }
+    16%, 21% { transform: rotate(5deg); }
+}
+@keyframes why-look {
+    0%, 25%, 100% { transform: translate(0, 1.6px); }
+    5%, 11% { transform: translate(-2.2px, .6px); }
+    16%, 21% { transform: translate(2.2px, .6px); }
+}
+/* 2 Srdcař: raduje se – vrtí se a zvedá ruce */
+@keyframes why-wiggle {
+    0%, 25%, 50%, 100% { transform: translateY(0) rotate(0); }
+    29% { transform: translateY(-6px) rotate(-5deg); }
+    33% { transform: translateY(0) rotate(4deg); }
+    37% { transform: translateY(-6px) rotate(-5deg); }
+    41% { transform: translateY(0) rotate(4deg); }
+    45% { transform: translateY(0) rotate(0); }
+}
+@keyframes why-cheer-r {
+    0%, 25%, 48%, 100% { transform: rotate(66deg); }
+    29%, 44% { transform: rotate(-8deg); }
+}
+@keyframes why-cheer-l {
+    0%, 25%, 48%, 100% { transform: rotate(0); }
+    29%, 44% { transform: rotate(58deg); }
+}
+/* 3 Nerd: kývá hlavou a zvedá prst */
+@keyframes why-nod {
+    0%, 52%, 72%, 100% { transform: translateY(0) rotate(0); }
+    55%, 61%, 67% { transform: translateY(2px) rotate(2deg); }
+    58%, 64%, 70% { transform: translateY(0) rotate(0); }
+}
+@keyframes why-point {
+    0%, 51%, 73%, 100% { transform: rotate(66deg); }
+    55%, 69% { transform: rotate(-28deg); }
+}
+/* 4 Chaotik: hodí kostkou a vyskočí radostí */
+@keyframes why-jump {
+    0%, 74%, 100% { transform: translateY(0) rotate(0) scale(1, 1); }
+    78% { transform: translateY(0) scale(1.06, .92); }
+    84% { transform: translateY(-16px) rotate(-7deg) scale(.97, 1.04); }
+    90% { transform: translateY(0) rotate(3deg) scale(1.04, .96); }
+    95% { transform: translateY(0) rotate(0) scale(1, 1); }
+}
+@keyframes why-jump-r {
+    0%, 76%, 96%, 100% { transform: rotate(66deg); }
+    82%, 90% { transform: rotate(-12deg); }
+}
+@keyframes why-jump-l {
+    0%, 76%, 96%, 100% { transform: rotate(0); }
+    82%, 90% { transform: rotate(60deg); }
 }
 @keyframes why-die {
     0%, 74%, 100% { transform: translate(0, 0) rotate(0); }
@@ -18640,14 +18695,20 @@ body:has(#pincl-terms) .news-item-detail > h1, body:has(#pincl-terms) .news-item
     90% { transform: translate(18px, 0); }
 }
 @media (prefers-reduced-motion: no-preference) {
-    #pincl-terms.pincl-why .why-seat .pincl-buddy__body { animation: why-turn 6s ease-in-out infinite; }
-    #pincl-terms.pincl-why .why-hands > g { animation: why-tap 6s ease-in-out infinite; }
-    #pincl-terms.pincl-why .why-hands--1 { animation-delay: -4.5s !important; }
-    #pincl-terms.pincl-why .why-hands--2 { animation-delay: -3s !important; }
-    #pincl-terms.pincl-why .why-hands--3 { animation-delay: -1.5s !important; }
-    #pincl-terms.pincl-why .why-seat--1 .pincl-buddy__body { animation-delay: -4.5s; }
-    #pincl-terms.pincl-why .why-seat--2 .pincl-buddy__body { animation-delay: -3s; }
-    #pincl-terms.pincl-why .why-seat--3 .pincl-buddy__body { animation-delay: -1.5s; }
-    #pincl-terms.pincl-why .why-scene__die { transform-box: fill-box; transform-origin: center; animation: why-die 6s ease-in-out infinite; }
-    #pincl-terms.pincl-why .why-scene__meeple { animation: why-meeple 6s ease-in-out infinite; animation-delay: -3s; }
+    #pincl-terms.pincl-why .why-say { animation: why-say 8s ease-in-out infinite backwards; }
+    #pincl-terms.pincl-why .why-say--2 { animation-delay: 2s; }
+    #pincl-terms.pincl-why .why-say--3 { animation-delay: 4s; }
+    #pincl-terms.pincl-why .why-say--4 { animation-delay: 6s; }
+    #pincl-terms.pincl-why .why-seat--1 .pincl-buddy__body { animation: why-think 8s ease-in-out infinite; }
+    #pincl-terms.pincl-why .why-seat--1 .pincl-buddy__eyes { animation: why-look 8s ease-in-out infinite; }
+    #pincl-terms.pincl-why .why-seat--2 .pincl-buddy__body { animation: why-wiggle 8s ease-in-out infinite; }
+    #pincl-terms.pincl-why .why-seat--2 .pincl-buddy__arm-r { animation: why-cheer-r 8s ease-in-out infinite; }
+    #pincl-terms.pincl-why .why-seat--2 .pincl-buddy__arm-l { animation: why-cheer-l 8s ease-in-out infinite; }
+    #pincl-terms.pincl-why .why-seat--3 .pincl-buddy__body { animation: why-nod 8s ease-in-out infinite; }
+    #pincl-terms.pincl-why .why-seat--3 .pincl-buddy__arm-r { animation: why-point 8s ease-in-out infinite; }
+    #pincl-terms.pincl-why .why-seat--4 .pincl-buddy__body { animation: why-jump 8s ease-in-out infinite; }
+    #pincl-terms.pincl-why .why-seat--4 .pincl-buddy__arm-r { animation: why-jump-r 8s ease-in-out infinite; }
+    #pincl-terms.pincl-why .why-seat--4 .pincl-buddy__arm-l { animation: why-jump-l 8s ease-in-out infinite; }
+    #pincl-terms.pincl-why .why-scene__die { transform-box: fill-box; transform-origin: center; animation: why-die 8s ease-in-out infinite; }
+    #pincl-terms.pincl-why .why-scene__meeple { animation: why-meeple 8s ease-in-out infinite; }
 }

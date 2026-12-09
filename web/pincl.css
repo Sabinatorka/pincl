@@ -18751,3 +18751,21 @@ body:has(#pincl-terms) .news-item-detail > h1, body:has(#pincl-terms) .news-item
     #pincl-terms.pincl-about .ab-body { padding: 14px 15px; }
     #pincl-terms.pincl-about .ab-body h2 { font-size: 17px; }
 }
+
+/* O nás – úprava: bez citátového rámečku, Srdcař s větou vykukuje zpoza horní hrany 2. kapitoly; všechny rámečky stejně široké */
+#pincl-terms.pincl-about .why-hero { grid-template-columns: minmax(0, 1fr); }
+#pincl-terms.pincl-about .ab-story, #pincl-terms.pincl-about .ab-mission { max-width: none; }
+#pincl-terms.pincl-about .ab-dot[data-pincl-char="novacek"] { --ab-c: #69B578; }
+#pincl-terms.pincl-about .ab-step:has(.ab-peek) { margin-top: 52px; }
+#pincl-terms.pincl-about .ab-body { position: relative; }
+#pincl-terms.pincl-about .ab-peek { position: absolute; right: 24px; bottom: 100%; z-index: 2; margin-bottom: 1px; max-width: calc(100% - 40px); line-height: 0; pointer-events: none; }
+#pincl-terms.pincl-about .ab-peek .pincl-says { display: flex; align-items: flex-end; }
+#pincl-terms.pincl-about .ab-peek .pincl-says__fig { width: 68px; height: 50px; }
+#pincl-terms.pincl-about .ab-peek .pincl-says__bubble { margin-bottom: 26px; line-height: 1.05; }
+#pincl-terms.pincl-about .ab-step:has(.ab-peek):hover .pincl-buddy__body { animation: none; }
+@media (min-width: 992px) { #pincl-terms.pincl-about .ab-peek .pincl-says__bubble { white-space: nowrap; } }
+@media (max-width: 991px) {
+    #pincl-terms.pincl-about .ab-step:has(.ab-peek) { margin-top: 84px; }
+    #pincl-terms.pincl-about .ab-peek { right: 12px; }
+    #pincl-terms.pincl-about .ab-peek .pincl-says__bubble { max-width: 15em; }
+}

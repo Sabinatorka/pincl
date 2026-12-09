@@ -18671,7 +18671,7 @@ body:has(#pincl-terms) .news-item-detail > h1, body:has(#pincl-terms) .news-item
 @keyframes why-jump {
     0%, 74%, 100% { transform: translateY(0) rotate(0) scale(1, 1); }
     78% { transform: translateY(0) scale(1.06, .92); }
-    84% { transform: translateY(-6px) rotate(-6deg) scale(.97, 1.04); }
+    84% { transform: translateY(-6px) rotate(-6deg) scale(1, 1); }
     90% { transform: translateY(0) rotate(3deg) scale(1.04, .96); }
     95% { transform: translateY(0) rotate(0) scale(1, 1); }
 }

@@ -18593,4 +18593,48 @@ body:has(#pincl-terms) .news-item-detail > h1, body:has(#pincl-terms) .news-item
     #pincl-terms.pincl-why .why-card { grid-template-columns: minmax(0, 1fr); padding: 18px 16px; }
     #pincl-terms.pincl-why .why-card .op-who { grid-row: auto; width: 52px; flex-basis: 52px; margin: 0 0 10px; }
 }
-#pincl-terms.pincl-why .why-scene { display: block; width: 100%; height: auto; border-radius: 14px; }
+/* Pětkrát proč – scéna: klasičtí pinčlíci (pincl.js) u stolu, střídají se v tazích */
+#pincl-terms.pincl-why .why-scene { position: relative; width: 100%; aspect-ratio: 520 / 330; border-radius: 14px; overflow: hidden; background: #FFF4E4; }
+#pincl-terms.pincl-why .why-scene__back, #pincl-terms.pincl-why .why-scene__table { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#pincl-terms.pincl-why .why-scene__table { z-index: 2; }
+#pincl-terms.pincl-why .why-seat { position: absolute; z-index: 1; bottom: 28.8%; width: 20%; line-height: 0; }
+#pincl-terms.pincl-why .why-seat svg { display: block; width: 100%; height: auto; overflow: visible; }
+#pincl-terms.pincl-why .why-seat .pincl-buddy__shadow { display: none; }
+#pincl-terms.pincl-why .why-seat--1 { left: 5%; }
+#pincl-terms.pincl-why .why-seat--2 { left: 27.5%; }
+#pincl-terms.pincl-why .why-seat--3 { left: 50%; }
+#pincl-terms.pincl-why .why-seat--4 { left: 72.5%; }
+@keyframes why-turn {
+    0%, 62%, 100% { transform: translateY(0) scale(1, 1); }
+    68% { transform: translateY(0) scale(1.05, .93); }
+    78% { transform: translateY(-9px) scale(.97, 1.04); }
+    88% { transform: translateY(0) scale(1.03, .96); }
+    94% { transform: translateY(0) scale(1, 1); }
+}
+@keyframes why-arm {
+    0%, 60%, 100% { transform: rotate(0); }
+    70% { transform: rotate(-18deg); }
+    80% { transform: rotate(14deg); }
+    90% { transform: rotate(-8deg); }
+}
+@keyframes why-die {
+    0%, 74%, 100% { transform: translate(0, 0) rotate(0); }
+    80% { transform: translate(-10px, -16px) rotate(-120deg); }
+    88% { transform: translate(-16px, 0) rotate(-250deg); }
+    94% { transform: translate(-14px, 0) rotate(-270deg); }
+}
+@keyframes why-meeple {
+    0%, 30%, 100% { transform: translate(0, 0); }
+    36% { transform: translate(8px, -10px); }
+    42% { transform: translate(18px, 0); }
+    90% { transform: translate(18px, 0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+    #pincl-terms.pincl-why .why-seat .pincl-buddy__body { animation: why-turn 6s ease-in-out infinite; }
+    #pincl-terms.pincl-why .why-seat .pincl-buddy__arm-r { animation: why-arm 6s ease-in-out infinite; }
+    #pincl-terms.pincl-why .why-seat--1 .pincl-buddy__body, #pincl-terms.pincl-why .why-seat--1 .pincl-buddy__arm-r { animation-delay: -4.5s; }
+    #pincl-terms.pincl-why .why-seat--2 .pincl-buddy__body, #pincl-terms.pincl-why .why-seat--2 .pincl-buddy__arm-r { animation-delay: -3s; }
+    #pincl-terms.pincl-why .why-seat--3 .pincl-buddy__body, #pincl-terms.pincl-why .why-seat--3 .pincl-buddy__arm-r { animation-delay: -1.5s; }
+    #pincl-terms.pincl-why .why-scene__die { transform-box: fill-box; transform-origin: center; animation: why-die 6s ease-in-out infinite; }
+    #pincl-terms.pincl-why .why-scene__meeple { animation: why-meeple 6s ease-in-out infinite; animation-delay: -3s; }
+}

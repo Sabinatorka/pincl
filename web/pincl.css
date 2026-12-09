@@ -18614,19 +18614,20 @@ body:has(#pincl-terms) .news-item-detail > h1, body:has(#pincl-terms) .news-item
 #pincl-terms.pincl-why .why-seat--3 { left: 50.1%; }
 #pincl-terms.pincl-why .why-seat--4 { left: 74.4%; }
 /* hlášky nad hlavami */
-#pincl-terms.pincl-why .why-say { position: absolute; z-index: 3; bottom: 66.5%; transform: translateX(-50%) scale(.6); transform-origin: 50% 120%; opacity: 0;
+#pincl-terms.pincl-why .why-say { position: absolute; z-index: 3; bottom: 66.5%; transform: translateX(var(--why-x, -50%)) scale(.6); transform-origin: 50% 120%; opacity: 0;
     padding: .45em .8em; background: #fff; border: 2px solid var(--why-c, #E2E8E8); border-radius: 1em; box-shadow: 0 4px 12px rgba(30,30,30,.08);
     font-size: max(10px, 3cqw); font-weight: 800; line-height: 1.2; white-space: nowrap; color: #1E1E1E; pointer-events: none; }
 #pincl-terms.pincl-why .why-say::after { content: ""; position: absolute; left: 50%; top: 100%; width: .7em; height: .7em; margin: -.36em 0 0 -.35em; background: #fff;
     border-right: 2px solid var(--why-c, #E2E8E8); border-bottom: 2px solid var(--why-c, #E2E8E8); transform: rotate(45deg); }
-#pincl-terms.pincl-why .why-say--1 { left: 12.7%; --why-c: #149DA8; }
+#pincl-terms.pincl-why .why-say--1 { left: 1%; --why-x: 0%; --why-c: #149DA8; }
+#pincl-terms.pincl-why .why-say--1::after { left: 36%; }
 #pincl-terms.pincl-why .why-say--2 { left: 37%; --why-c: #D9474B; }
 #pincl-terms.pincl-why .why-say--3 { left: 61.3%; --why-c: #2E8FD0; }
 #pincl-terms.pincl-why .why-say--4 { left: 85.6%; --why-c: #EE7B30; }
 @keyframes why-say {
-    0% { opacity: 0; transform: translateX(-50%) scale(.6); }
-    3%, 20% { opacity: 1; transform: translateX(-50%) scale(1); }
-    23%, 100% { opacity: 0; transform: translateX(-50%) scale(.9); }
+    0% { opacity: 0; transform: translateX(var(--why-x, -50%)) scale(.6); }
+    3%, 20% { opacity: 1; transform: translateX(var(--why-x, -50%)) scale(1); }
+    23%, 100% { opacity: 0; transform: translateX(var(--why-x, -50%)) scale(.9); }
 }
 /* 1 Stratég: přemýšlí – naklání hlavu, očima přejíždí po plánu */
 @keyframes why-think {

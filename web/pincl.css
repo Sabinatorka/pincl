@@ -18713,3 +18713,41 @@ body:has(#pincl-terms) .news-item-detail > h1, body:has(#pincl-terms) .news-item
     #pincl-terms.pincl-why .why-scene__die { transform-box: fill-box; transform-origin: center; animation: why-die 8s ease-in-out infinite; }
     #pincl-terms.pincl-why .why-scene__meeple { animation: why-meeple 8s ease-in-out infinite; }
 }
+
+/* O NÁS (náš příběh) – #pincl-terms.pincl-why.pincl-about: citát se Srdcařem, příběh ve třech kapitolách */
+#pincl-terms.pincl-about .ab-quote { position: relative; display: flex; align-items: center; gap: 14px; margin: 0; padding: 22px 24px; border-radius: 20px;
+    background: #FCEDED; background: color-mix(in srgb, #D9474B 11%, #fff); }
+#pincl-terms.pincl-about .ab-quote .op-who { flex: 0 0 64px; width: 64px; margin: 0; line-height: 0; }
+#pincl-terms.pincl-about .ab-quote .op-who svg { width: 100%; height: auto; }
+#pincl-terms.pincl-about .ab-quote blockquote { margin: 0; padding: 0; border: 0; background: none; font-family: 'Caveat', cursive; font-size: clamp(23px, 2.4vw, 30px);
+    font-weight: 700; font-style: normal; line-height: 1.12; color: #1E1E1E; text-wrap: balance; }
+#pincl-terms.pincl-about .ab-quote blockquote::before, #pincl-terms.pincl-about .ab-quote blockquote::after { content: none; }
+#pincl-terms.pincl-about .ab-story { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; max-width: 900px; margin: 6px 0 28px; padding: 0; list-style: none; }
+#pincl-terms.pincl-about .ab-story::before { content: ""; position: absolute; left: 27px; top: 28px; bottom: 28px; width: 0; border-left: 2px dashed #DCE3E3; }
+#pincl-terms.pincl-about .ab-step { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; align-items: start; margin: 0; padding: 0; list-style: none; }
+#pincl-terms.pincl-about .ab-step::before { content: none; }
+#pincl-terms.pincl-about .ab-dot { position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: center; width: 56px; height: 56px; padding-top: 8px;
+    overflow: hidden; border: 2px solid var(--ab-c, #149DA8); border-radius: 50%; background: #fff; line-height: 0; }
+#pincl-terms.pincl-about .ab-dot svg { display: block; width: 42px; height: auto; }
+#pincl-terms.pincl-about .ab-dot .pincl-buddy__shadow { display: none; }
+#pincl-terms.pincl-about .ab-dot[data-pincl-char="strateg"] { --ab-c: #149DA8; }
+#pincl-terms.pincl-about .ab-dot[data-pincl-char="srdcar"] { --ab-c: #D9474B; }
+#pincl-terms.pincl-about .ab-dot[data-pincl-char="chaotik"] { --ab-c: #EE7B30; }
+#pincl-terms.pincl-about .ab-body { min-width: 0; padding: 18px 20px; background: #fff; border: 1.5px solid var(--op-line); border-radius: 18px; }
+#pincl-terms.pincl-about .ab-body h2 { margin: 4px 0 8px; padding: 0; font-size: 19px; font-weight: 800; line-height: 1.25; letter-spacing: -.01em; text-transform: none; text-align: left; color: var(--op-text); }
+#pincl-terms.pincl-about .ab-body p { margin: 0; font-size: 15px; line-height: 1.7; color: #3F4447; }
+#pincl-terms.pincl-about .ab-mission { max-width: 900px; }
+@media (prefers-reduced-motion: no-preference) {
+    #pincl-terms.pincl-about .ab-step:hover .pincl-buddy__body { animation: pincl-buddy-hop .9s ease-in-out infinite; }
+    #pincl-terms.pincl-about .ab-quote:hover .pincl-buddy__body { animation: pincl-buddy-hop .9s ease-in-out infinite; }
+}
+@media (max-width: 575px) {
+    #pincl-terms.pincl-about .ab-quote { padding: 18px 16px; }
+    #pincl-terms.pincl-about .ab-quote .op-who { flex-basis: 52px; width: 52px; }
+    #pincl-terms.pincl-about .ab-story::before { left: 21px; }
+    #pincl-terms.pincl-about .ab-step { grid-template-columns: 44px minmax(0, 1fr); gap: 10px; }
+    #pincl-terms.pincl-about .ab-dot { width: 44px; height: 44px; padding-top: 6px; }
+    #pincl-terms.pincl-about .ab-dot svg { width: 33px; }
+    #pincl-terms.pincl-about .ab-body { padding: 14px 15px; }
+    #pincl-terms.pincl-about .ab-body h2 { font-size: 17px; }
+}

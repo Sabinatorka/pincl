@@ -18616,10 +18616,9 @@ body:has(#pincl-terms) .news-item-detail > h1, body:has(#pincl-terms) .news-item
 #pincl-terms.pincl-why .why-seat--4 { left: 74.4%; }
 /* hlášky nad hlavami */
 #pincl-terms.pincl-why .why-say { position: absolute; z-index: 3; bottom: 66.5%; transform: translateX(var(--why-x, -50%)) scale(.6); transform-origin: 50% 120%; opacity: 0;
-    padding: .45em .8em; background: #fff; border: 2px solid var(--why-c, #E2E8E8); border-radius: 1em; box-shadow: 0 4px 12px rgba(30,30,30,.08);
-    font-size: max(10px, 3cqw); font-weight: 800; line-height: 1.2; white-space: nowrap; color: #1E1E1E; pointer-events: none; }
-#pincl-terms.pincl-why .why-say::after { content: ""; position: absolute; left: 50%; top: 100%; width: .7em; height: .7em; margin: -.36em 0 0 -.35em; background: #fff;
-    border-right: 2px solid var(--why-c, #E2E8E8); border-bottom: 2px solid var(--why-c, #E2E8E8); transform: rotate(45deg); }
+    padding: 4px 11px 3px; background: #F3F8F8; background: color-mix(in srgb, var(--why-c, #149DA8) 15%, #fff); border-radius: 12px;
+    font-family: 'Caveat', cursive; font-size: clamp(15px, 3.8cqw, 19px); font-weight: 700; line-height: 1.05; white-space: nowrap; color: #1E1E1E; pointer-events: none; }
+#pincl-terms.pincl-why .why-say::after { content: ""; position: absolute; left: 50%; top: 100%; width: 12px; height: 7px; margin-left: -6px; background: inherit; clip-path: polygon(0 0, 100% 0, 50% 100%); }
 #pincl-terms.pincl-why .why-say--1 { left: 1%; --why-x: 0%; --why-c: #149DA8; }
 #pincl-terms.pincl-why .why-say--1::after { left: 36%; }
 #pincl-terms.pincl-why .why-say--2 { left: 37%; --why-c: #D9474B; }

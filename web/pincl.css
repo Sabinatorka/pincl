@@ -18793,7 +18793,7 @@ body:has(#pincl-terms) .news-item-detail > h1, body:has(#pincl-terms) .news-item
 #pincl-terms.pincl-contact .ct-when b { display: block; margin: 4px 0 10px; font-size: 16px; font-weight: 800; line-height: 1.35; color: var(--op-text); }
 #pincl-terms.pincl-contact .ct-when ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 #pincl-terms.pincl-contact .ct-when li { position: relative; margin: 0; padding: 0 0 0 22px; list-style: none; font-size: 14.5px; line-height: 1.55; color: #3F4447; }
-#pincl-terms.pincl-contact .ct-when li::before { content: ""; position: absolute; left: 2px; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: #FFBB00; box-shadow: 0 0 0 4px #FFF1C2; }
+#pincl-terms.pincl-contact .ct-when li::before { content: ""; position: absolute; left: 4px; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: #DD6A3A; }
 #pincl-terms.pincl-contact .ct-operator .why-kicker { display: block; margin: 0 0 8px 4px; }
 #pincl-terms.pincl-contact .ct-operator .op-seller { grid-template-columns: minmax(0, 1fr); margin: 0; padding: 2px 18px; }
 #pincl-terms.pincl-contact .ct-operator .op-seller-row { padding: 11px 0; }
@@ -18812,7 +18812,7 @@ body:has(#pincl-terms) .news-item-detail > h1, body:has(#pincl-terms) .news-item
 #pincl-terms .pincl-form-slot .consents p.label, #pincl-terms .pincl-form-slot .consents p { margin: 0; font-size: 13px; line-height: 1.55; color: var(--op-soft); }
 #pincl-terms .pincl-form-slot .consents a { color: var(--op-petrol-dark, #0F7E86); }
 #pincl-terms .pincl-form-slot .submit-wrapper { margin: 4px 0 0; }
-#pincl-terms .pincl-form-slot .btn.btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 30px; border: 2px solid #FFBB00; border-radius: 999px;
+#pincl-terms .pincl-form-slot .btn.btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 24px; border: 2px solid #FFBB00; border-radius: 999px;
     background: #FFBB00; color: #1E1E1E; font-family: inherit; font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; box-shadow: none; transition: background-color .18s, border-color .18s; }
 #pincl-terms .pincl-form-slot .btn.btn-primary:hover { background: #FFC908; border-color: #FFC908; }
 @media (min-width: 768px) {

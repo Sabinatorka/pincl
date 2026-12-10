@@ -18832,3 +18832,9 @@ body:has(#pincl-terms) .news-item-detail > h1, body:has(#pincl-terms) .news-item
 }
 /* stránky #pincl-terms: článek vždy přes celou šířku (obsah s kartami by se jinak smrskl – .content-inner je flex) */
 body:has(#pincl-terms) .content-inner > .pageArticleDetail { flex: 1 1 auto; width: 100%; min-width: 0; }
+#pincl-terms .pincl-form-slot .form-group { width: auto !important; max-width: none !important; justify-self: stretch; }
+#pincl-terms .pincl-form-slot .form-control-wrapper { display: block; width: 100% !important; }
+#pincl-terms .pincl-form-slot .form-control { width: 100% !important; max-width: none !important; }
+#pincl-terms .pincl-form-slot .submit-wrapper { display: block; }
+#pincl-terms .pincl-form-slot .btn.btn-primary { width: auto; }
+@media (max-width: 575px) { #pincl-terms .pincl-form-slot .btn.btn-primary { width: 100%; } }

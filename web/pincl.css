@@ -18830,3 +18830,5 @@ body:has(#pincl-terms) .news-item-detail > h1, body:has(#pincl-terms) .news-item
 @media (max-width: 575px) {
     #pincl-terms .pincl-form-slot .btn.btn-primary { width: 100%; }
 }
+/* stránky #pincl-terms: článek vždy přes celou šířku (obsah s kartami by se jinak smrskl – .content-inner je flex) */
+body:has(#pincl-terms) .content-inner > .pageArticleDetail { flex: 1 1 auto; width: 100%; min-width: 0; }

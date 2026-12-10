@@ -18838,3 +18838,5 @@ body:has(#pincl-terms) .content-inner > .pageArticleDetail { flex: 1 1 auto; wid
 #pincl-terms .pincl-form-slot .submit-wrapper { display: block; }
 #pincl-terms .pincl-form-slot .btn.btn-primary { width: auto; }
 @media (max-width: 575px) { #pincl-terms .pincl-form-slot .btn.btn-primary { width: 100%; } }
+#pincl-terms.pincl-contact .ct-form-main > p.ct-hint { display: flex; align-items: flex-start; gap: 12px; margin: 0 0 18px; padding: 12px 14px; background: #FFFBEE; border: 1.5px solid #FFE7A3; border-radius: 14px; font-size: 14px; line-height: 1.55; color: #3F4447; }
+#pincl-terms.pincl-contact .ct-hint img { flex: 0 0 26px; width: 26px; height: 26px; object-fit: contain; }

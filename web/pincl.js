@@ -2269,9 +2269,12 @@
         let html = null;
         try { html = localStorage.getItem("pinclNahled:" + location.pathname); } catch (e) { return; }
         if (!html) return;
-        const box = document.querySelector(".pageArticleDetail") || document.querySelector(".news-item-detail");
-        if (!box || box.querySelector("[data-pincl-nahled]")) return;
-        const target = box.classList.contains("news-item-detail") ? box.querySelector(":scope > .text")
+        const tpl = document.getElementById("pincl-product-template"); /* popis produktu: celý obsah kolem šablony */
+        const tplBox = tpl ? tpl.parentElement : null;
+        const box = document.querySelector(".pageArticleDetail") || document.querySelector(".news-item-detail") || tplBox;
+        if (!box || box.hasAttribute("data-pincl-nahled") || box.querySelector("[data-pincl-nahled]")) return;
+        const target = box === tplBox ? box
+            : box.classList.contains("news-item-detail") ? box.querySelector(":scope > .text")
             : [...box.children].find(function (x) { return x.tagName !== "HEADER"; });
         if (!target) return;
         const form = target.querySelector("#formContact"); /* kontaktní formulář Shoptetu přenést do návrhu */

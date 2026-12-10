@@ -2274,8 +2274,22 @@
         const target = box.classList.contains("news-item-detail") ? box.querySelector(":scope > .text")
             : [...box.children].find(function (x) { return x.tagName !== "HEADER"; });
         if (!target) return;
+        const form = target.querySelector("#formContact"); /* kontaktní formulář Shoptetu přenést do návrhu */
         target.innerHTML = html;
+        if (form) (target.querySelector(".pincl-form-slot") || target).appendChild(form);
         target.setAttribute("data-pincl-nahled", "1");
+    }
+
+    /* Kontakty: formulář Shoptetu (#formContact) přesune do připraveného místa .pincl-form-slot
+       ve stránce; úvodní větu formuláře s vykáním („Máte nějaké otázky?…“) vynechá. */
+    function placeContactForm() {
+        const slot = document.querySelector("#pincl-terms .pincl-form-slot");
+        const form = document.getElementById("formContact");
+        if (!slot || !form) return;
+        const prev = form.previousElementSibling;
+        if (prev && prev.tagName === "P" && /Máte nějaké otázky/.test(prev.textContent)) prev.remove();
+        slot.querySelectorAll("p").forEach(function (p) { if (/Máte nějaké otázky/.test(p.textContent)) p.remove(); });
+        if (!slot.contains(form)) slot.appendChild(form);
     }
 
     /* Formulář Shoptetu „Moje objednávka / odstoupení“ (#TEMPLATE[code=myOrder]#) je ve shadow DOM –
@@ -2321,6 +2335,7 @@
 
     function runPinclScripts() {
         applyDevPreview();
+        placeContactForm();
         enhanceHeader();
         enhanceFilters();
         enhanceSorting();

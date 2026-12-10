@@ -18768,7 +18768,7 @@ body:has(#pincl-terms) .news-item-detail > h1, body:has(#pincl-terms) .news-item
     #pincl-terms.pincl-about .ab-step:has(.ab-peek) { margin-top: 74px; }
     #pincl-terms.pincl-about .ab-peek { left: 10px; right: 10px; max-width: none; }
     #pincl-terms.pincl-about .ab-peek .pincl-says { display: flex; width: 100%; }
-    #pincl-terms.pincl-about .ab-peek .pincl-says__bubble { flex: 1 1 auto; max-width: 26em; }
+    #pincl-terms.pincl-about .ab-peek .pincl-says__bubble { flex: 0 1 auto; max-width: 26em; }
 }
 @media (max-width: 575px) {
     #pincl-terms.pincl-about .ab-step:has(.ab-peek) { margin-top: 94px; }
